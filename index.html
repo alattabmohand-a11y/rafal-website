@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/img/footer-logo.svg">
+<title>RAFAL – New Standards Of Excellence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Lora:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#42291D; --gold:#C09C4F; --cream:#F6F4EB; --cream2:#FAF9F7; --grey:#707272; --line:#E3E2DE; --white:#fff;
+  --head:'Playfair Display',Georgia,serif; --body:'Lora',Georgia,serif;
+  --max:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--grey);background:#fff;line-height:1.7;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--head);font-weight:500;color:var(--brown);line-height:1.25}
+h2{font-size:32px;margin-bottom:18px}
+h3{font-size:20px;font-weight:400}
+.container{max-width:var(--max);margin:0 auto;padding:0 32px}
+section{padding:90px 0}
+.center{text-align:center}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:#fff;padding:13px 28px;font-family:var(--body);font-size:14px;border:0;cursor:pointer;transition:.25s;letter-spacing:.3px}
+.btn:hover{background:var(--brown)}
+.btn.dark{background:var(--brown)}.btn.dark:hover{background:var(--gold)}
+.btn.outline{background:transparent;border:1px solid var(--gold);color:var(--gold)}.btn.outline:hover{background:var(--gold);color:#fff}
+.btn .arr{width:16px;height:1px;background:currentColor;position:relative}.btn .arr:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid currentColor;border-right:1px solid currentColor;transform:rotate(45deg)}
+.link-more{color:var(--grey);font-size:15px;display:inline-flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.link-more:hover{color:var(--gold)}
+
+/* Header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--brown);height:76px}
+header .container{display:flex;align-items:center;justify-content:space-between;height:100%;max-width:1400px}
+header .logo img{height:40px}
+.nav{display:flex;align-items:center;gap:34px}
+.nav a.m{color:#fff;font-size:13px;letter-spacing:1.2px;text-transform:uppercase;opacity:.9}
+.nav a.m:hover,.nav a.m.active{color:var(--gold);opacity:1}
+.tools{display:flex;align-items:center;gap:16px;color:#ccc;font-size:14px}
+.tools .sep{width:1px;height:16px;background:rgba(255,255,255,.3)}
+.tools img{height:16px;filter:brightness(2)}
+.burger{display:none;flex-direction:column;gap:6px;cursor:pointer;background:none;border:0}
+.burger span{width:24px;height:1.5px;background:#fff}
+.mob-menu{display:none}
+@media(max-width:980px){.nav .m,.nav .btn{display:none}.burger{display:flex}
+ .mob-menu.open{display:flex;flex-direction:column;position:fixed;top:76px;left:0;right:0;background:var(--brown);padding:20px 32px;z-index:49;gap:16px}
+ .mob-menu a{color:#fff;text-transform:uppercase;font-size:14px;letter-spacing:1px}}
+main{padding-top:76px}
+
+/* Hero */
+.hero{position:relative;height:calc(100vh - 76px);min-height:560px;background:var(--brown) center/cover no-repeat;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;padding:0}
+.hero{overflow:hidden}.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.35))}
+.hero .in{position:relative;z-index:2}
+.hero h1{color:#fff;font-size:46px;margin-bottom:10px}
+.hero p{font-size:16px;font-weight:300;letter-spacing:.5px}
+.inner-banner{height:460px}
+.inner-banner.small{height:360px}
+.inner-banner.right{justify-content:flex-end;text-align:left}
+.inner-banner.right .in{max-width:var(--max);width:100%;padding:0 32px}
+
+/* About intro */
+.about-intro .grid{display:grid;grid-template-columns:1fr 1.6fr;gap:60px;align-items:start}
+.about-intro p{margin-bottom:26px}
+.single-img{height:340px;background:center/cover fixed no-repeat;padding:0}
+
+/* Communities */
+.comm-sec{background:var(--cream)}
+.comm-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;margin-bottom:34px}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters .ft{background:var(--brown);color:#fff;padding:11px 18px;font-size:14px;display:flex;gap:8px;align-items:center}
+.list-filter select,.filters select{appearance:none;background:#fff;border:1px solid var(--grey);color:var(--grey);padding:10px 34px 10px 14px;font-family:var(--body);font-size:15px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.slider{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.slider .card{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start}
+.card{background:#fff;transition:.3s}
+.card:hover{box-shadow:0 10px 30px rgba(66,41,29,.1)}
+.card .im{aspect-ratio:4/3;overflow:hidden}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:.6s}
+.card:hover .im img{transform:scale(1.05)}
+.card .bd{padding:22px 24px}
+.card h3{margin-bottom:10px}
+.slider-nav{display:flex;gap:10px;justify-content:center;margin:24px 0}
+.slider-nav button{width:44px;height:44px;border-radius:50%;background:var(--gold);border:0;color:#fff;font-size:18px;cursor:pointer}
+.comm-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+@media(max-width:900px){.slider .card{flex-basis:80%}}
+
+/* Why */
+.why .intro{max-width:880px}
+.why-list{margin-top:50px;border-top:1px solid var(--line)}
+.why-list li{list-style:none;border-bottom:1px solid var(--line);padding:26px 0;display:grid;grid-template-columns:320px 1fr;align-items:center}
+.why-list .num{font-family:var(--head);font-size:90px;color:var(--brown);line-height:1}
+.why-list h4{font-size:22px;color:var(--grey)}
+@media(max-width:700px){.why-list li{grid-template-columns:1fr}.why-list .num{font-size:60px}}
+
+/* Development */
+.dev{position:relative}
+.dev:before{content:"";position:absolute;left:0;right:0;top:0;height:420px;background:var(--cream)}
+.dev .container{position:relative}
+.dev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.dev-card{background:#fff;border:1px solid var(--line)}
+.dev-card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.dev-card .bd{padding:24px}
+.dev-card h3{margin-bottom:2px}.dev-card .sub{color:var(--grey);margin-bottom:14px;font-size:15px}
+.dev-card p{font-size:15px}
+@media(max-width:900px){.dev-grid{grid-template-columns:1fr}}
+
+/* Inspire */
+.inspire{min-height:620px;background:center/cover no-repeat;position:relative;display:flex;align-items:flex-end;padding:0}
+.inspire:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.55))}
+.inspire .box{position:relative;color:#fff;padding:70px 0;max-width:640px}
+.inspire h2{color:#fff}
+
+/* Newsletter + Footer */
+.news{background:var(--brown);color:#fff;padding:56px 0}
+.news .container{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.news h3{color:#fff;font-size:26px;font-family:var(--head)}
+.news form{display:flex;flex:1;max-width:520px}
+.news input{flex:1;padding:14px 16px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-family:var(--body)}
+.news input::placeholder{color:rgba(255,255,255,.6)}
+footer{background:var(--cream2);padding:70px 0 0;font-size:15px}
+.f-grid{display:grid;grid-template-columns:1.3fr 1fr 1.4fr 1fr;gap:40px}
+footer h4{font-size:18px;margin-bottom:18px}
+footer ul{list-style:none}footer li{margin-bottom:10px}
+footer a:hover{color:var(--gold)}
+.social{display:flex;gap:10px;flex-wrap:wrap}
+.social a{width:38px;height:38px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;background:#fff}
+.social img{height:16px}
+.f-bot{border-top:1px solid var(--line);margin-top:50px;padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:14px}
+.f-bot div{display:flex;gap:22px}
+@media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr}}
+/* Floating contact hub */
+.fab{position:fixed;right:28px;bottom:28px;z-index:60;width:64px;height:64px}
+.fab:before{content:"";position:absolute;right:-20px;bottom:-20px;width:250px;height:250px;pointer-events:none}
+.fab.open:before{pointer-events:auto}
+.fab-btn{position:absolute;inset:0;border-radius:50%;background:var(--gold);border:0;cursor:pointer;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;padding:15px;gap:3px;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s;z-index:2}
+.fab-btn svg{width:15px;height:15px;margin:auto;fill:#fff}
+.fab.open .fab-btn{transform:scale(.92);background:var(--brown)}
+.fab-items{position:absolute;right:0;bottom:78px;display:grid;grid-template-columns:repeat(2,84px);gap:10px;pointer-events:none}
+.fab-items a{width:84px;height:84px;background:#fff;color:var(--brown);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;letter-spacing:.4px;box-shadow:0 8px 24px rgba(66,41,29,.18);border-bottom:3px solid var(--gold);opacity:0;transform:translate(30px,40px) scale(.3);transform-origin:bottom right;transition:transform .4s cubic-bezier(.34,1.56,.64,1),opacity .25s,background .25s,color .25s}
+.fab-items a svg{width:24px;height:24px;fill:var(--gold);transition:fill .25s}
+.fab-items a:hover{background:var(--gold);color:#fff}
+.fab-items a:hover svg{fill:#fff}
+.fab.open .fab-items{pointer-events:auto}
+.fab.open .fab-items a{opacity:1;transform:none}
+.fab.open .fab-items a:nth-child(4){transition-delay:0s}
+.fab.open .fab-items a:nth-child(3){transition-delay:.05s}
+.fab.open .fab-items a:nth-child(2){transition-delay:.1s}
+.fab.open .fab-items a:nth-child(1){transition-delay:.15s}
+
+/* Sub-menu (about) */
+.submenu{background:var(--cream);border-bottom:1px solid var(--line);position:sticky;top:76px;z-index:40}
+.submenu ul{display:flex;justify-content:center;gap:50px;list-style:none;padding:22px 0}
+.submenu a{font-size:15px;letter-spacing:.5px;color:var(--grey);padding-bottom:6px}
+.submenu a.on{color:var(--brown);border-bottom:2px solid var(--gold)}
+
+/* About cards */
+.vm{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:50px}
+.vm .c{background:var(--cream);padding:38px}
+.vm h3{font-size:26px;margin-bottom:18px}
+.vm b{display:block;color:var(--brown);font-family:var(--head);font-weight:500;font-size:18px;margin-top:14px}
+.share{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.share .c{border:1px solid var(--line);padding:32px}
+.share img{height:70px;object-fit:contain;margin-bottom:20px}
+.share h3{margin-bottom:10px}
+.awards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.awards .c{background:var(--cream);padding:34px;border-top:3px solid var(--gold)}
+.awards h3{font-size:19px;margin-bottom:12px}
+@media(max-width:900px){.vm,.share,.awards{grid-template-columns:1fr}}
+
+/* Leadership */
+.msg{display:grid;grid-template-columns:340px 1fr;gap:50px;align-items:center;margin-bottom:70px}
+.msg img{background:var(--cream);width:100%}
+.msg .q{font-family:var(--head);font-size:60px;color:var(--gold);line-height:.5}
+.msg .who{color:var(--brown);font-family:var(--head);margin-top:16px;font-size:18px}
+.msg.rev{grid-template-columns:1fr 340px}.msg.rev img{order:2}
+.people{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+.people .c img{background:var(--cream);aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%}
+.people h3{margin-top:14px;font-size:18px}
+.people p{font-size:14px}
+@media(max-width:900px){.msg,.msg.rev{grid-template-columns:1fr}.msg.rev img{order:0}.people{grid-template-columns:1fr 1fr}}
+
+/* Journey */
+.timeline{margin-top:50px;position:relative}
+.timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-bottom:60px;position:relative;align-items:center}
+.tl:after{content:"";position:absolute;left:calc(50% - 7px);top:50%;width:14px;height:14px;border-radius:50%;background:var(--gold)}
+.tl .yr{font-family:var(--head);font-size:56px;color:var(--gold);line-height:1}
+.tl h3{font-size:24px;margin:8px 0}
+.tl img{width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--cream)}
+.tl.logo img{object-fit:contain;padding:30px}
+.tl:nth-child(even) .tx{order:2}
+@media(max-width:800px){.timeline:before,.tl:after{display:none}.tl{grid-template-columns:1fr;gap:20px}.tl:nth-child(even) .tx{order:0}}
+
+/* Communities page */
+.list-filter{background:var(--cream);padding:30px 0}
+.list-filter .container{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.pcard{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;height:100%}
+.pcard:hover{box-shadow:0 10px 30px rgba(66,41,29,.1)}
+.pcard .im{aspect-ratio:4/3;overflow:hidden;position:relative;flex:none}
+.pcard .im>img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover .im>img{transform:scale(1.06)}
+.pcard .lg{position:relative;margin:-50px 0 8px;width:96px;height:64px;flex:none;background:#fff;box-shadow:0 8px 22px rgba(66,41,29,.14);display:flex;align-items:center;justify-content:center;padding:8px;z-index:1;transition:transform .5s}
+.pcard .lg img{max-width:100%;max-height:100%;object-fit:contain}
+.pcard .bd{padding:0 22px 18px;flex:1;display:flex;flex-direction:column;gap:6px}
+.pcard h3{font-size:22px;margin:0}
+.pcard .ty{font-size:14px;color:var(--grey);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pcard .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:8px;font-size:12.5px;line-height:1.4}
+.pcard .meta .st{color:var(--brown);background:var(--cream);border:1px solid #e9e2cf;padding:4px 10px}
+.pcard .meta .city{color:var(--grey);display:flex;align-items:center;gap:5px}
+.pcard .meta .city:before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg)}
+.pcard .price{padding:14px 22px;border-top:1px solid var(--line);font-size:14px;display:flex;justify-content:space-between;align-items:center}
+.pcard .price b{color:var(--brown);font-weight:500;display:flex;align-items:center;gap:10px}
+.pcard .price .arr{width:14px;height:1px;background:var(--gold);position:relative;transition:width .35s}
+.pcard .price .arr:after{content:"";position:absolute;right:0;top:-3px;width:6px;height:6px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg)}
+.pcard:hover .price .arr{width:24px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid3{grid-template-columns:1fr}}
+
+/* Project page */
+.p-hero .in .btn{margin-top:22px}
+.ov{display:grid;grid-template-columns:260px 1fr;gap:60px;align-items:start}
+.ov .lg{height:120px;object-fit:contain;object-position:left}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:50px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats li{list-style:none;padding:28px 22px;border-right:1px solid var(--line)}
+.stats li:last-child{border:0}
+.stats b{display:block;font-family:var(--head);font-weight:500;color:var(--brown);font-size:19px;margin-bottom:6px;line-height:1.35}
+.stats span{font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:.8px}
+.hl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
+.hl .c img{aspect-ratio:1;object-fit:cover;width:100%;background:var(--cream)}
+.hl h3{margin:16px 0 8px;font-size:20px}
+.hl p{font-size:15px}
+.am{background:var(--cream)}
+.am ul{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;list-style:none}
+.am li{background:#fff;padding:18px 20px;display:flex;gap:12px;align-items:center;color:var(--brown)}
+.am li:before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+.units .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;margin-top:30px}
+.units .plan{background:var(--cream2);border:1px solid var(--line);padding:24px}
+.tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{background:#fff;border:1px solid var(--line);padding:9px 16px;font-family:var(--body);color:var(--grey);cursor:pointer}
+.tabs button.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.units h3{font-size:28px;margin-bottom:12px}
+.units p{margin-bottom:24px}
+.bands{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.band{padding:48px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.band h2{margin:0;font-size:26px;color:#fff}
+.band.a{background:var(--brown)}.band.b{background:var(--gold)}
+.band.b .btn{background:var(--brown)}
+.loc .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:50px;align-items:center}
+.loc iframe{width:100%;height:420px;border:0;filter:grayscale(.3)}
+.faq{max-width:900px;margin:30px auto 0}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;color:var(--brown);font-family:var(--head);font-size:19px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary:after{content:"+";color:var(--gold);font-size:24px;line-height:1}
+.faq details[open] summary:after{content:"−"}
+.faq details p{margin-top:12px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px;margin:30px auto 0}
+.form .full{grid-column:1/-1}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border:1px solid var(--line);font-family:var(--body);font-size:15px;color:var(--brown);background:#fff}
+.form textarea{min-height:130px}
+.form .note{font-size:13px}
+.reg{background:var(--cream)}
+@media(max-width:900px){.ov,.units .wrap,.loc .wrap,.bands{grid-template-columns:1fr}.stats,.hl,.am ul{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}}
+
+/* Contact */
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}
+.loc-tabs{display:flex;gap:8px;margin:20px 0}
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:30px}
+.hours .c{background:var(--cream);padding:26px}
+.hours h3{margin-bottom:10px}
+.info .row{display:flex;gap:16px;margin-bottom:22px;align-items:flex-start}
+.info .row img{width:22px}
+@media(max-width:900px){.ct-grid,.hours{grid-template-columns:1fr}}
+
+/* Generic two-col */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.two img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.icards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px;list-style:none}
+.icards li{background:var(--cream);padding:34px}
+.icards b{display:block;font-family:var(--head);font-weight:500;color:var(--brown);font-size:20px;margin-bottom:10px}
+.steps{counter-reset:s}
+.steps li{counter-increment:s}
+.steps li:before{content:"0" counter(s);display:block;font-family:var(--head);font-size:40px;color:var(--gold);margin-bottom:10px}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px;list-style:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts li{padding:30px 20px;text-align:center;border-right:1px solid var(--line)}
+.facts li:last-child{border:0}
+.facts b{display:block;font-family:var(--head);font-size:40px;color:var(--brown);font-weight:500}
+@media(max-width:900px){.two,.icards{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr}}
+.legal{max-width:960px}
+.legal h2{font-size:24px;margin:34px 0 12px}
+.legal p,.legal li{margin-bottom:14px}
+.legal ul{padding-left:22px}
+.faq-tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px 0}
+.sm ul{list-style:none;columns:2;max-width:700px}
+.sm li{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.sm li a:hover{color:var(--gold)}
+.sm .sub{padding-left:18px;font-size:15px}
+.fade{animation:fd .5s ease}@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
+/* ===== Search ===== */
+header .container{position:relative}
+.s-toggle{background:none;border:0;color:#ddd;cursor:pointer;display:flex;padding:6px;transition:color .3s,transform .3s}
+.s-toggle:hover{color:var(--gold);transform:scale(1.1)}
+.sbox{position:absolute;right:32px;top:50%;transform:translateY(-50%);height:46px;width:0;opacity:0;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(192,156,79,.7);overflow:hidden;pointer-events:none;transition:width .55s cubic-bezier(.65,0,.35,1),opacity .3s}
+.sbox .s-ic{color:var(--gold);display:flex}
+.sbox input{flex:1;background:transparent;border:0;outline:0;color:#fff;font-family:var(--body);font-size:17px;letter-spacing:.3px;min-width:0}
+.sbox input::placeholder{color:rgba(255,255,255,.45)}
+.s-close{background:none;border:0;color:#ccc;font-size:16px;cursor:pointer;padding:6px;transition:color .25s,transform .3s}
+.s-close:hover{color:var(--gold);transform:rotate(90deg)}
+header.searching .sbox{width:min(760px,calc(100% - 260px));opacity:1;pointer-events:auto}
+header .nav{transition:opacity .3s,transform .4s}
+header.searching .nav{opacity:0;transform:translateY(-8px);pointer-events:none}
+.s-results{position:absolute;left:0;right:0;top:76px;background:#fff;box-shadow:0 24px 50px rgba(66,41,29,.18);max-height:0;overflow:hidden;transition:max-height .45s cubic-bezier(.65,0,.35,1)}
+header.searching .s-results.has{max-height:70vh;overflow:auto}
+.s-results .in{max-width:900px;margin:0 auto;padding:18px 32px 26px}
+.s-results h5{font-family:var(--body);font-weight:400;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin:14px 0 6px}
+.s-item{display:flex;gap:16px;align-items:center;padding:12px 10px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s,padding .25s;opacity:0;transform:translateY(6px);animation:sIn .35s forwards}
+.s-item:hover,.s-item.sel{background:var(--cream);padding-left:18px}
+.s-item img{width:64px;height:46px;object-fit:cover;flex:none}
+.s-item b{display:block;color:var(--brown);font-family:var(--head);font-weight:500;font-size:16px}
+.s-item small{font-size:13px;color:var(--grey);display:block;line-height:1.4}
+.s-item mark{background:rgba(192,156,79,.25);color:inherit}
+.s-empty{padding:20px 10px;color:var(--grey)}
+@keyframes sIn{to{opacity:1;transform:none}}
+
+
+/* ===== Communities dropdown ===== */
+.dd{position:relative;display:flex;align-items:center;height:76px}
+header.scrolled .dd{height:64px}
+.car{display:inline-block;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 0 3px 6px;transition:transform .35s}
+.dd:hover .car,.dd.open .car{transform:rotate(225deg) translate(-2px,-2px)}
+.dd-menu{position:absolute;top:100%;left:50%;width:300px;background:#fff;padding:10px;box-shadow:0 24px 50px rgba(66,41,29,.2);border-top:2px solid var(--gold);opacity:0;visibility:hidden;transform:translate(-50%,12px);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .4s}
+.dd-menu:before{content:"";position:absolute;top:-8px;left:50%;width:12px;height:12px;background:var(--gold);transform:translateX(-50%) rotate(45deg);z-index:-1}
+.dd.closing .dd-menu,.dd.closing .dd-fly{opacity:0!important;visibility:hidden!important}
+.dd:hover .dd-menu,.dd.open .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.dd-menu a{display:flex;align-items:center;gap:14px;padding:14px;color:var(--brown);position:relative;opacity:0;transform:translateY(8px);transition:background .25s,padding .3s,opacity .35s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.dd:hover .dd-menu a,.dd.open .dd-menu a{opacity:1;transform:none}
+.dd:hover .dd-menu a:nth-child(2),.dd.open .dd-menu a:nth-child(2){transition-delay:.06s}
+.dd:hover .dd-menu a:nth-child(3),.dd.open .dd-menu a:nth-child(3){transition-delay:.12s}
+.dd-menu a:after{content:"";position:absolute;left:0;top:14px;bottom:14px;width:2px;background:var(--gold);transform:scaleY(0);transition:transform .3s}
+.dd-menu a:hover{background:var(--cream);padding-left:20px}
+.dd-menu a:hover:after{transform:scaleY(1)}
+.dd-menu a+a{border-top:1px solid var(--line)}
+.dd-menu b{display:block;font-family:var(--head);font-weight:500;font-size:16px}
+.dd-menu small{display:block;font-size:12.5px;color:var(--grey)}
+.mob-menu a.sub{font-size:12px;opacity:.75;padding-left:14px;text-transform:none;letter-spacing:.3px}
+.dd-menu{width:280px}
+.dd-menu .dd-sub{position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dd-menu .dd-sub+a{border-top:0}
+.dd-menu a.has-sub{justify-content:space-between}
+.chev{width:7px;height:7px;border-top:1px solid var(--gold);border-right:1px solid var(--gold);transform:rotate(45deg);flex:none;transition:transform .35s}
+.dd-sub:hover .chev{transform:translateX(4px) rotate(45deg)}
+.dd-fly{position:absolute;top:-10px;left:calc(100% + 10px);width:220px;background:#fff;padding:10px;box-shadow:0 24px 50px rgba(66,41,29,.2);border-left:2px solid var(--gold);opacity:0;visibility:hidden;transform:translateX(-10px);transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1),visibility 0s .35s}
+.dd-fly:before{content:"";position:absolute;top:0;bottom:0;right:100%;width:14px}
+.dd-sub.flip .dd-fly{left:auto;right:calc(100% + 10px);border-left:0;border-right:2px solid var(--gold);transform:translateX(10px)}
+.dd-sub.flip .dd-fly:before{right:auto;left:100%}
+.dd-sub.flip .chev{transform:rotate(-135deg)}.dd-sub.flip:hover .chev{transform:translateX(-4px) rotate(-135deg)}
+.dd-sub:hover .dd-fly,.dd-sub.open .dd-fly{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+.dd-sub:hover>a.has-sub{background:var(--cream);padding-left:20px}.dd-sub:hover>a.has-sub:after{transform:scaleY(1)}
+.dd-fly a{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;opacity:0;transform:translateX(-6px)}
+.dd-sub:hover .dd-fly a,.dd-sub.open .dd-fly a{opacity:1;transform:none}
+.dd-sub:hover .dd-fly a:nth-child(2){transition-delay:.05s}.dd-sub:hover .dd-fly a:nth-child(3){transition-delay:.1s}
+.dd-fly a+a{border-top:1px solid var(--line)}
+.dd-fly b{font-size:15px}
+.dd-fly em{font-style:normal;font-size:11px;color:var(--gold);border:1px solid #e9e2cf;min-width:22px;height:22px;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.cat-chips{background:#fff;padding:24px 0 0}
+.cat-chips .container{display:flex;gap:10px;flex-wrap:wrap}
+.cat-chips a{border:1px solid var(--line);padding:9px 18px;font-size:14px;color:var(--grey);transition:all .3s;display:flex;gap:8px;align-items:center}
+.cat-chips a span{font-size:11px;color:var(--gold)}
+.cat-chips a:hover{border-color:var(--gold);color:var(--brown)}
+.cat-chips a.on{background:var(--brown);border-color:var(--brown);color:#fff}.cat-chips a.on span{color:var(--gold)}
+/* communities listing tabs */
+.deal-head{background:var(--cream);padding:46px 0 0}
+.deal-head h1{font-size:38px;margin-bottom:6px}
+.deal-tabs{display:flex;gap:34px;margin-top:26px;border-bottom:1px solid var(--line)}
+.deal-tabs a{padding:12px 0;color:var(--grey);position:relative;font-size:15px}
+.deal-tabs a span{font-size:12px;color:var(--gold);margin-left:4px}
+.deal-tabs a:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.deal-tabs a.on{color:var(--brown)}.deal-tabs a.on:after,.deal-tabs a:hover:after{transform:scaleX(1)}
+.pcard .badge{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;z-index:1}
+.pcard .badge.rent{background:var(--brown)}
+
+
+.why-list.row{display:grid;grid-template-columns:repeat(4,1fr);border-top:0;margin-top:50px;border-bottom:1px solid var(--line)}
+.why-list.row li{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:12px;padding:34px 20px;border-bottom:0;border-top:1px solid var(--line);position:relative;text-align:center}
+.why-list.row li+li{border-left:1px solid var(--line)}
+.why-list.row li:before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--gold);transition:width .9s cubic-bezier(.65,0,.35,1) .2s}
+.why-list.row li.in:before{width:100%}
+.why-list.row li:hover{padding-left:20px;background:var(--cream)}
+.why-list.row .num{font-size:64px}
+.why-list.row h4{font-size:18px;line-height:1.35}
+@media(max-width:900px){.why-list.row{grid-template-columns:1fr 1fr}.why-list.row li:nth-child(3){border-left:0}.why-list.row .num{font-size:48px}}
+a:focus,button:focus{outline:none}
+a:focus-visible,button:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+
+/* ===== News / Events / Join ===== */
+.tag{display:inline-block;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.news-feat{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:center;margin-bottom:60px}
+.news-feat .im{background:var(--cream);aspect-ratio:16/10;overflow:hidden}.news-feat .im img{width:100%;height:100%;object-fit:contain;padding:30px;transition:transform 1s}
+.news-feat:hover .im img{transform:scale(1.04)}
+.news-feat p{margin-bottom:24px}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.ncard{border:1px solid var(--line);background:#fff;display:flex;flex-direction:column}
+.ncard .im{aspect-ratio:16/10;overflow:hidden;background:var(--cream)}.ncard .im img{width:100%;height:100%;object-fit:cover;transition:transform .9s}
+.ncard .im.logo img{object-fit:contain;padding:28px}
+.ncard:hover .im img{transform:scale(1.06)}
+.ncard .bd{padding:24px;display:flex;flex-direction:column;flex:1}.ncard h3{font-size:20px;margin-bottom:10px}.ncard p{font-size:15px;margin-bottom:18px}.ncard .link-more{margin-top:auto;align-self:flex-start}
+.ncard:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(66,41,29,.12)}
+.ncard{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,opacity .9s}
+.news-logo img{object-fit:contain;background:var(--cream);padding:40px;max-height:420px}
+.ev-list{display:flex;flex-direction:column;gap:30px;margin-top:30px}
+.ev{display:grid;grid-template-columns:420px 1fr;border:1px solid var(--line);background:#fff;transition:box-shadow .5s,transform .5s}
+.ev:hover{box-shadow:0 18px 40px rgba(66,41,29,.12);transform:translateY(-4px)}
+.ev .im{position:relative;overflow:hidden;min-height:260px}.ev .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s}.ev:hover .im img{transform:scale(1.05)}
+.ev .badge{position:absolute;top:16px;left:16px;background:var(--gold);color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 10px}
+.ev .tx{padding:34px 40px}.ev .when{display:block;color:var(--gold);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.ev h3{font-size:26px;margin-bottom:6px}.ev .where{color:var(--brown);font-size:15px;margin-bottom:12px}.ev p{margin-bottom:22px}
+.modal{position:fixed;inset:0;background:rgba(30,18,12,.55);backdrop-filter:blur(4px);z-index:90;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.modal.open{opacity:1;visibility:visible;transition-delay:0s}
+.modal .box{background:#fff;max-width:640px;width:100%;padding:44px;position:relative;transform:translateY(20px) scale(.97);transition:transform .45s cubic-bezier(.2,.7,.2,1);max-height:90vh;overflow:auto}
+.modal.open .box{transform:none}
+.modal .x{position:absolute;top:16px;right:18px;background:none;border:0;font-size:18px;color:var(--grey);cursor:pointer;transition:transform .3s,color .3s}.modal .x:hover{color:var(--gold);transform:rotate(90deg)}
+.join-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.jc{background:var(--cream);padding:46px;border-top:3px solid var(--gold);transition:transform .5s,box-shadow .5s}
+.jc:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(66,41,29,.1)}
+.jc p{margin-bottom:26px}
+.thx{text-align:center;padding:30px 0;animation:fd .5s}.thx b{display:block;font-family:var(--head);font-weight:500;font-size:26px;color:var(--brown);margin-bottom:6px}
+@media(max-width:900px){.news-feat,.join-grid,.ev{grid-template-columns:1fr}.news-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.news-grid{grid-template-columns:1fr}}
+/* ===== Motion ===== */
+.progress{position:absolute;left:0;bottom:-2px;height:2px;width:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(0)}
+header{transition:height .35s,box-shadow .35s,background .35s}
+header .logo img{transition:height .35s}
+header.scrolled{height:64px;box-shadow:0 8px 30px rgba(0,0,0,.18);background:rgba(66,41,29,.97);backdrop-filter:blur(6px)}
+header.scrolled .logo img{height:34px}
+header.scrolled .s-results{top:64px}
+header.scrolled ~ main .submenu{top:64px}
+.submenu{transition:top .35s}
+.nav a.m{position:relative;transition:color .3s,opacity .3s}
+.nav a.m:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.nav a.m:hover:after,.nav a.m.active:after{transform:scaleX(1);transform-origin:left}
+.btn{position:relative;overflow:hidden;transition:background .35s,color .35s,transform .35s,box-shadow .35s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(66,41,29,.18)}
+.btn .arr{transition:width .35s}
+.btn:hover .arr{width:24px}
+.link-more .arr{transition:width .35s}.link-more:hover .arr{width:26px}
+.link-more{transition:color .3s,border-color .3s}.link-more:hover{border-color:var(--gold)}
+/* hero */
+.kb{position:absolute;inset:0;background:center/cover no-repeat;animation:kb 14s ease-out forwards;z-index:0}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.hero .in>*{opacity:0;transform:translateY(24px);animation:heroIn 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+.hero .in>*:nth-child(2){animation-delay:.25s}.hero .in>*:nth-child(3),.hero .in>*:nth-child(4){animation-delay:.45s}
+.hero h1{letter-spacing:4px;animation-name:heroH!important}
+@keyframes heroIn{to{opacity:1;transform:none}}
+@keyframes heroH{to{opacity:1;transform:none;letter-spacing:0}}
+.scroll-cue{position:absolute;left:50%;bottom:28px;width:22px;height:36px;border:1.5px solid rgba(255,255,255,.7);border-radius:12px;transform:translateX(-50%);z-index:2;opacity:0;animation:heroIn 1s 1s forwards}
+.scroll-cue:after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;border-radius:2px;background:#fff;transform:translateX(-50%);animation:cue 1.8s infinite}
+@keyframes cue{0%{opacity:0;top:6px}30%{opacity:1}80%{opacity:0;top:18px}100%{opacity:0}}
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.rv-l{transform:translateX(-40px)}.rv.rv-r{transform:translateX(40px)}.rv.rv-z{transform:scale(.94)}
+.rv.in{opacity:1;transform:none}
+h2.rv:after,.why h2:after{content:"";display:block;width:0;height:2px;background:var(--gold);margin-top:14px;transition:width 1s .3s cubic-bezier(.65,0,.35,1)}
+h2.rv.in:after{width:54px}
+.center h2.rv:after,h2.center.rv:after{margin-left:auto;margin-right:auto}
+.inspire h2.rv:after,.band h2:after{display:none}
+.img-rv{overflow:hidden;position:relative}
+.img-rv:after{content:"";position:absolute;inset:0;background:var(--cream);transform-origin:right;transition:transform 1.1s cubic-bezier(.65,0,.35,1);transition-delay:var(--d,0s)}
+.img-rv.in:after{transform:scaleX(0)}
+/* cards / hovers */
+.card,.pcard,.dev-card,.share .c,.awards .c,.icards li,.vm .c,.hours .c,.people .c,.hl .c{transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s,opacity .9s cubic-bezier(.2,.7,.2,1)}
+.card:hover,.pcard:hover,.dev-card:hover,.share .c:hover,.awards .c:hover,.icards li:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(66,41,29,.12)}
+.dev-card{overflow:hidden}.dev-card img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.dev-card:hover img{transform:scale(1.06)}
+.people .c img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.35)}
+.people .c{overflow:hidden}.people .c:hover img{transform:scale(1.04);filter:none}
+.hl .c img{transition:transform .9s}.hl .c{overflow:hidden}.hl .c:hover img{transform:scale(1.05)}
+.am li{transition:transform .35s,box-shadow .35s,background .35s}.am li:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(66,41,29,.08)}
+.am li:before{transition:transform .5s}.am li:hover:before{transform:rotate(225deg)}
+.why-list li{transition:padding .4s,background .4s}.why-list li:hover{padding-left:18px;background:linear-gradient(90deg,var(--cream),transparent)}
+.submenu a{position:relative;transition:color .3s}
+.submenu a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .45s cubic-bezier(.65,0,.35,1)}
+.submenu a.on{border-bottom:0}.submenu a.on:after,.submenu a:hover:after{transform:scaleX(1)}
+.faq details{transition:background .3s}.faq summary:after{transition:transform .35s}
+.faq details[open] summary:after{transform:rotate(180deg)}
+.faq details p{animation:fd .45s ease}
+.social a{transition:transform .35s,border-color .35s,background .35s}.social a:hover{transform:translateY(-4px);border-color:var(--gold)}
+.parallax{will-change:background-position}
+#tabc.fade,.fade{animation:pg .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes pg{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.img-rv:after{display:none}}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="container">
+    <a href="#/" class="logo"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/07/logo.svg" alt="Rafal"></a>
+    <nav class="nav">
+      <div class="dd">
+        <a class="m" data-r="overview" href="#/about-rafal">Who We Are <i class="car"></i></a>
+        <div class="dd-menu">
+          <a href="#/about-rafal"><span><b>About Rafal</b><small>Welcome, communities &amp; verticals</small></span></a>
+          <a href="#/our-leadership"><span><b>Our Leadership</b><small>Chairman, CEO &amp; management</small></span></a>
+          <a href="#/our-journey"><span><b>Our Journey</b><small>Our legacy through the years</small></span></a>
+          <a href="#/overview"><span><b>Overview</b><small>Milestones, vision &amp; shareholders</small></span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <a class="m" data-r="communities" href="#/communities">Communities <i class="car"></i></a>
+        <div class="dd-menu">
+          <a href="#/communities/under-sale"><span><b>Available Projects</b><small>Homes available to buy</small></span></a>
+          <div class="dd-sub">
+            <a href="#/communities/for-rent" class="has-sub"><span><b>Rent Projects</b><small>Residences &amp; offices to lease</small></span><i class="chev"></i></a>
+            <div class="dd-fly">
+              <a href="#/communities/for-rent/commercial"><b>Commercial</b><em>1</em></a>
+              <a href="#/communities/for-rent/residential"><b>Residential</b><em>1</em></a>
+              <a href="#/communities/for-rent/mixed-use"><b>Mixed Use</b><em>2</em></a>
+            </div>
+          </div>
+          <a href="#/communities"><span><b>All Projects</b><small>The complete portfolio</small></span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <a class="m" data-r="media" href="#/news">Media <i class="car"></i></a>
+        <div class="dd-menu">
+          <a href="#/news"><span><b>Our News</b><small>Announcements &amp; milestones</small></span></a>
+          <a href="#/events"><span><b>Events</b><small>Launches, open houses &amp; exhibitions</small></span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <a class="m" data-r="contact" href="#/contact">Contact Us <i class="car"></i></a>
+        <div class="dd-menu">
+          <a href="#/join-us"><span><b>Join Us</b><small>Careers &amp; partnerships</small></span></a>
+          <a href="#/general-inquiry"><span><b>General Inquiry</b><small>Send us your question</small></span></a>
+        </div>
+      </div>
+      <div class="tools">
+        <a href="#/">AR</a><span class="sep"></span>
+        <button class="s-toggle" id="sOpen" aria-label="Search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
+      </div>
+      <button class="burger" onclick="document.querySelector('.mob-menu').classList.toggle('open')"><span></span><span></span><span></span></button>
+    </nav>
+    <div class="sbox" id="sbox">
+      <span class="s-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></span>
+      <input id="sInput" type="text" placeholder="Search communities, pages, questions…" autocomplete="off">
+      <button class="s-close" id="sClose" aria-label="Close search">✕</button>
+    </div>
+  </div>
+  <div class="s-results" id="sRes"></div>
+  <div class="progress" id="prog"></div>
+</header>
+<div class="mob-menu" onclick="this.classList.remove('open')">
+  <a href="#/about-rafal">Who We Are</a><a class="sub" href="#/about-rafal">— About Rafal</a><a class="sub" href="#/our-leadership">— Our Leadership</a><a class="sub" href="#/our-journey">— Our Journey</a><a class="sub" href="#/overview">— Overview</a><a href="#/communities">Communities</a><a class="sub" href="#/communities/under-sale">— Available Projects</a><a class="sub" href="#/communities/for-rent">— Rent Projects</a><a class="sub" style="padding-left:30px" href="#/communities/for-rent/commercial">· Commercial</a><a class="sub" style="padding-left:30px" href="#/communities/for-rent/residential">· Residential</a><a class="sub" style="padding-left:30px" href="#/communities/for-rent/mixed-use">· Mixed Use</a><a class="sub" href="#/communities">— All Projects</a><a href="#/news">Media</a><a class="sub" href="#/news">— Our News</a><a class="sub" href="#/events">— Events</a><a href="#/contact">Contact Us</a><a class="sub" href="#/join-us">— Join Us</a><a class="sub" href="#/general-inquiry">— General Inquiry</a>
+</div>
+<main id="app"></main>
+<section class="news"><div class="container">
+  <div><h3>Subscribe to Our Newsletter</h3><p style="color:rgba(255,255,255,.75)">Be the first to know about exclusive offers and new launches.</p></div>
+  <form onsubmit="event.preventDefault();this.innerHTML='<p>Thank you for subscribing.</p>'"><input type="email" placeholder="Enter your email" required><button class="btn">Subscribe</button></form>
+</div></section>
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div><img src="https://api.rafal.com.sa/wp-content/uploads/2026/06/footer-logo.svg" alt="Rafal" style="height:60px;margin-bottom:18px"><p>Shaping integrated communities that elevate lifestyles and create lasting value since 2007.</p></div>
+      <div><h4>Quick Links</h4><ul><li><a href="#/rafal-care">Rafal Care</a></li><li><a href="#/career">Career</a></li><li><a href="#/faqs">FAQs</a></li><li><a href="#/news">Our News</a></li><li><a href="#/events">Events</a></li><li><a href="#/join-us">Join Us</a></li><li><a href="#/general-inquiry">General Inquiry</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>Ascott Rafal Hotel, Olaya Main Street, Riyadh, Saudi Arabia</li><li>Call Center: <a href="tel:+966920010313">+966 9200 10 313</a></li><li><a href="mailto:info@rafal.com.sa">info@rafal.com.sa</a></li></ul></div>
+      <div><h4>Follow Us</h4><div class="social">
+        <a href="https://www.linkedin.com/company/rafal-real-estate-development-co" target="_blank"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest01.svg" alt=""></a>
+        <a href="https://x.com/RafalLiving" target="_blank"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest02.svg" alt=""></a>
+        <a href="https://www.instagram.com/rafalliving/" target="_blank"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest03.svg" alt=""></a>
+        <a href="https://www.facebook.com/RafalLiving" target="_blank"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest04.svg" alt=""></a>
+        <a href="https://www.tiktok.com/@rafalliving" target="_blank"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest05.svg" alt=""></a>
+        <a href="https://www.snapchat.com/@rafalliving" target="_blank"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest06.svg" alt=""></a>
+      </div></div>
+    </div>
+    <div class="f-bot"><span>© 2026 RAFAL. All Rights Reserved.</span><div><a href="#/sitemap">Site Map</a><a href="#/privacy-policy">Privacy Policy</a><a href="#/terms-and-conditions">Terms and Conditions</a></div></div>
+  </div>
+</footer>
+<div class="fab" id="fab">
+  <div class="fab-items">
+    <a href="tel:+966920010313" title="+966 9200 10 313"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><span>Call Us</span></a>
+    <a href="#/contact"><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><span>Email</span></a>
+    <a href="#/contact"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Location</span></a>
+    <a href="https://wa.me/966920010313" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.3z"/></svg><span>WhatsApp</span></a>
+  </div>
+  <button class="fab-btn" aria-label="Contact options"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg><svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 0 0-2 2v12c0 1.1.9 2 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.3z"/></svg></button>
+</div>
+
+<script>window.IMGMAP={"https://api.rafal.com.sa/wp-content/uploads/2026/06/4.5-Million-sqm-2.png": "assets/img/4.5-million-sqm-2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Alegria-1024x576.jpg": "assets/img/alegria-1024x576.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Alegria.jpg": "assets/img/alegria.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Alegria_-Cntent-image-1.jpeg": "assets/img/alegria_-cntent-image-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/4.5-Million-sqm-3.png": "assets/img/4.5-million-sqm-3.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/4.5-Million-sqm-4.png": "assets/img/4.5-million-sqm-4.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Alegria_-Logo-1.png": "assets/img/alegria_-logo-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/In-Building-Amenities-2.png": "assets/img/in-building-amenities-2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Alegria_-Hero-image.jpeg": "assets/img/alegria_-hero-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/In-Building-Amenities-3.png": "assets/img/in-building-amenities-3.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/In-Building-Amenities-4.png": "assets/img/in-building-amenities-4.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Alegria_Studio_Unit-5.png": "assets/img/alegria_studio_unit-5.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Nayfah_-Logo.png": "assets/img/nayfah_-logo.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Premium-Finishes-2.png": "assets/img/premium-finishes-2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Nayfah_-Content-image.jpeg": "assets/img/nayfah_-content-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Premium-Finishes-3.png": "assets/img/premium-finishes-3.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Nayfah_-Hero-image.jpeg": "assets/img/nayfah_-hero-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Shared-Community-Amenities-2.png": "assets/img/shared-community-amenities-2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Premium-Finishes-4.png": "assets/img/premium-finishes-4.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Shared-Community-Amenities-3.png": "assets/img/shared-community-amenities-3.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Al-Nayfah.jpeg": "assets/img/al-nayfah.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Shared-Community-Amenities-4.png": "assets/img/shared-community-amenities-4.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Tilal-Khuzam_-logo-1.png": "assets/img/tilal-khuzam_-logo-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Tilal-Khuzam-1.png": "assets/img/tilal-khuzam-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Tilal-Khuzam-1-768x574.png": "assets/img/tilal-khuzam-1-768x574.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/TK-Cam_002-1-1.png": "assets/img/tk-cam_002-1-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/footer-logo.svg": "assets/img/footer-logo.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest01.svg": "assets/img/social-latest01.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest02.svg": "assets/img/social-latest02.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest03.svg": "assets/img/social-latest03.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest04.svg": "assets/img/social-latest04.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest05.svg": "assets/img/social-latest05.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Al-Nayfah-1024x851.jpeg": "assets/img/al-nayfah-1024x851.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/07/logo.svg": "assets/img/logo.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/social-latest06.svg": "assets/img/social-latest06.svg", "https://api.rafal.com.sa/wp-content/uploads/2026/06/about-banner.jpg": "assets/img/about-banner.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Tilal-Khuzam_Cntent-image-.jpeg": "assets/img/tilal-khuzam_cntent-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Tilal-Khuzam_Apartment_1-Bedrooms-2.png": "assets/img/tilal-khuzam_apartment_1-bedrooms-2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/1.png": "assets/img/1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/2.png": "assets/img/2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/06/Al-Nayfah_Duplex-A_GF.png": "assets/img/al-nayfah_duplex-a_gf.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Al-Muhaidib-1.png": "assets/img/al-muhaidib-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/About-us-Our-Journey.webp": "assets/img/about-us-our-journey.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Abdullah-Almazrou-CEO-Tilal-Alkhuzam-Topaz-Gigapixel-2x-scale.png": "assets/img/abdullah-almazrou-ceo-tilal-alkhuzam-topaz-gigapixel-2x-scale.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Al-Nayfah-2023.jpg": "assets/img/al-nayfah-2023.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/About-us-Our-leadership.webp": "assets/img/about-us-our-leadership.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Al-Rabia-2013.png": "assets/img/al-rabia-2013.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/2025.png": "assets/img/2025.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/BIncyah-2009.png": "assets/img/bincyah-2009.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Alegria-2026.png": "assets/img/alegria-2026.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Build-To-Rent-.webp": "assets/img/build-to-rent.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Build-To-Sell.webp": "assets/img/build-to-sell.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Builvd-To-Suit.webp": "assets/img/builvd-to-suit.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Burj-Rafal-2019.jpg": "assets/img/burj-rafal-2019.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/CAREER-Hero-image-1.jpg": "assets/img/career-hero-image-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/CAREER-Hero-image.jpg": "assets/img/career-hero-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Elias-Abou-Samra.png": "assets/img/elias-abou-samra.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Abdulelah-Ab-nayyan.png": "assets/img/abdulelah-ab-nayyan.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/LAFANA-1.png": "assets/img/lafana-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Hive-2022.png": "assets/img/hive-2022.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/FAQs.jpg": "assets/img/faqs.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Haider-khlifat-Head-of-PMO.png": "assets/img/haider-khlifat-head-of-pmo.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Burj-Rafal-2014.jpg": "assets/img/burj-rafal-2014.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Elias-Abousamra-CEO-Rafal.png": "assets/img/elias-abousamra-ceo-rafal.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/NRJS-2021.png": "assets/img/nrjs-2021.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Rafal-2007-1-scaled.png": "assets/img/rafal-2007-1-scaled.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Marvela-2018.png": "assets/img/marvela-2018.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Pavilions-2015.jpeg": "assets/img/pavilions-2015.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Rafal-Residence-2016.jpg": "assets/img/rafal-residence-2016.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Sky-Gardens-2020.png": "assets/img/sky-gardens-2020.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Rafal-care-banner-1.jpg": "assets/img/rafal-care-banner-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Saleh-Al-Hanaki.png": "assets/img/saleh-al-hanaki.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Mohammed-Ansari-Head-of-The-Real-Estate-Development.png": "assets/img/mohammed-ansari-head-of-the-real-estate-development.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Sulaiman-Al-Muhaidib.png": "assets/img/sulaiman-al-muhaidib.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Tawazon-1.png": "assets/img/tawazon-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Taiseer-Al-Hewiti-Acting-Head-of-Property-Management-Topaz-Gigapixel-2x-scale.png": "assets/img/taiseer-al-hewiti-acting-head-of-property-management-topaz-gigapixel-2x-scale.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Sultan-Al-Medbal.png": "assets/img/sultan-al-medbal.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Sulaiman-Al-Muhaidib-1.png": "assets/img/sulaiman-al-muhaidib-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Supporting-Our-Communities.jpg": "assets/img/supporting-our-communities.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/4.5-Million-sqm-6.png": "assets/img/4.5-million-sqm-6.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/4.5-Million-sqm-5.png": "assets/img/4.5-million-sqm-5.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/4.5-Million-sqm-8.png": "assets/img/4.5-million-sqm-8.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/academy-2-scaled.jpg": "assets/img/academy-2-scaled.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Life-At-Rafal-1.png": "assets/img/life-at-rafal-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/ALRABIA_DUPLEX-VILLA_Type-1_GF.jpeg": "assets/img/alrabia_duplex-villa_type-1_gf.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/08/Tilal-Khuzam-2030.png": "assets/img/tilal-khuzam-2030.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Al-Rabia_-Logo.png": "assets/img/al-rabia_-logo.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Al-Rabia.png": "assets/img/al-rabia.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/BIncyah_-Hero-iamge-1024x585.jpeg": "assets/img/bincyah_-hero-iamge-1024x585.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/BIncyah_-Logo.png": "assets/img/bincyah_-logo.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Blncyah_Villa-C_Type-3_GF.png": "assets/img/blncyah_villa-c_type-3_gf.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/BIncyah_-Hero-iamge.jpeg": "assets/img/bincyah_-hero-iamge.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Al-Rabia_-Hero-image-scaled.jpeg": "assets/img/al-rabia_-hero-image-scaled.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Burj-RAFAL_1-BEDROOM-APARTMENT_Type-1.png": "assets/img/burj-rafal_1-bedroom-apartment_type-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Burj-Rafal_-Hero-image-1024x563.jpeg": "assets/img/burj-rafal_-hero-image-1024x563.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Blncyah_-Content-iamge.jpeg": "assets/img/blncyah_-content-iamge.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Al-Rabia-1024x579.png": "assets/img/al-rabia-1024x579.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Burj-Rafal_-Content-iamge-scaled.jpeg": "assets/img/burj-rafal_-content-iamge-scaled.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/In-Building-Amenities-6.png": "assets/img/in-building-amenities-6.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/In-Building-Amenities-5.png": "assets/img/in-building-amenities-5.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Burj-Rafal_-Hero-image-scaled.jpeg": "assets/img/burj-rafal_-hero-image-scaled.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Marvela.png": "assets/img/marvela.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Burj-Rafal_logo-1.png": "assets/img/burj-rafal_logo-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Marvela_Logo.png": "assets/img/marvela_logo.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Marvela_-departemnt_-2-bedrooms.png": "assets/img/marvela_-departemnt_-2-bedrooms.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/PAVILIONS_Office-A_GF.jpeg": "assets/img/pavilions_office-a_gf.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Marvela_-Content-image.jpeg": "assets/img/marvela_-content-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Pavilions_-Hero-image-1024x510.jpeg": "assets/img/pavilions_-hero-image-1024x510.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Marvela-1024x631.png": "assets/img/marvela-1024x631.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Marvela_-Hero-image.jpeg": "assets/img/marvela_-hero-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Premium-Finishes-7.png": "assets/img/premium-finishes-7.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Premium-Finishes-5.png": "assets/img/premium-finishes-5.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Pavilions_-logo.png": "assets/img/pavilions_-logo.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Rafal-Residence-1024x580.jpg": "assets/img/rafal-residence-1024x580.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Pavilions_-Content-iamge.jpeg": "assets/img/pavilions_-content-iamge.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Pavilions_-Hero-image.jpeg": "assets/img/pavilions_-hero-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Rafal-Residence_-Logo-6.png": "assets/img/rafal-residence_-logo-6.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Shared-Community-Amenities-6.png": "assets/img/shared-community-amenities-6.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Shared-Community-Amenities-5.png": "assets/img/shared-community-amenities-5.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Rafal-Residence_2-BEDROOM-APARTMENTS_Type-2.png": "assets/img/rafal-residence_2-bedroom-apartments_type-2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/10/Saad-Al-Saif-1.png": "assets/img/saad-al-saif-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Rafal-Residence_-Hero-image.jpeg": "assets/img/rafal-residence_-hero-image.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/10/Sameh-Muhtadi-2.png": "assets/img/sameh-muhtadi-2.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/10/Sayer-AlShammari.png": "assets/img/sayer-alshammari.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Rafal-Residence.jpg": "assets/img/rafal-residence.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-06-at-4.54.53-PM.png": "assets/img/whatsapp-image-2026-10-06-at-4.54.53-pm.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/11/Burj-Rafal-03.jpg.jpeg": "assets/img/burj-rafal-03.jpg.webp", "https://www.rafal.com.sa/images/address-icon.png": "assets/img/address-icon.webp", "https://www.rafal.com.sa/images/call.svg": "assets/img/call.svg", "https://www.rafal.com.sa/images/search.svg": "assets/img/search.svg", "https://www.rafal.com.sa/images/whatsapp-new.svg": "assets/img/whatsapp-new.svg", "https://www.rafal.com.sa/images/about-new.jpg": "assets/img/about-new.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/09/Al-Rabia_-Content-image-1.jpeg": "assets/img/al-rabia_-content-image-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/10/Burj-Rafal-Exterior-03-1.png": "assets/img/burj-rafal-exterior-03-1.webp", "https://api.rafal.com.sa/wp-content/uploads/2026/10/khuzam-enhance-6oct-scaled.png": "assets/img/khuzam-enhance-6oct-scaled.webp"};
+function fixImgs(root){root=root||document;
+ root.querySelectorAll('img').forEach(i=>{const s=i.getAttribute('src');if(IMGMAP[s])i.src=IMGMAP[s]});
+ root.querySelectorAll('video[poster]').forEach(v=>{const s=v.getAttribute('poster');if(IMGMAP[s])v.poster=IMGMAP[s]});
+ root.querySelectorAll('[style*="background-image"]').forEach(e=>{const mm=e.style.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);if(mm&&IMGMAP[mm[1]])e.style.backgroundImage='url("'+IMGMAP[mm[1]]+'")'})}
+</script>
+<script>
+const U='https://api.rafal.com.sa/wp-content/uploads/';
+const arr='<span class="arr"></span>';
+
+/* ================= DATA ================= */
+const C=[
+{slug:'tilal-khuzam',name:'Tilal Khuzam',type:'Residential Apartments & Duplexes',status:'Under Construction',
+ hero:U+'2026/06/TK-Cam_002-1-1.png',logo:U+'2026/06/Tilal-Khuzam_-logo-1.png',card:U+'2026/06/Tilal-Khuzam-1.png',thumb:U+'2026/06/Tilal-Khuzam-1-768x574.png',
+ overview:'Experience luxury at Tilal Khuzam: 27 buildings and 3,655 residential units. Tilal Khuzam is a premium residential community in North Riyadh developed by Rafal in partnership with the National Housing Company (NHC), blending urban living, green spaces and culture. Located adjacent to Al Khuzam Grand Park and close to key commercial hubs, it offers seamless access to nature and services, with modern efficient homes and vibrant community spaces that balance comfort, connectivity and nature.',
+ stats:[['630,000 (m²)','Land Area'],['27 Residential Buildings, 3,655 Units (across 4 phases)','Residential Units'],['Delivery Of The First Phase (2028)','Under Construction'],['358,901 (m²)','Green Areas']],
+ hlIntro:'Discover the features that define Rafal’s developments, where quality, lifestyle, and value come together to create exceptional living experiences.',
+ hl:[['4.5 Million sqm','The Khuzam Grand Park, one of the most important parks in the Kingdom, enriches the Khuzam community with fresh air and open spaces.','2026/06/4.5-Million-sqm-2.png'],['Premium Finishes','Fully equipped kitchen, concealed central air conditioning and high quality finishes.','2026/06/Premium-Finishes-2.png'],['In-Building Amenities','A curated selection of premium amenities designed to elevate everyday living, from lifestyle and wellness facilities to convenient services.','2026/06/In-Building-Amenities-2.png'],['Shared Community','Carefully designed shared spaces including parks, social centers, swimming pools, multipurpose courts and retail shops.','2026/06/Shared-Community-Amenities-2.png']],
+ amIntro:'Our communities are designed to support a modern lifestyle, offering a wide range of amenities that promote wellbeing, convenience and social interaction.',
+ am:['Clubhouse & Community lounge','Swimming Pool & Fitness Center','Central Park & Jogging Tracks','Children Play Areas & Kindergarten','Multipurpose Courts','Social Centers','Retail Shops','Gym','Water Features','Library','Shared Majlis','Business Park'],
+ unit:{t:'Apartment',img:'2026/06/Tilal-Khuzam_Apartment_1-Bedrooms-2.png',floors:['Ground Floor'],d:'One-bedroom apartment with fully-equipped kitchen, concealed central air-conditioning, ceramic flooring, underground parking and smart-home provision, with direct views of Khuzam Park’s greenery.'},
+ brochure:U+'2026/10/Tilal-Khuzam-Brochure.pdf',
+ loc:'Nestled within the dynamic core of Riyadh, the project enjoys an unrivalled location minutes from King Khalid International Airport and the capital’s most transformative vision, the Future Downtown in Riyadh city, set to redefine urban living by 2030.',map:'Al Khuzam Park, Riyadh',
+ insp:'Each unit is thoughtfully designed to offer distinctive views from the comfort of your home, overlooking serene water features surrounded by lush greenery. Tilal Khuzam offers a balanced lifestyle where integrated amenities meet natural surroundings, creating a residential environment that blends comfort, luxury and privacy.',inspBg:U+'2026/06/Tilal-Khuzam_Cntent-image-.jpeg',
+ faqs:[['When is the expected handover?','Phase 1 in 2026, final completion in 2028'],['Who can buy a home at Tilal Khuzam?','Both supported Saudi citizens and non-Saudi buyers, with Ministry of Housing support available from a monthly income of SAR 7,000'],['Are bank financing options included?','Yes, financing is available through Rafal’s partner banks'],['What is the payment plan?','Units start from SAR 500,000. Please contact the sales team on 920010313 for current plans']],
+ rel:['al-nayfah','alegria','rafal-residence']},
+{slug:'alegria',name:'Alegria',type:'Residential',status:'Available',
+ hero:U+'2026/06/Alegria_-Hero-image.jpeg',logo:U+'2026/06/Alegria_-Logo-1.png',card:U+'2026/06/Alegria.jpg',thumb:U+'2026/06/Alegria-1024x576.jpg',
+ overview:'Where everyone belongs. Alegria embodies a rich cultural heritage and a variety of natural sceneries. It is a high-end residential development in Riyadh’s Al Narjis neighborhood, showcasing the elegance of Salmani architecture and modern urban style. The project comprises 114 opulent villas and 111 residential units with high-end furnishings, and provides first-rate amenities. Alegria is a distinctive option for investing and living in a posh, integrated environment.',
+ stats:[['76,000 m²','Land Area'],['225 (114 villas + 111 apartments)','Residential Units'],['Available','Status'],['Residential','Residential/Commercial']],
+ hlIntro:'Discover the features that define Alegria, where Salmani architectural elegance meets modern integrated community living.',
+ hl:[['Salmani Architecture','A design language rooted in Saudi cultural heritage combined with modern urban style.','2026/06/4.5-Million-sqm-3.png'],['76,000 m² Masterplan','An integrated community of villas and apartments with generous green and public spaces.','2026/06/Premium-Finishes-3.png'],['Strategic Location','Situated in the serene Al Narjis neighborhood, close to Riyadh’s vital areas and key facilities.','2026/06/In-Building-Amenities-3.png'],['High-End Furnishings','114 villas and 111 residential units delivered with premium finishes and fittings.','2026/06/Shared-Community-Amenities-3.png']],
+ amIntro:'Alegria provides first-rate amenities designed for a posh, integrated living and investment environment.',
+ am:['Café','Women’s Center','Sports Club','Mini-Market','Shared Workspaces','Green Spaces','Recreational Areas','Public Spaces'],
+ unit:{t:'Apartment',img:'2026/06/Alegria_Studio_Unit-5.png',floors:['Ground Floor'],d:'Efficient one-bedroom apartment with open living, kitchen and shaded terrace — premium Salmani finishes and abundant natural light.'},
+ brochure:U+'2026/10/Alegria-Brochure.pdf',
+ loc:'Alegria is situated in the Al Narjis neighborhood, north of Riyadh, characterised by its serene location close to the city’s vital areas and key facilities. The project offers easy access to major roads including Abu Bakr Al Siddiq Road, King Salman Road, Anas bin Malik Road and Mohammed bin Salman Road.',map:'Al Narjis, Riyadh',
+ insp:'Alegria brings together cultural heritage and natural scenery in one integrated community, where villas and apartments share green spaces, recreational areas and lifestyle amenities.',inspBg:U+'2026/06/Alegria_-Cntent-image-1.jpeg',
+ faqs:[['Where is Alegria located?','In the Al Narjis district, North Riyadh.'],['What homes does it offer?','225 units total: 114 villas and 111 apartments.'],['How large is the development?','A 76,000 m² integrated masterplan.'],['What amenities are available?','Café, women’s center, sports club, mini-market, shared workspaces, and green and recreational spaces.'],['Is it available now?','Yes — register your interest or call 920010313.']],
+ rel:['rafal-residence','marvela','al-rabia']},
+{slug:'al-nayfah',name:'Al Nayfah',type:'Residential',status:'Phase 1 delivered | Phase 2 coming soon',
+ hero:U+'2026/06/Nayfah_-Hero-image.jpeg',logo:U+'2026/06/Nayfah_-Logo.png',card:U+'2026/06/Al-Nayfah.jpeg',thumb:U+'2026/06/Al-Nayfah-1024x851.jpeg',
+ overview:'No place more inclusive, no place more exclusive. Al Nayfah encompasses modernity, comfort and excellence. Phase 1 is a fully gated community of 204 residential units across 4 types of duplexes, spread over 119,324 sqm. Its contemporary design seeks to provide the best environment for families, with water features and lush landscapes. Phase 2, the Courtyard House, is a group of 52 connected villas designed by Saudi architect Bandar Al-Mansour, embodying the concept of modern residential villas with natural views and illumination through the gradation of spaces at different levels.',
+ stats:[['119,324 m² (Phase 1)','Land Area'],['Phase 1 - 204 units | Phase 2 - 52 villas','Residential Units'],['Phase 1 delivered | Phase 2 coming soon','Status'],['Residential','Residential/Commercial']],
+ hlIntro:'A fully gated family community combining contemporary duplex living with award-winning courtyard villa architecture.',
+ hl:[['Fully Gated Community','204 residential units across 4 duplex types spread over 119,324 sqm.','2026/06/4.5-Million-sqm-4.png'],['Courtyard House by Bandar Al-Mansour','52 connected villas embodying a modern departure from customary villa design.','2026/06/Premium-Finishes-4.png'],['Water Features & Landscaping','Contemporary design with water features and lush landscapes throughout.','2026/06/In-Building-Amenities-4.png'],['Community Center & Amenities','Shared facilities that give residents an unparalleled quality of life.','2026/06/Shared-Community-Amenities-4.png']],
+ amIntro:'The community center and amenities benefit residents with an unparalleled quality of life in a stylish, spacious and modern setting.',
+ am:['Community Center','Water Features','Landscaped Green Areas','Gated Security'],
+ unit:{t:'Duplex',img:'2026/06/Al-Nayfah_Duplex-A_GF.png',floors:['Ground Floor','1st Floor','2nd Floor'],d:'Three-bedroom duplex over three levels: ground floor with family sitting, dining, kitchen, driver’s room and two-car porch; first floor with master and two bedrooms plus lobby; second floor with roof garden, terrace, maid’s room and laundry.'},
+ visit:true,
+ loc:'Located on Al Thumamah Road in Al Munsiyah, Riyadh 13422, within easy reach of the city’s northern and eastern growth corridors.',map:'Al Munsiyah, Riyadh',
+ insp:'Stylish, spacious and modern, these residential units provide a home for the discerning client, in a contemporary environment designed around families.',inspBg:U+'2026/06/Nayfah_-Content-image.jpeg',
+ faqs:[['Where is it located?','Al Munsiyah, Al Thumamah Road, Riyadh.'],['What homes does it offer?','Phase 1: 204 duplexes. Phase 2: 52 courtyard villas.'],['How large is it?','119,324 m² (Phase 1).'],['What\'s the status?','Phase 1 delivered; Phase 2 coming soon.'],['Who designed Phase 2?','Saudi architect Bandar Al-Mansour.'],['Can I schedule a visit?','Yes — call 920010313.']],
+ rel:['rafal-residence','alegria','marvela']},
+{slug:'rafal-residence',name:'Rafal Residence',type:'Residential & Hospitality (Mixed-Use)',status:'Available',
+ hero:U+'2026/09/Rafal-Residence_-Hero-image.jpeg',logo:U+'2026/09/Rafal-Residence_-Logo-6.png',card:U+'2026/09/Rafal-Residence.jpg',thumb:U+'2026/09/Rafal-Residence-1024x580.jpg',
+ overview:'Rafal Residence is where your dreams and wishes come true. Here you will feel as if you are in a new world of luxury, elegance and beauty. Our attention to detail enriches your options within a fully integrated residential complex, reflecting a luxury lifestyle and an unforgettable global experience. The community is composed of 27 storeys, 10 of which are occupied by the Ascott Hotel. The remaining 17 floors are home to 172 residential apartments and boast a private reception and elegant lounge, all benefiting from abundant natural light.',
+ stats:[['27 storeys (10 Ascott Hotel + 17 residential)','Building'],['172','Residential Units'],['Delivered','Status'],['Residential & Hospitality (Mixed-Use)','Residential/Commercial']],
+ hlIntro:'A fully integrated vertical residential complex combining serviced apartments with international hotel operations.',
+ hl:[['27 Storeys','10 floors operated by the Ascott Hotel and 17 residential floors.','2026/09/4.5-Million-sqm-5.png'],['172 Residential Apartments','From 2 bedroom apartments to 4 bedroom penthouses.','2026/09/Premium-Finishes-5.png'],['Private Reception & Lounge','An elegant, dedicated arrival experience for residents.','2026/09/In-Building-Amenities-5.png'],['Abundant Natural Light','Every apartment is designed to maximise daylight and city views.','2026/09/Shared-Community-Amenities-5.png']],
+ amIntro:'A fully integrated residential complex reflecting a luxury lifestyle and an unforgettable global experience.',
+ am:['Ascott Hotel Services','Private Reception','Elegant Resident Lounge','Integrated Building Systems'],
+ unit:{t:'Apartment',img:'2026/09/Rafal-Residence_2-BEDROOM-APARTMENTS_Type-2.png',floors:['Ground Floor'],d:'Two-bedroom serviced apartment with master suite, open living, and access to Ascott hotel services, private reception and elegant lounge, with abundant natural light.'},
+ loc:'Located on King Fahd Road in the Al Sahafah District, Riyadh 11564, close to the King Abdullah Financial District and the city’s main business corridors.',map:'Ascott Rafal Olaya, Riyadh',
+ faqs:[],rel:['alegria','marvela','al-rabia']},
+{slug:'marvela',name:'Marvela',type:'Residential',status:'Available',
+ hero:U+'2026/09/Marvela_-Hero-image.jpeg',logo:U+'2026/09/Marvela_Logo.png',card:U+'2026/09/Marvela.png',thumb:U+'2026/09/Marvela-1024x631.png',
+ overview:'A compound where all that surrounds you is designed and prepared for your convenience and needs. Marvela is a closed, safe and unique community composed of 594 modern apartments designed by an international architect and distributed over 27 buildings with absolute privacy, in a fully serviced urban residential area. Located over an area of 73,000 sqm in an open, unique and modern architectural style, the community is equipped with the latest safety and security systems, beautiful landscaping, public facilities and enriched services designed to serve the residents. It is the story of a vibrant residential community.',
+ stats:[['73,000 m²','Land Area'],['594 across 27 buildings','Residential Units'],['Delivered','Status'],['Residential','Residential/Commercial']],
+ hlIntro:'A closed, safe and vibrant urban community designed by an international architect for absolute privacy and convenience.',
+ hl:[['594 Modern Apartments','Distributed over 27 buildings within a 73,000 sqm gated masterplan.','2026/09/4.5-Million-sqm-6.png'],['International Architecture','An open, unique and modern architectural style by an international architect.','2026/09/Premium-Finishes-5.png'],['Latest Safety & Security Systems','A closed and safe community with absolute privacy for residents.','2026/09/In-Building-Amenities-6.png'],['Fully Serviced Urban Area','Public facilities, retail and enriched services designed to serve residents.','2026/09/Shared-Community-Amenities-6.png']],
+ amIntro:'Beautiful landscaping, public facilities and enriched services designed to serve the residents of a vibrant residential community.',
+ am:['Playgrounds','Retail Area','Landscaped Green Spaces','24/7 Security Systems','Public Facilities'],
+ unit:{t:'Apartment',img:'2026/09/Marvela_-departemnt_-2-bedrooms.png',floors:['Ground Floor'],d:'Two-bedroom apartment with living and dining, open kitchen, guest bathroom, maid’s room and garden on the ground level — modern international design.'},
+ loc:'Located on King Abdullah Road in the King Faisal District, Riyadh 13215, within a fully serviced urban residential area.',map:'King Faisal District, Riyadh',
+ insp:'A compound where everything that surrounds you is designed and prepared for your convenience and needs.',inspBg:U+'2026/09/Marvela_-Content-image.jpeg',
+ faqs:[['Where is it located?','King Abdullah Road, King Faisal district, Riyadh.'],['What homes does it offer?','594 units across 27 buildings — apartments and duplexes.'],['What\'s the status?','Delivered.'],['Unit sizes?','2-bed from 123 m² to 3-bed duplexes up to 230 m².'],['Can I schedule a visit?','Yes — call 920010313.']],
+ rel:['rafal-residence','al-rabia','alegria']},
+{slug:'al-rabia',name:'Al Rabia',type:'Villa Duplexes',status:'Delivered',
+ hero:U+'2026/09/Al-Rabia_-Hero-image-scaled.jpeg',logo:U+'2026/09/Al-Rabia_-Logo.png',card:U+'2026/09/Al-Rabia.png',thumb:U+'2026/09/Al-Rabia-1024x579.png',
+ overview:'A gated and unique community with a serene lifestyle, taking you to an environment worth living in. With a single gate and dedicated multi-functional and recreation areas, Al Rabia is a unique community weaving an awesome lifestyle with sheer privacy in one of the most sought after, calm and prosperous residential locations of Riyadh. Beside the simplicity, elegance and quality, the 120,000 sqm plot has been developed with the environment and community in mind.',
+ stats:[['120,000 m²','Land Area'],['225','Residential Units'],['Delivered','Status'],['Residential','Residential/Commercial']],
+ hlIntro:'A single-gate community developed with the environment and community in mind, offering sheer privacy in one of Riyadh’s calmest locations.',
+ hl:[['Single Gated Entrance','One controlled gate delivering sheer privacy for all 225 homes.','2026/09/4.5-Million-sqm-6.png'],['120,000 m² Masterplan','Developed with the environment and community in mind.','2026/09/Premium-Finishes-5.png'],['24/7 Security','Round-the-clock security across the entire community.','2026/09/In-Building-Amenities-6.png'],['Recreation Facilities','Dedicated multi-functional and recreation areas with beautiful landscaping.','2026/09/Shared-Community-Amenities-6.png']],
+ amIntro:'Al Rabia is equipped with many special features including 24/7 security, beautiful landscaping and rich recreation and multi-function facilities.',
+ am:['Home Cinema','Swimming Pool','Playground','Courtyards','Multi-Function Facilities','24/7 Security','Landscaped Areas'],
+ unit:{t:'Duplex',img:'2026/09/ALRABIA_DUPLEX-VILLA_Type-1_GF.jpeg',floors:['Ground Floor','1st Floor','Second Floor'],d:'Semi-detached villa (283 sqm) over two floors plus annex: first floor has three bedrooms (one master, two sharing a bath) and open living; upper annex offers a multipurpose room, maid quarters and laundry; open roof terraces.'},
+ loc:'Located in Al Khalidiyah, Ad Diriyah 13714, one of the most sought after, calm and prosperous residential locations of Riyadh.',map:'Al Khalidiyah, Diriyah',
+ insp:'A unique community weaving an awesome lifestyle with sheer privacy, taking you to an environment worth living in.',inspBg:U+'2026/09/Al-Rabia_-Content-image-1.jpeg',
+ faqs:[['Where is it located?','Al Khalidiyah, Ad Diriyah.'],['What homes does it offer?','225 units — 4-bedroom villas and 3-bedroom villa duplexes.'],['How large is it?','A 120,000 m² single-gated community.'],['What\'s the status?','Delivered.'],['Unit sizes?','Villas 422–538 m²; villa duplexes 284 m².'],['Can I schedule a visit?','Yes — call 920010313.']],
+ rel:['rafal-residence','marvela','blncyah']},
+{slug:'burj-rafal',name:'Burj Rafal',type:'Hotel',status:'Delivered',
+ hero:U+'2026/09/Burj-Rafal_-Hero-image-scaled.jpeg',logo:U+'2026/09/Burj-Rafal_logo-1.png',card:U+'2026/09/Burj-Rafal_-Hero-image-scaled.jpeg',thumb:U+'2026/09/Burj-Rafal_-Hero-image-1024x563.jpeg',
+ overview:'The most prominent and prestigious tower in Riyadh, close to the King Abdullah Financial District. Opened in January 2014, this unique and glorious vertical residential and self-sustained community is a landmark of 70 floors constructed on an exclusive 20,000 sqm plot. It is the nearest luxurious vertical property to King Khalid International Airport and has the advantage of alternate accessibility. The community is equipped with state-of-the-art facilities and fully integrated systems aligned with JW Marriott Hotel Riyadh.',
+ stats:[['20,000 m² | 70 floors','Land Area'],['440','Residential Units'],['Delivered - opened January 2014','Status'],['Mixed-Use (Residential, Hospitality, Retail)','Residential/Commercial']],
+ hlIntro:'A 70-floor landmark tower combining luxury residences with JW Marriott hotel operations, spa and retail.',
+ hl:[['70 Floors on 20,000 m²','A vertical, self-sustained landmark community opened in January 2014.','2026/09/4.5-Million-sqm-6.png'],['Burj Rafal Hotel JW Marriott','The tower includes JW Marriott Hotel Riyadh.','2026/09/Premium-Finishes-5.png'],['Resense Spa & Retail Area','On-site wellness and retail serving residents and hotel guests.','2026/09/In-Building-Amenities-6.png'],['Airport Proximity','The nearest luxurious vertical property to King Khalid International Airport, with alternate accessibility.','2026/09/Shared-Community-Amenities-6.png']],
+ amIntro:'The community is equipped with state-of-the-art facilities and fully integrated systems aligned with JW Marriott Hotel.',
+ am:['Burj Rafal Hotel JW Marriott','Resense Spa','Retail Area','Gym','Residential Lobby & Concierge'],
+ unit:{t:'Apartment',img:'2026/09/Burj-RAFAL_1-BEDROOM-APARTMENT_Type-1.png',floors:['Ground Floor'],d:'One-bedroom tower apartment with open living, fitted kitchen and city views, served by JW Marriott hotel amenities, concierge and spa access.'},
+ loc:'Located on King Fahd Road, Al Sahafah District, Riyadh 11564, a very prominent and prestigious area close to the King Abdullah Financial District.',map:'JW Marriott Hotel Riyadh',
+ insp:'',inspBg:U+'2026/09/Burj-Rafal_-Content-iamge-scaled.jpeg',
+ faqs:[['Where is it located?','King Fahd Road, Al Sahafah district, Riyadh.'],['What homes does it offer?','440 residential apartments within a mixed-use tower.'],['What\'s special about the tower?','70 floors on a 20,000 m² plot, with the JW Marriott hotel, spa and retail.'],['What\'s the status?','Delivered — opened January 2014.'],['Unit sizes?','1-bed from 76 m² up to 4-bed apartments to 481 m².'],['Can I schedule a visit?','Yes — call 920010313.']],
+ rel:['rafal-residence','marvela','pavilions']},
+{slug:'pavilions',name:'Pavilions',type:'Villa-Offices (Commercial)',status:'Delivered',
+ hero:U+'2026/09/Pavilions_-Hero-image.jpeg',logo:U+'2026/09/Pavilions_-logo.png',card:U+'2026/09/Pavilions_-Hero-image.jpeg',thumb:U+'2026/09/Pavilions_-Hero-image-1024x510.jpeg',
+ overview:'Pavilions is an aspired and quiet location in the new Addereyah district, north west of Riyadh city, near Hanifa Valley, representing the prospering growth of Riyadh. It offers a convenient link to any destination throughout the city as it lies between the North Ring Road and the new King Salman Ring Road, placing the community minutes away from vital areas. It forms a serene lifestyle away from the city’s clamor and congestion, taking you to an environment worth working in.',
+ stats:[['Villa-Office Complex','Property Type'],['30 villa-offices','Total Units'],['Delivered (completed 2015)','Status'],['Commercial (Offices)','Residential/Commercial']],
+ hlIntro:'A workplace concept built around the cognitive benefits of nature, combining greenery, water and calm in a serene office setting.',
+ hl:[['Nature-Led Workplace','Combining greenery, water and calmness to support wellbeing and productivity during working hours.','2026/09/4.5-Million-sqm-8.png'],['Strategic Connectivity','Between the North Ring Road and the King Salman Ring Road, minutes from Riyadh’s vital areas.','2026/09/Premium-Finishes-7.png'],['Serene Setting','Near Hanifa Valley in the new Addereyah district, away from the city’s congestion.','2026/09/In-Building-Amenities-6.png'],['Flexible Unit Sizes','Three pavilion types ranging from 473 sqm to 1,495 sqm.','2026/09/Shared-Community-Amenities-6.png']],
+ amIntro:'Landscape architecture designed to improve human health and wellbeing at work, with courtyards, water features and green space integrated throughout.',
+ am:['Landscaped Courtyards','Water Features','Meeting Rooms','Private Parking','Secure Access'],
+ unit:{t:'Office',img:'2026/09/PAVILIONS_Office-A_GF.jpeg',floors:['Ground Floor','First Floor','Second Floor'],d:'Villa-office ‘A’ (1,495 sqm BUA) across three floors — ground 507, first 651, second 336.5 sqm — with 30 basement parking bays, courtyards and flexible workspace around greenery and water.'},
+ loc:'Located on King Khalid Service Road, Al Khalidiyah, Ad Diriyah 13714, between the North Ring Road and the King Salman Ring Road.',map:'Al Khalidiyah, Diriyah',
+ insp:'An exclusive calm work environment where natural elements support focus and wellbeing throughout the working day.',inspBg:U+'2026/09/Pavilions_-Content-iamge.jpeg',
+ faqs:[['Where is it located?','King Khalid Service Road, Al Khalidiyah, Ad Diriyah.'],['What does it offer?','30 villa-offices for business use.'],['Unit sizes?','Type A 1,495 m², Type B 789–947 m², Type C 473–726 m².'],['What\'s the status?','Delivered (completed 2015).'],['What makes it distinctive?','A quiet, nature-led workplace near Wadi Hanifah.'],['Can I schedule a visit?','Yes — call 920010313.']],
+ rel:['burj-rafal','al-rabia','blncyah']},
+{slug:'blncyah',name:'Blncyah',type:'Residential',status:'Delivered',
+ hero:U+'2026/09/BIncyah_-Hero-iamge.jpeg',logo:U+'2026/09/BIncyah_-Logo.png',card:U+'2026/09/BIncyah_-Hero-iamge.jpeg',thumb:U+'2026/09/BIncyah_-Hero-iamge-1024x585.jpeg',
+ overview:'A gated community of 144 unique villas in a quiet and private atmosphere, located in the centre of Riyadh and close to civil and government offices and major companies. Located on a private area spanning 85,946 sqm, the villas are designed with Andalusian, Spanish and Classic style and ambience, with six different types to accommodate 6 to 8 household residents.',
+ stats:[['85,946 m²','Land Area'],['144 villas','Residential Units'],['Delivered (completed 2009)','Status'],['Residential','Residential/Commercial']],
+ hlIntro:'Andalusian and Spanish-inspired villas in a private gated setting at the heart of Riyadh, freehold for Saudis and non-Saudis.',
+ hl:[['Andalusian & Spanish Design','Six distinct villa types accommodating 6 to 8 household residents.','2026/09/4.5-Million-sqm-8.png'],['Central Riyadh Location','Close to civil and government offices and major companies.','2026/09/Premium-Finishes-7.png'],['1,200m Walkway','An uninterrupted walking route through beautiful landscaping across the community.','2026/09/In-Building-Amenities-6.png'],['Freehold Ownership','Available to both Saudi and non-Saudi buyers.','2026/09/Shared-Community-Amenities-6.png']],
+ amIntro:'Laden with special features designed for comfort, security and privacy throughout the community.',
+ am:['Swimming Pool (selected villas)','1,200m Walkway','Landscaped Gardens','24/7 Security','Fitted Protection Systems','Fire & Smoke Alarms','Gas Leak Alarms','Double-Glazed Windows','Landline & Internet Connection','Fitted Receiver & Dish'],
+ unit:{t:'Villa',img:'2026/09/Blncyah_Villa-C_Type-3_GF.png',floors:['Ground Floor','1st Floor','Second Floor'],d:'Four-bedroom villa in Andalusian and Spanish style, available in six layouts for 6–8 residents, with penthouse floor, private garden, optional pool, double-glazed windows and full security systems.'},
+ loc:'Located in Al Quds, Riyadh 13214, in the centre of the city and close to civil and government offices and major companies.',map:'Al Quds, Riyadh',
+ insp:'A quiet, private community where Andalusian and Spanish design meets the convenience of central Riyadh.',inspBg:U+'2026/09/Blncyah_-Content-iamge.jpeg',
+ faqs:[['Where is it located?','Al Quds district, Riyadh.'],['What homes does it offer?','144 four-bedroom villas in six styles.'],['How large is it?','An 85,946 m² gated community.'],['What\'s the architectural style?','Andalusian, Spanish and classic design.'],['What\'s the status?','Delivered (completed 2009); freehold for Saudis and non-Saudis.'],['Can I schedule a visit?','Yes — call 920010313.']],
+ rel:['rafal-residence','alegria','marvela']}
+];
+const bySlug=Object.fromEntries(C.map(c=>[c.slug,c]));
+/* Which projects appear under each Communities menu option — edit these lists */
+const DEALS={
+  'under-sale':{title:'Available Projects',sub:'Homes currently available to buy',slugs:['tilal-khuzam','alegria','marvela','al-rabia','blncyah']},
+  'for-rent':{title:'Rent Projects',sub:'Residences and offices available to lease',slugs:['rafal-residence','burj-rafal','al-nayfah','pavilions']},
+  'all':{title:'All Projects',sub:'The complete RAFAL portfolio',slugs:null}
+};
+const STATS=[['17+','Total Number of Developments'],['4,500+','Total Number of Units'],['2030','Aligned with Saudi Vision 2030'],['5.7+','Billion SAR<br>Value of Current Projects']];
+const WHY='Over the last 20 years, Rafal has completed exits from key projects in excess of SAR 7 Billion. Milestone transactions whereby RAFAL divested from income generating assets or land bank to institutional investors exceeded SAR 3 Billion, of which more than SAR 1.5 Billion was sold to Saudi REITs.';
+
+/* ================= HELPERS ================= */
+const banner=(img,title,sub='',cls='inner-banner',extra='')=>`<section class="hero ${cls}" style="background-image:url('${img}')"><div class="in"><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}${extra}</div></section>`;
+const statusCls=s=>s;
+const homeCard=c=>`<div class="card"><a href="#/communities/${c.slug}"><div class="im"><img loading="lazy" src="${c.thumb}" alt="${c.name}"></div></a><div class="bd"><h3>${c.name}</h3><a class="link-more" href="#/communities/${c.slug}">Discover More ${arr}</a></div></div>`;
+/* Rent sub-categories — edit these lists */
+const RENT_CATS={commercial:{title:'Commercial',slugs:['pavilions']},residential:{title:'Residential',slugs:['al-nayfah']},'mixed-use':{title:'Mixed Use',slugs:['rafal-residence','burj-rafal']}};
+const dealOf=sl=>DEALS['under-sale'].slugs.includes(sl)?'sale':DEALS['for-rent'].slugs.includes(sl)?'rent':'';
+const pCard=c=>{const d=dealOf(c.slug);return `<a class="pcard" href="#/communities/${c.slug}"><div class="im">${d?`<span class="badge ${d}">${d==='rent'?'For Rent':'For Sale'}</span>`:''}<img loading="lazy" src="${c.card}" alt="${c.name}"></div><div class="bd"><span class="lg"><img src="${c.logo}" alt=""></span><h3>${c.name}</h3><div class="ty" title="${c.type}">${c.type}</div><div class="meta"><span class="st">${c.status}</span><span class="city">Riyadh</span></div></div><div class="price"><span>Starting Price</span><b>Contact us ${arr}</b></div></a>`};
+const filterSelects=(list)=>list.map(f=>`<select><option>${f[0]}</option>${f[1].map(o=>`<option>${o}</option>`).join('')}</select>`).join('');
+const FILTERS=[['Amenities',['Swimming Pool','Gym','Parks','Retail']],['City',['Riyadh']],['Price Range',['2M+']],['Property Type',['Apartments','Villas','Duplexes','Offices','Hotel']],['Status',['Under Construction','Available','Delivered']]];
+const faqHtml=f=>`<div class="faq">${f.map((q,i)=>`<details ${i===0?'open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>`;
+const regForm=(title='Register Your Interest')=>`<section class="reg" id="register-interest"><div class="container center"><h2>${title}</h2><p>For all inquiries related to RAFAL projects, please call our toll-free number 920010313. If calling from outside the KSA, please contact +966 920010313.</p>
+<form class="form" onsubmit="event.preventDefault();this.outerHTML='<p style=&quot;margin-top:30px;color:var(--brown)&quot;>Thank you. Our sales team will contact you shortly.</p>'">
+<input placeholder="First Name*" required><input placeholder="Last Name*" required><input placeholder="Mobile Number*" required><input type="email" placeholder="Email*" required>
+<select class="full"><option>Select Project</option>${C.map(c=>`<option>${c.name}</option>`).join('')}</select>
+<div class="full"><button class="btn">Send ${arr}</button></div><p class="note full">By submitting this form, you agree to our Privacy Policy and Terms & Conditions.</p></form></div></section>`;
+const statList=(row)=>`<ul class="why-list${row?' row':''}">${STATS.map(s=>`<li><div class="num" data-count="${s[0]}">${s[0].replace(/[\d.]/g,m=>m==='.'?'.':'0')}</div><h4>${s[1]}</h4></li>`).join('')}</ul>`;
+
+/* ================= PAGES ================= */
+const P={},T={};
+const VIDEO_SRC='assets/video/hero.mp4';
+const TABS=[['about-rafal','About Rafal'],['our-leadership','Our Leadership'],['our-journey','Our Journey'],['overview','Overview']];
+const tabBar=on=>`<div class="submenu" id="tabbar"><ul>${TABS.map(t=>`<li><a class="${t[0]===on?'on':''}" href="#/${t[0]}">${t[1]}</a></li>`).join('')}</ul></div>`;
+P.home=(tab='about-rafal')=>`
+<section class="hero" style="padding:0"><video autoplay muted loop playsinline preload="auto" poster="${U}2026/06/about-banner.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video><div class="in"><h1>New Standards Of Excellence</h1><p>WELCOME TO RAFAL</p></div><a class="scroll-cue" href="#/about-rafal" aria-label="Scroll"></a></section>
+${tabBar(tab)}
+<div id="tabc" class="fade">${T[tab]()}</div>`;
+T['about-rafal']=()=>`
+<section class="about-intro"><div class="container grid"><h2>Welcome to Rafal</h2><div>
+<p>“Our vision is to shape integrated communities that elevate lifestyles and create lasting value for future generations.” From distinctive residential communities to landmark mixed-use developments across Riyadh, RAFAL continues to redefine modern living in the Kingdom. Since 2007, RAFAL has delivered premium gated communities that enhance quality of life, serving more than 6,500 families and contributing to the evolution of urban living. With a growing portfolio that spans vibrant neighborhoods and strategic developments, RAFAL offers a diverse range of residential experiences, from contemporary apartments to refined villas within thoughtfully designed communities.</p>
+<a class="btn" href="#/overview">Learn More About Us ${arr}</a></div></div></section>
+<section class="single-img" style="background-image:url('${U}2026/11/Burj-Rafal-03.jpg.jpeg')"></section>
+<section class="comm-sec"><div class="container">
+<div class="comm-head"><h2 style="margin:0">Our Communities</h2><div class="filters"><span class="ft">Community Filter</span>${filterSelects(FILTERS)}</div></div>
+<div class="slider" id="slider">${C.map(homeCard).join('')}</div>
+<div class="slider-nav"><button onclick="slide(-1)">‹</button><button onclick="slide(1)">›</button></div>
+<div class="comm-cta"><a class="btn dark" href="#/communities">Explore All Communities ${arr}</a><a class="btn" href="https://wa.me/966920010313" target="_blank">Speak to a Consultant ${arr}</a></div>
+</div></section>
+<section class="why"><div class="container"><h2>Why Choose RAFAL</h2><p class="intro">${WHY}</p>${statList()}</div></section>
+<section class="dev"><div class="container"><h2>Our Development Verticals</h2><p style="max-width:760px">We ensure our developments are in coherence with our strategic vision to maximize shareholder wealth and contribute to the generation’s economy.</p>
+<div class="dev-grid">
+<div class="dev-card"><img src="${U}2026/08/Build-To-Sell.webp" alt=""><div class="bd"><h3>Build To Sell</h3><div class="sub">&nbsp;</div><p>We develop high-quality residential communities designed for modern living and long-term value. Each project is carefully planned to meet market demand while delivering strong investment potential and a refined lifestyle experience.</p></div></div>
+<div class="dev-card"><img src="${U}2026/08/Build-To-Rent-.webp" alt=""><div class="bd"><h3>Build To Rent</h3><div class="sub">(HIVE)</div><p>Through our Build to Rent model, we create professionally managed living spaces that offer flexibility, convenience, and community-driven experiences. Our developments are designed to meet evolving lifestyle needs while ensuring stable, long-term returns.</p></div></div>
+<div class="dev-card"><img src="${U}2026/08/Builvd-To-Suit.webp" alt=""><div class="bd"><h3>Build To Suit</h3><div class="sub">(NHC / Partner Projects)</div><p>We deliver tailored real estate solutions through strategic partnerships, developing projects that align with specific client and market requirements. Our Build to Suit approach ensures efficiency, scalability, and value creation across large-scale and institutional developments.</p></div></div>
+</div></div></section>
+<section class="inspire" style="background-image:url('${U}2026/10/khuzam-enhance-6oct-scaled.png')"><div class="container"><div class="box"><h2>Communities That Inspire</h2><p>We aim to redefine the urban living experience by developing high-quality, integrated communities. Since its establishment Rafal has focused on creating places that inspire belonging and connection, and promote a true sense of stability and comfort.</p></div></div></section>`;
+
+T.overview=()=>`
+<section class="why"><div class="container"><h2>Milestone Transactions</h2><p class="intro">${WHY}</p>${statList(true)}
+<div class="vm"><div class="c"><h3>Vision &amp; Mission</h3><b>Vision</b><p>Leading the future of integrated communities in Saudi Arabia.</p><b>Mission</b><p>Creating iconic developments that enrich lives and create lasting value.</p></div>
+<div class="c"><h3>Core Values</h3><b>Innovation</b><p>Embracing new concepts to create future-forward communities.</p><b>Excellence</b><p>Setting the highest standards in development and real estate services.</p><b>Customer-Centricity</b><p>Placing residents and stakeholders at the heart of what we do.</p></div></div></div></section>
+<section style="background:var(--cream2)"><div class="container"><h2>Our Shareholders</h2><p style="max-width:800px">RAFAL is backed by leading business groups in the Kingdom. Our shareholders bring decades of industry experience, financial strength and strategic reach that underpin every community we develop.</p>
+<div class="share">
+<div class="c" style="background:#fff"><img src="${U}2026/08/Al-Muhaidib-1.png" alt=""><h3>Al Muhaidib Group</h3><p>For nearly 80 years, Al Muhaidib Group has been recognized as one of the largest and most diversified family business groups in Saudi Arabia, with interests spanning retail, building materials, food, finance and real estate.</p></div>
+<div class="c" style="background:#fff"><img src="${U}2026/08/LAFANA-1.png" alt=""><h3>LAFANA Holding</h3><p>One of the leading investment companies in the region, managing a diversified portfolio across real estate, industry and financial services.</p></div>
+<div class="c" style="background:#fff"><img src="${U}2026/08/Tawazon-1.png" alt=""><h3>Tawazon Investment Company L.L.C</h3><p>One of the leading investment companies in the region, managing a diversified portfolio of strategic assets and long-term investments.</p></div>
+</div></div></section>
+<div class="bands"><div class="band a"><h2>Download Corporate Profile</h2><a class="btn" href="#">Download Now ${arr}</a></div><div class="band b"><h2>Get In Touch With Us</h2><a class="btn" href="#/contact">Contact Us ${arr}</a></div></div>
+<section><div class="container"><h2>Our Awards</h2><p style="max-width:800px">Recognition from regional and international bodies reflects our commitment to quality, sustainability and excellence across every community we deliver.</p>
+<div class="awards">
+<div class="c"><h3>Winner of The Best Real-Estate Developer in KSA</h3><p>Won in 2012, according to the market survey conducted by Euromoney in the Middle East.</p></div>
+<div class="c"><h3>Winner of The Most Recognized Real-Estate Company and Among the Top 50 Companies</h3><p>Won in 2012, according to the market survey conducted by Arabian Business.</p></div>
+<div class="c"><h3>Received appreciation as Best Real Estate Company in Saudi Arabia</h3><p>Received in 2012 from IGlobal at the Arab Achievements Awards 2012, Abu Dhabi.</p></div>
+</div></div></section>`;
+
+const BOARD=[['Sulaiman Al Muhaidib','Chairman','2026/08/Sulaiman-Al-Muhaidib-1.png'],['Abdulelah Abu Nayyan','Board Member','2026/08/Abdulelah-Ab-nayyan.png'],['Sameh Muhtadi','Board Member','2026/10/Sameh-Muhtadi-2.png'],['Sayer Alshammari','Board Member','2026/10/Sayer-AlShammari.png'],['Saad Alsaif','Board Member','2026/10/Saad-Al-Saif-1.png'],['Saleh Al Henaki','Board Member','2026/08/Saleh-Al-Hanaki.png'],['Sultan Al Medbal','Board Member','2026/08/Sultan-Al-Medbal.png']];
+const MGMT=[['Elias Abou Samra','CEO – Rafal','2026/08/Elias-Abousamra-CEO-Rafal.png'],['Abdullah Almazrou','GM Operations / CEO Tilal Khuzam','2026/08/Abdullah-Almazrou-CEO-Tilal-Alkhuzam-Topaz-Gigapixel-2x-scale.png'],['Umair Jamal','Head of Finance / Chief Financial Officer','2026/10/WhatsApp-Image-2026-10-06-at-4.54.53-PM.png'],['Mohammed Ansari','Head of Real Estate Development','2026/08/Mohammed-Ansari-Head-of-The-Real-Estate-Development.png'],['Haider Khlifat','Head of PMO','2026/08/Haider-khlifat-Head-of-PMO.png'],['Taiseer Al Hewiti','Head of Property Management','2026/08/Taiseer-Al-Hewiti-Acting-Head-of-Property-Management-Topaz-Gigapixel-2x-scale.png']];
+const people=l=>`<div class="people">${l.map(p=>`<div class="c"><img loading="lazy" src="${U+p[2]}" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div>`;
+T['our-leadership']=()=>`
+<section><div class="container">
+<div class="msg"><img src="${U}2026/08/Sulaiman-Al-Muhaidib.png" alt=""><div><h2>Chairman Message</h2><div class="q">“</div><p>When I look at RAFAL’s journey, I see more than projects and developments, I see communities that have become part of people’s lives. My role as Chairman is guided by a simple belief: that we are responsible for creating value that lasts. For me, it is not enough to build; it is about ensuring that every decision, every partnership, and every project reflects integrity, quality, and care. What matters most is leaving behind a legacy that future generations can be proud of.</p><div class="who">Sulaiman Al Muhaidib</div></div></div>
+<div class="msg rev"><img src="${U}2026/08/Elias-Abou-Samra.png" alt=""><div><h2>CEO Message</h2><div class="q">“</div><p>At RAFAL, distinction is more than a business goal, it is a passion and a purpose. It defines the way we build, the way we serve, and the way we conduct ourselves. We call it "Communities Innovation." Our culture is driven by understanding, boldness, transparency, and ambition. These values inspire us to deliver communities, services, and business practices that consistently meet the highest standards. By doing so, we aim to create developments that are not only refined and exceptional but also enduringly distinctive. This belief is what motivates us at RAFAL, to shape iconic landmarks that stand apart and to set new benchmarks in real estate development.</p><div class="who">Elias Abou Samra</div></div></div>
+</div></section>
+<section style="background:var(--cream)"><div class="container"><h2>Board of Directors</h2>${people(BOARD)}</div></section>
+<section><div class="container"><h2>Management Profile</h2><p>Rafal’s management team is a group of experts, driving success and creating exceptional value in every project.</p>${people(MGMT)}</div></section>`;
+
+const JOURNEY=[['2007','Establishment of RAFAL','Establishment of Rafal Real Estate Development Co., marking the beginning of RAFAL\'s journey as an integrated developer in the Kingdom.','2026/08/Rafal-2007-1-scaled.png',1],['2009','Blncyah','Blncyah Residential Community Completed — an early gated community that set the tone for RAFAL\'s refined residential developments.','2026/08/BIncyah-2009.png'],['2012','Madar Facility Management','Establishment of Madar Facility Management Co., extending RAFAL\'s role from development into long-term community operation.','2026/08/1.png',1],['2013','Al Rabia','Al Rabia Residential Community Completed — a single-gated community delivering privacy and a serene lifestyle in north Riyadh.','2026/08/Al-Rabia-2013.png'],['2014','Burj Rafal','Development of Burj Rafal Mixed-Use Tower Completed, and the Opening of Rafal Kempinski / JW Marriott — a landmark on the Riyadh skyline.','2026/08/Burj-Rafal-2014.jpg'],['2015','Pavilions','Pavilions Office Complex Completed — a serene villa-office destination in the new Addereyah district.','2026/08/Pavilions-2015.jpeg'],['2016','Rafal Residence','Development of Rafal Residence Mixed-Use Project Completed, and the Opening of Ascott Rafal Olaya Hotel.','2026/08/Rafal-Residence-2016.jpg'],['2018','Marvela Divestiture','Divestiture of Marvela Project to Jadwa REIT for SAR 606 Million, reflecting RAFAL\'s disciplined investment strategy.','2026/08/Marvela-2018.png'],['2019','Burj Rafal Divestiture','Divestiture of Burj Rafal to Riyad REIT for SAR 796 Million — one of RAFAL\'s largest single-asset exits.','2026/08/Burj-Rafal-2019.jpg'],['2020','Sky Gardens Divestiture','Divestiture of Sky Gardens Mixed-Use Project to DAMAN for SAR 492 Million.','2026/08/Sky-Gardens-2020.png'],['2021','Al Narjis Masterplan','Completion of Al Narjis Masterplan, with land sales exceeding SAR 800 Million.','2026/08/NRJS-2021.png'],['2022','HIVE','Launch of HIVE KSA, the first co-living brand in the Kingdom, with 5 projects exceeding SAR 1.5 Billion.','2026/08/Hive-2022.png'],['2023','Alnayafah','Alnayafah Residential Community Completed — a fully gated family community with contemporary duplex living.','2026/08/Al-Nayfah-2023.jpg'],['2024','CITIC Joint Venture','Entered into a JV with China-based CITIC Group, a Fortune Global 500 conglomerate, to develop large-scale housing communities in KSA. Launch of Tilal Khuzam Community (NHC), offering 3,600 residential units exceeding SAR 3 Billion in sales value under the Rafal-Citic JV.','2026/08/2.png',1],['2025','Official Signing','Official Signing with “dropp RWA” to launch Saudi Arabia\'s first tokenized real estate transaction. Launch of a strategic partnership with ROVE Hotels (a subsidiary of Emaar &amp; Dubai Properties) to develop 4 hotels in Riyadh with GDV exceeding SAR 1.8 Billion.','2026/08/2025.png',1],['2026','Alegria','Alegria Community — a high-end residential development in Al Narjis showcasing Salmani architecture.','2026/08/Alegria-2026.png'],['2030','Tilal Khuzam','Tilal Khuzam Community — RAFAL\'s largest integrated community, delivering 3,583 residential units in north Riyadh.','2026/08/Tilal-Khuzam-2030.png']];
+let jShown=4;
+T['our-journey']=()=>`
+<section><div class="container"><div class="about-intro"><div class="grid"><h2>Founding Story</h2><p>Founded in 2007, RAFAL is an integrated real estate developer with a mandate to introduce innovative products to the Saudi market. From the completion of Blncyah in 2009 to landmark mixed-use towers such as Burj Rafal and Rafal Residence, RAFAL has shaped Riyadh’s skyline while enhancing the lifestyle of more than 6,500 families. Over the years the company has successfully divested major assets — including Marvela, Burj Rafal and Sky Gardens — to leading REITs, and launched HIVE, the first co-living brand in the Kingdom. Today, through a joint venture with CITIC Group, the Tilal Khuzam community with the National Housing Company, and Saudi Arabia’s first tokenized real estate transaction, RAFAL continues to redefine integrated living. Aligned with Vision 2030, RAFAL is positioned as a strategic partner in national development, with a pipeline that extends to landmark communities delivering through 2030.</p></div></div>
+<div class="timeline" id="tl">${tlHtml()}</div>
+<div class="center" id="lm">${jShown<JOURNEY.length?`<button class="btn" onclick="jShown+=2;document.getElementById('tl').innerHTML=tlHtml();fixImgs();decorate(document.getElementById('tl'));if(jShown>=JOURNEY.length)this.remove()">Load More</button>`:''}</div>
+</div></section>`;
+function tlHtml(){return JOURNEY.slice(0,jShown).map(j=>`<div class="tl fade ${j[4]?'logo':''}"><div class="tx"><div class="yr">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></div><img loading="lazy" src="${U+j[3]}" alt="${j[0]}"></div>`).join('')}
+
+P.communities=(deal='all',cat=null)=>{const D=DEALS[deal]||DEALS.all;let list=D.slugs?D.slugs.map(x=>bySlug[x]):C;
+if(deal==='for-rent'&&RENT_CATS[cat])list=RENT_CATS[cat].slugs.map(x=>bySlug[x]);else cat=null;
+const cnt=k=>DEALS[k].slugs?DEALS[k].slugs.length:C.length;
+const title=cat?RENT_CATS[cat].title+' Rent Projects':D.title;
+return `<section class="deal-head"><div class="container"><h1>${title}</h1><p>${D.sub}</p>
+<div class="deal-tabs">${[['under-sale','Available Projects'],['for-rent','Rent Projects'],['all','All Projects']].map(t=>`<a class="${t[0]===deal?'on':''}" href="#/communities${t[0]==='all'?'':'/'+t[0]}">${t[1]}<span>${cnt(t[0])}</span></a>`).join('')}</div></div></section>
+${deal==='for-rent'?`<div class="cat-chips"><div class="container"><a class="${!cat?'on':''}" href="#/communities/for-rent">All Rent</a>${Object.entries(RENT_CATS).map(([k,v])=>`<a class="${k===cat?'on':''}" href="#/communities/for-rent/${k}">${v.title}<span>${v.slugs.length}</span></a>`).join('')}</div></div>`:''}
+<section class="list-filter" style="background:#fff;padding-top:26px"><div class="container"><button class="btn dark">Show Map</button>${filterSelects(FILTERS.slice(1))}<button class="btn">Find Your Property</button></div></section>
+<section style="padding-top:30px"><div class="container"><div class="grid3">${list.map(pCard).join('')}</div></div></section>`};
+
+P.community=(slug)=>{const c=bySlug[slug];if(!c)return P.notfound();return `
+${banner(c.hero,c.name,'','inner-banner p-hero',`<br><a class="btn" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Register Your Interest ${arr}</a>`)}
+<section><div class="container"><div class="ov"><img class="lg" src="${c.logo}" alt=""><div><h2>Project Overview</h2><p>${c.overview}</p></div></div>
+<ul class="stats">${c.stats.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul></div></section>
+<section style="padding-top:20px"><div class="container"><h2>Key Highlights</h2><p style="max-width:800px">${c.hlIntro}</p><div class="hl">${c.hl.map(h=>`<div class="c"><img loading="lazy" src="${U+h[2]}" alt=""><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('')}</div></div></section>
+<section class="am"><div class="container"><h2>Amenities &amp; Lifestyle</h2><p style="max-width:800px">${c.amIntro}</p><ul>${c.am.map(a=>`<li>${a}</li>`).join('')}</ul></div></section>
+<section class="units"><div class="container"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px"><h2 style="margin:0">Type of Units</h2><button class="btn outline">View Units Availability</button></div>
+<div class="wrap"><div class="plan"><div class="tabs">${c.unit.floors.map((f,i)=>`<button class="${i?'':'on'}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${f}</button>`).join('')}</div><img src="${U+c.unit.img}" alt="Floor plan"></div>
+<div><h3>${c.unit.t}</h3><p>${c.unit.d}</p><a class="btn" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Register Your Interest ${arr}</a></div></div></div></section>
+<div class="bands">${c.brochure?`<div class="band a"><h2>Download the Brochure</h2><a class="btn" target="_blank" href="${c.brochure}">Download Now ${arr}</a></div>`:''}<div class="band ${c.brochure?'b':'a'}" ${c.brochure?'':'style="grid-column:1/-1"'}><h2>Contact Your Sales Consultant</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tel:+966920010313">Contact Now ${arr}</a>${c.visit?`<a class="btn outline" style="border-color:#fff;color:#fff" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Book Appointment to Visit</a>`:''}</div></div></div>
+<section class="loc"><div class="container wrap"><div><h2>Prime Locations</h2><p>${c.loc}</p></div><iframe loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&z=13&output=embed"></iframe></div></section>
+${c.inspBg?`<section class="inspire" style="background-image:url('${c.inspBg}')"><div class="container"><div class="box"><h2>Communities That Inspire</h2>${c.insp?`<p>${c.insp}</p>`:''}</div></div></section>`:''}
+${c.faqs.length?`<section><div class="container"><h2 class="center">FAQs</h2>${faqHtml(c.faqs)}</div></section>`:''}
+${regForm()}
+<section><div class="container"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px"><h2 style="margin:0">Related Projects</h2><a class="link-more" href="#/communities">View All ${arr}</a></div><div class="grid3">${c.rel.map(s=>pCard(bySlug[s])).join('')}</div></div></section>`};
+
+P.contact=()=>`
+<section style="padding-top:60px"><div class="container ct-grid">
+<div><h2>Our Locations</h2><div class="loc-tabs"><button class="btn dark" onclick="locTab(this,'Ascott Rafal Olaya Riyadh')">Head Quarter</button><button class="btn outline" onclick="locTab(this,'Rafal Sales Office Riyadh')">Sales Office</button></div>
+<iframe id="ctmap" style="width:100%;height:380px;border:0" src="https://maps.google.com/maps?q=Ascott%20Rafal%20Olaya%20Riyadh&z=14&output=embed"></iframe>
+<h2 style="margin-top:40px">Working Hours</h2><div class="hours"><div class="c"><h3>Head Quarter</h3><p>Sunday – Thursday<br>8:00 – 17:00</p><p><a href="tel:+966800201922">+966 800 201 922</a></p></div><div class="c"><h3>Sales Offices Riyadh</h3><p>Sunday - Thursday<br>8:00 - 17:00</p><p>Friday<br>11:00 – 17:00</p></div></div></div>
+<div class="info"><p style="margin-bottom:30px">We are here to support you at every step of your journey. Whether you are looking to buy, rent, invest or partner with RAFAL, our team is ready to help.</p>
+<div class="row"><img src="https://www.rafal.com.sa/images/address-icon.png" alt=""><div><h3>Address</h3><p>Ascott Rafal Hotel, Olaya Main Street, Riyadh, Saudi Arabia</p><p><a href="tel:+966112009393">+966 11 200 93 93</a><br><a href="mailto:info@rafal.com.sa">info@rafal.com.sa</a></p></div></div>
+<h3 style="margin-bottom:12px">Social Media</h3><div class="social">${document.querySelector('footer .social').innerHTML}</div>
+<h2 style="margin-top:40px" id="contact-form">Send Us a Message</h2>
+<form class="form" style="margin:20px 0 0" onsubmit="event.preventDefault();this.outerHTML='<p style=&quot;color:var(--brown)&quot;>Thank you. We will get back to you shortly.</p>'"><input placeholder="First Name*" required><input placeholder="Last Name*" required><input placeholder="Phone Number*" required><input type="email" placeholder="Email Address*" required><textarea class="full" placeholder="Message"></textarea><div class="full"><button class="btn">Submit ${arr}</button></div></form>
+</div></div></section>`;
+
+P['rafal-care']=()=>`
+${banner(U+'2026/08/Rafal-care-banner-1.jpg','Rafal Care')}
+<section><div class="container two"><div><h2>Dedicated Support Beyond Delivery</h2><p style="margin-bottom:26px">RAFAL Care is designed to provide homeowners and residents with support that continues long after handover, covering maintenance, service requests and community assistance.</p><a class="btn" href="#/contact">Contact RAFAL Care ${arr}</a></div><img src="${U}2026/08/Supporting-Our-Communities.jpg" alt=""></div></section>
+<section style="background:var(--cream2)"><div class="container"><h2>Why RAFAL Care</h2><p>Three Reasons to Choose RAFAL Care</p><ul class="icards">
+<li style="background:#fff"><b>Reliable Support</b>Receive responsive assistance and dedicated customer support tailored to your community needs.</li>
+<li style="background:#fff"><b>Seamless Service Experience</b>Manage maintenance requests, inquiries, and follow-ups through an organized and transparent process.</li>
+<li style="background:#fff"><b>Community-Focused Care</b>Enhancing everyday living through long-term support, quality service, and resident satisfaction.</li></ul></div></section>
+<section><div class="container"><h2>Supporting Our Communities</h2><h3 style="font-size:24px;margin-top:30px">Three Easy Steps to Submit Your Request</h3><ul class="icards steps">
+<li><b>Fill Out the Form</b>Share your property details, request type, and contact information.</li>
+<li><b>Submit Your Request</b>Our team will receive and review your submission instantly.</li>
+<li><b>Our Team Will Contact You</b>A RAFAL Care representative will follow up and coordinate the required support or service.</li></ul></div></section>
+<section class="reg"><div class="container"><h2 class="center">Vendor Registration</h2>
+<form class="form" onsubmit="event.preventDefault();this.outerHTML='<p class=center style=&quot;margin-top:30px;color:var(--brown)&quot;>Thank you. Your registration has been submitted.</p>'">
+<h3 class="full">Company Information</h3><input placeholder="Company Name*" required><input placeholder="Commercial Registration No.*"><select><option>Country of Registration</option><option>Saudi Arabia</option></select><select><option>HQ Office Location</option><option>Riyadh</option><option>Jeddah</option></select>
+<h3 class="full">Point of Contact</h3><input placeholder="Full Name*"><select><option>Position*</option><option>Manager</option><option>Owner</option></select><input placeholder="Mobile Number*"><input type="email" placeholder="Email*">
+<h3 class="full">Entity Type</h3><select class="full"><option>Select Entity Type</option><option>LLC</option><option>Establishment</option></select>
+<h3 class="full">Vendor Business Type</h3><select class="full"><option>Select Business Type</option><option>Contractor</option><option>Supplier</option><option>Consultant</option></select>
+<h3 class="full">Scope of Service</h3><p class="full">Please add the scope of services your company provides. You may add multiple scopes as needed.</p><input class="full" placeholder="Scope of Services">
+<h3 class="full">Local Content</h3><p class="full">Is your company Saudi owned? <label><input type="radio" name="so" style="width:auto"> Yes</label> <label><input type="radio" name="so" style="width:auto"> No</label></p><p class="full">Do you have Local Content Certificate from LCGPA? <label><input type="radio" name="lc" style="width:auto"> Yes</label> <label><input type="radio" name="lc" style="width:auto"> No</label></p>
+<h3 class="full">Documents and Attachments</h3><p class="full">Please upload your company profile and any other relevant documents.</p><input class="full" type="file">
+<p class="full note"><label><input type="checkbox" style="width:auto"> I hereby certify that, "As of the above date, the information provided in this company's registration statement is true and sufficiently complete so as not to be misleading."</label></p>
+<div class="full"><button class="btn">Submit ${arr}</button></div><p class="note full">By submitting this form, you agree to our Privacy Policy and Terms & Conditions.</p></form></div></section>`;
+
+P.career=()=>`
+${banner(U+'2026/08/CAREER-Hero-image.jpg','Our Work Environment')}
+<section><div class="container two"><img src="${U}2026/08/Life-At-Rafal-1.png" alt=""><div><h2>Life At Rafal</h2><p>At RAFAL, our people are the foundation of everything we build. We foster a workplace where ambition is supported, ideas are heard, and every team member has the opportunity to grow alongside the communities we create.</p></div></div></section>
+<section style="background:var(--cream)"><div class="container"><h2>Rafal Values</h2><ul class="icards" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr))">
+<li style="background:#fff"><b>Innovation</b>Embracing new concepts to create future-forward communities.</li>
+<li style="background:#fff"><b>Customer-Centricity</b>Placing residents and stakeholders at the heart of what we do</li>
+<li style="background:#fff"><b>Excellence</b>Setting the highest standards in development and real estate services.</li>
+<li style="background:#fff"><b>Team Work</b>At RAFAL, collaboration is at the heart of how we work. Our teams bring together engineering, design, sales and operations expertise to deliver projects that meet the highest standards.</li>
+<li style="background:#fff"><b>Training &amp; Development</b>We are committed to continuous learning and professional growth. Through structured training, mentoring and the Rafal Academy, our teams build the capabilities that keep us ahead in a fast-moving market.</li></ul></div></section>
+<section><div class="container center" style="max-width:900px"><h2>Be Part Of Rafal Now</h2><p style="margin-bottom:26px">Explore opportunities across development, sales, marketing, finance, project management and property operations. If you are looking to build a career with one of Saudi Arabia’s leading real estate developers, we would like to hear from you.</p><a class="btn" href="#/career-opening">Open Position ${arr}</a> <a class="btn outline" href="#/career-opening">Open Internship Opportunities</a></div></section>
+<section style="background:var(--cream2)"><div class="container two"><div><h2>Rafal Academy</h2><div class="am" style="background:none;padding:0"><ul style="grid-template-columns:1fr 1fr;margin:10px 0 24px">${['Capacity Building','Research &amp; Development','Proptech &amp; AI solutions','Advocacy on Urban Issues'].map(a=>`<li style="background:#fff">${a}</li>`).join('')}</ul></div><p>Rafal Academy is a professional development platform dedicated to building capability across our teams and the wider sector, combining technical training, research and innovation.</p></div><img src="${U}2026/08/academy-2-scaled.jpg" alt=""></div></section>
+<section><div class="container"><h2 class="center">Facts &amp; Figures</h2><ul class="facts"><li><b>BIM</b>Transformation</li><li><b>—</b>Training Hours</li><li><b>—</b>Certificates</li><li><b>—</b>White Papers</li><li><b>—</b>Proptech Investment</li></ul></div></section>`;
+
+P['career-opening']=()=>`
+${banner(U+'2026/08/CAREER-Hero-image-1.jpg','Open Positions & Career Opportunities')}
+<section><div class="container center"><div class="faq-tabs"><button class="btn dark">Open Positions</button><button class="btn outline">Internship Opportunities</button></div><p>There are no open positions at the moment. Please check back soon.</p></div></section>`;
+
+const FAQS={'Properties':[['What types of properties does RAFAL develop?','RAFAL develops premium residential, hospitality, mixed-use, office and retail properties. Our portfolio includes apartments, villas, duplexes, penthouses and villa-offices across gated communities and landmark towers in Riyadh and Ad Diriyah.'],['Where are RAFAL projects located?','RAFAL communities are located across Riyadh and Ad Diriyah, including Al Khuzam, Al Narjis, Al Munsiyah, Al Sahafah, King Faisal District, Al Quds and Al Khalidiyah.'],['Can I schedule a project visit or mockup tour?','Yes. Select communities offer mockup units and 360° virtual tours. Use the “Book Appointment to Visit the Mockup Unit” button on the relevant community page, or call our toll-free number 920010313.'],['How do I register my interest in a project?','Complete the Register Your Interest form on any community page, or contact our sales team on 920010313. A sales consultant will follow up with unit availability, pricing and payment plans.'],['Does RAFAL offer investment or partnerships?','Yes. RAFAL partners with funds, land owners and institutional investors, typically through an SPV structure with an agreed equity split. Visit the Partnerships page or use the Register as Partner form.'],['How can I apply for career opportunities at RAFAL?','Open positions and internship opportunities are listed on the Careers page. Applications are submitted through the Apply Online form with your CV attached.']],
+'Investor Relations':[['What is RAFAL’s track record of exits?','Over the last 20 years, RAFAL has completed exits from key projects in excess of SAR 7 Billion. Milestone transactions divesting income generating assets or land bank to institutional investors exceeded SAR 3 Billion, of which more than SAR 1.5 Billion was sold to Saudi REITs.'],['Who are RAFAL’s shareholders?','RAFAL is backed by Al Muhaidib Group, LAFANA Holding and Tawazon Investment Company L.L.C.'],['What is the total value of RAFAL’s current investments?','RAFAL’s investments in Riyadh total approximately SAR 6.5 billion, across revenue-generating projects, Tilal Khuzam, and a new urban services division.'],['Does RAFAL offer tokenized real estate investment?','RAFAL has announced a USD 1 billion tokenization initiative, enabling smaller investors to participate from USD 1,000, under the supervision of regulatory bodies including the Capital Market Authority.'],['Which partners does RAFAL work with?','Strategic partners include Madar Facilities Management, i2Cool / AQMC, HIVE, ROVE Hotels and Secure P.'],['How can institutional investors contact RAFAL?','Institutional enquiries can be directed to info@rafal.com.sa or through the Partnerships page.']],
+'Miscellaneous':[['Are RAFAL properties available to non-Saudi buyers?','Yes. Selected communities, including Blncyah, are freehold for both Saudi and non-Saudi buyers.'],['Is bank financing available?','Yes. RAFAL works with partner banks offering housing finance, and Ministry of Housing support is available for eligible Saudi buyers.'],['What is the minimum income required to own a RAFAL property?','With Ministry of Housing support, ownership at Tilal Khuzam can start from a monthly income of SAR 7,000, with units starting from SAR 500,000.'],['Who manages RAFAL communities after handover?','Facility and property management is delivered through RAFAL’s in-house teams and its subsidiary Madar Facilities Management.'],['How do I raise a maintenance request?','Homeowners and residents can submit requests through RAFAL Care using the online form or by calling 920010313.'],['Does RAFAL have offices outside Riyadh?','RAFAL’s head office is at Ascott Rafal Hotel, Olaya Main Street, Riyadh, with sales offices in Riyadh and Jeddah.']],
+'Fact Sheet':[['When was RAFAL founded?','RAFAL was founded in 2007.'],['How many families has RAFAL served?','More than 6,500 families across its communities.'],['How many developments has RAFAL delivered?','17+ developments across Riyadh and Ad Diriyah.'],['What is RAFAL’s vision?','Leading the future of integrated communities in Saudi Arabia.'],['What is RAFAL’s mission?','Creating iconic developments that enrich lives and create lasting value.'],['What are RAFAL’s core values?','Innovation, Excellence and Customer-Centricity.']]};
+P.faqs=()=>`
+${banner(U+'2026/08/FAQs.jpg','Frequently Asked Questions','','inner-banner small right')}
+<section><div class="container center"><h2>Frequently Asked Questions</h2><p>Find answers to common questions about RAFAL projects, units, ownership, partnerships and careers.</p>
+<div class="faq-tabs">${Object.keys(FAQS).map((k,i)=>`<button class="btn ${i?'outline':'dark'}" onclick="faqTab(this,'${k}')">${k}</button>`).join('')}</div>
+<div id="faqbox" style="text-align:left">${faqHtml(FAQS['Properties'])}</div></div></section>`;
+
+const legal=(img,title,html)=>`${banner(img,title,'','inner-banner small')}<section><div class="container legal">${html}</div></section>`;
+P['privacy-policy']=()=>legal('https://www.rafal.com.sa/images/about-new.jpg','Privacy Policy',`
+<p>We are pleased that you are visiting RAFAL’s website. This Privacy Policy is maintained by RAFAL Real Estate Company, a company established under the laws of the Kingdom of Saudi Arabia, with its registered address is Al Olaya Street – Al Sahafah Dist. – Building No. 7706, Riyadh 13321, Kingdom of Saudi Arabia. We are committed to providing the best services to all our users. This includes respecting our users’ privacy and ensuring that we take all reasonable measures to safeguard our users’ information and data including their personal data (the “Data”) in accordance with the applicable regulations of the Kingdom of Saudi Arabia. We provide this Privacy Policy to our users so that our users can understand how we may process, collect, use, treat, and protect our users’ Data when they visit our Site, and other platforms which platforms may require processing of Data and in whatever form (the “Platforms”). Please read this Privacy Policy carefully to understand our approach and practices regarding your Data. This Privacy Policy should be read in conjunction with our Terms of Use and any other documents referred to in the Privacy Policy (if any).</p>
+<h2>How we collect and use the Data?</h2><p>We collect your Data when you: send us an enquiry about our offering, visit our website, or expressed interest via</p><p>1) website/social media/messaging app/call center<br>2) when you participate in one of our events or visit our stands or enquire through our third-party agents<br>3) when you visit our sales office or contact our sales advisors</p><p>We process, collect, or use the Data only as reasonably necessary to ensure the provision of the best possible services to our users. For instances, some of our services may require you to sign-up and create an account or provide your Data. In such circumstances, we may request Data from you including your name, email address, and telephone number.</p>
+<h2>What information do we collect?</h2><p>The information that we may collect (which may be collected automatically in some circumstances) includes the following:</p><p>Name, ID/iqama details, date of birth, email address, phone number, nationality, gender, income details, geographical location, age, reputation, occupation details, financing details, Ministry of Municipal & Rural Affairs & Housing “MOMRAH” beneficiary, government support history, internet protocol (IP) address, device information, device event information such as crashes, system activity, hardware settings, browser type, browser language, the date and time of your request and referral URL, Cookies that may uniquely identify your browser or any of your accounts on our platforms and details of your enquiry pursuant to our legitimate business interests.</p>
+<h2>Why do we collect your information?</h2><p>As mentioned above, we process, collect and use the Data only as reasonably necessary to ensure the provision of the best services to our users. The purposes for which we collect Data include, but not limited to, the following:</p><ul><li>To respond to any queries or expression of interest made by you</li><li>To enter into or to conclude any type of contracts and agreements</li><li>To request your feedback, and to respond to complaints</li><li>To personalize and provide you with information about RAFAL’s services and latest offers</li><li>To Facilitate email campaigns carried out by our sales and marketing departments</li><li>To facilitate advertisements</li><li>To fulfill any maintenance/ service requests you raise using our applications</li><li>To comply with our obligations under the Saudi Laws and Regulations (“the Applicable Law”)</li><li>To notify you about changes to one or all of our platforms</li></ul>
+<h2>To whom may we disclose your personal information?</h2><p>We may disclose your Data as required by the Applicable Law to government bodies, law enforcement agencies and other institutions that have the authority to request such information. We may also disclose your Data to any party to the extent permitted under the Applicable Law. You can choose not to provide certain personal information that we request. This will generally not affect your ability to access and enjoy our platforms. However, you may not be able to access some of the functionalities of our platforms or some of the services we provide. Moreover, we may partner with third parties to: help us display relevant advertising and to manage our advertising across multiple channels including social media platforms, conducting audit activities, measuring Data quality, assure customer satisfaction, enhance customer experience, share it with call center on daily basis. Similarly, we might share your information with finance providers for financing customers when requested. Our third-party partners may use cookies and non-cookie- based technologies to help us show you advertising based upon your browsing activities and interests on a daily basis. Also, we might share your Data with other government entities as required by law on a weekly basis.</p><p>In the event you wish to opt-out, you may contact us using the details provided in Section – ‘How do you contact us?’.</p>
+<h2>How long do we keep your information?</h2><p>We will only keep your personal information for as long as is reasonably necessary or legally permitted or required by the Applicable Law. We will ensure that it is disposed in a secure manner when it’s no longer needed or upon your request. When Data destruction is required, our team will ensure secure disposal.</p>
+<h2>Cookies and tracking technologies</h2><p>In some cases, we may also collect your Data through the use of cookies. The term “cookie” refers to a small piece of text which is downloaded and stored on your hard drive designed primarily to improve the services we provide. Cookies will not be stored on your browser without your permission. Cookies only occupy a minimal part of your hard drive. When you access our platforms, we may send a cookie to your device. There are other forms of tracking technologies we may use, that may be used in conjunction with cookies, such as pixel tags. These cookies and other tracking technologies enable us to recognize your device and customize your online experience. It also helps us keep track of the services you view so that we can send you news about those services. We also use cookies to measure traffic patterns to determine which areas of our site have been visited, and to measure transaction patterns in aggregate forms. We use this to research and gain insights on our users’ habits so that we can improve the services we provide while ensuring that we reasonably safeguard our users’ Data. If you do not wish to receive cookies, you can set your browser so that your device does not accept them.</p>
+<h2>What are your rights?</h2><p>If you wish to carry out any of your rights -mentioned below-, we may ask you for additional information to confirm your identity and for security purposes, before disclosing personal information to you. We reserve the right to charge a fee where permitted by law.</p><p>Your right as a Data owner includes the following: 1. The right to view your Data 2. The right to delete your Data 3. The right to modify/update your Data 4. The right to know how and why we process your Data</p>
+<h2>How do you contact us?</h2><p>In case of any queries related to this policy, or in case you want to access your Data or opt out or you have a complaint, you can contact our Data Privacy Office in one of the following ways:</p><p>Email us at info@rafal.com.sa · Call us at +966 9200 10 313</p>
+<h2>Consent</h2><p>By using our platforms, you agree to be bound by the terms of this Privacy Policy and for us using your Data in the manner described in this Privacy Policy.</p>
+<h2>Disclaimer</h2><p>RAFAL is not responsible if the information made available on our platforms is not accurate, complete or current. The information provided is for general information purposes only. Any reliance you place on such information is strictly at your own risk. You agree that it is your responsibility to monitor changes on our platforms.</p>`);
+
+P['terms-and-conditions']=()=>legal('https://www.rafal.com.sa/images/about-new.jpg','Terms & Conditions',`
+<p>Welcome to the RAFAL website (www.RAFAL.sa and/or its sub-sites, “the Site”). These Terms and Conditions of Use (“Terms of Use”) are made between RAFAL Real Estate Company (“RAFAL”, “We”, “Our”, Us”) a company established under the laws of the Kingdom of Saudi Arabia, with its registered address is Al Olaya Street – Al Sahafah Dist. – Building No. 7706, Riyadh 13321, Kingdom of Saudi Arabia. and You and govern your access to and use of the Site and the Platforms (as defined below). RAFAL offers the Site, including all information, tools, and services available from the Site, to You conditioned upon your acceptance of these Terms of Use and Our Privacy Policy.</p>
+<p>The services and the information obtained through this Site do not alter, modify or supersede the terms or conditions of any other agreement You may have with RAFAL or any of its subsidiaries or Affiliates.</p>
+<p>These Terms of Use (together, with any documents referred to herein) set out the terms under which You may access and use, whether as a guest or as a registered user: Our Site; Our mobile application; Our social media pages; and Our other technological platforms in whatever form (together referred to as “Our Platforms” or “the Platforms”).</p>
+<p>By using Our Platforms, You confirm that You accept these Terms of Use and Our Privacy Policy and that You agree to comply with them. If You do not agree to these Terms of Use or Our Privacy Policy, you must not use Our Platforms or access the Site.</p>
+<h2>Age Restriction</h2><p>If You are under the age of 18 years, you may only use Our Platforms under the supervision of a person that exercises parental or guardianship authority over You (i.e. a parent or guardian).</p>
+<h2>Intellectual Property Rights</h2><p>RAFAL owns (and where applicable is the licensee of) all Intellectual Property Rights in the Content. All rights, including those not expressly granted, in and to the Platforms and the Content accessible thereon, are reserved by RAFAL. Our trademarks, logos, images and service marks used on this Site are Our property and may not be used without permission from Us and then only with proper acknowledgement.</p>
+<h2>Use of Contents on the Platforms</h2><p>Limited license: You may access, copy, download and print the Content contained on Our Platforms for your personal and non-commercial use, provided You do not modify or delete any copyright, trademark or other proprietary notice that appears on the Content You access, copy, download or print. Any other use of Content on Our Platforms without Our prior written consent is expressly prohibited.</p>
+<p>You may not use information provided on Our Platforms for any unauthorized, illegal or improper purposes. You agree not to interrupt or attempt to interrupt the operation of the site in any way.</p>`);
+
+P.sitemap=()=>legal('https://www.rafal.com.sa/images/about-new.jpg','Site Map',`<div class="sm"><ul>
+<li><a href="#/">Home</a></li><li><a href="#/about-rafal">About Rafal</a></li><li><a href="#/overview">Overview</a></li><li><a href="#/our-journey">Our Journey</a></li><li><a href="#/our-leadership">Our Leadership</a></li><li><a href="#/career">Career</a></li><li><a href="#/faqs">FAQs</a></li><li><a href="#/rafal-care">Rafal Care</a></li><li><a href="#/privacy-policy">Privacy Policy</a></li><li><a href="#/terms-and-conditions">Terms and Conditions</a></li><li><a href="#/sitemap">Site Map</a></li>
+<li><a href="#/communities">Communities</a>${C.map(c=>`<div class="sub"><a href="#/communities/${c.slug}">${c.name}</a></div>`).join('')}</li></ul></div>`);
+
+/* ===== Media ===== */
+const NEWS=[
+ {d:'2026',t:'Alegria Community Launched in Al Narjis',x:'RAFAL unveiled Alegria, a high-end residential development in Riyadh’s Al Narjis district showcasing Salmani architecture, with 114 villas and 111 apartments set within a 76,000 m² integrated masterplan.',img:'2026/08/Alegria-2026.png',tag:'Projects'},
+ {d:'2025',t:'Strategic Partnership with ROVE Hotels',x:'RAFAL launched a strategic partnership with ROVE Hotels, a subsidiary of Emaar & Dubai Properties, to develop four hotels in Riyadh with a gross development value exceeding SAR 1.8 billion.',img:'2026/08/2025.png',tag:'Partnerships',logo:1},
+ {d:'2025',t:'Saudi Arabia’s First Tokenized Real Estate Transaction',x:'RAFAL signed with “dropp RWA” to launch the Kingdom’s first tokenized real estate transaction, part of a USD 1 billion initiative enabling smaller investors to participate from USD 1,000 under regulatory supervision.',img:'2026/08/2025.png',tag:'Investment',logo:1},
+ {d:'2024',t:'Joint Venture with CITIC Group',x:'RAFAL entered a joint venture with China-based CITIC Group, a Fortune Global 500 conglomerate, to develop large-scale housing communities across the Kingdom.',img:'2026/08/2.png',tag:'Partnerships',logo:1},
+ {d:'2024',t:'Tilal Khuzam Community Launched with NHC',x:'Developed in partnership with the National Housing Company, Tilal Khuzam brings 3,600 residential units next to Al Khuzam Grand Park, exceeding SAR 3 billion in sales value under the Rafal-CITIC JV.',img:'2026/08/Tilal-Khuzam-2030.png',tag:'Projects'},
+ {d:'2024',t:'Rafal Opens New HQ in Riyadh',x:'RAFAL has relocated to its new headquarters at Ascott Rafal Olaya, Riyadh, marking a strategic step toward strengthening its presence in the real estate market and enhancing its operational environment.',img:'2026/08/Rafal-Residence-2016.jpg',tag:'Corporate'}
+];
+const EVENTS=[
+ {when:'Date to be announced',t:'Tilal Khuzam Sales Launch',where:'Tilal Khuzam Sales Center, North Riyadh',x:'Discover the next phase of Tilal Khuzam, meet our sales consultants and explore apartment and duplex floor plans next to Al Khuzam Grand Park.',img:'2026/06/TK-Cam_002-1-1.png',status:'Upcoming'},
+ {when:'Date to be announced',t:'Alegria Open House',where:'Alegria, Al Narjis, Riyadh',x:'Tour the Alegria mockup units, experience Salmani architecture up close and learn about available villas and apartments.',img:'2026/06/Alegria_-Hero-image.jpeg',status:'Upcoming'},
+ {when:'Date to be announced',t:'Al Nayfah Courtyard House Preview',where:'Al Nayfah, Al Munsiyah, Riyadh',x:'An exclusive preview of Phase 2 — 52 connected courtyard villas designed by Saudi architect Bandar Al-Mansour.',img:'2026/06/Nayfah_-Hero-image.jpeg',status:'Upcoming'}
+];
+const thx=(m)=>`this.outerHTML='<div class=&quot;thx&quot;><b>Thank you</b><p>${m}</p></div>'`;
+P.news=()=>`
+${banner(U+'2026/11/Burj-Rafal-03.jpg.jpeg','Our News','Announcements and milestones from RAFAL','inner-banner small')}
+<section><div class="container">
+<div class="news-feat"><div class="im"><img src="${U+NEWS[0].img}" alt=""></div><div class="tx"><span class="tag">${NEWS[0].tag} · ${NEWS[0].d}</span><h2>${NEWS[0].t}</h2><p>${NEWS[0].x}</p><a class="btn" href="#/news/0">Read More ${arr}</a></div></div>
+<div class="news-grid">${NEWS.slice(1).map((n,i)=>`<a class="ncard" href="#/news/${i+1}"><div class="im ${n.logo?'logo':''}"><img loading="lazy" src="${U+n.img}" alt=""></div><div class="bd"><span class="tag">${n.tag} · ${n.d}</span><h3>${n.t}</h3><p>${n.x.slice(0,120)}…</p><span class="link-more">Read More ${arr}</span></div></a>`).join('')}</div>
+</div></section>`;
+P.newsItem=(i)=>{const n=NEWS[+i];if(!n)return P.notfound();return `
+${banner(U+'2026/11/Burj-Rafal-03.jpg.jpeg',n.t,n.tag+' · '+n.d,'inner-banner small')}
+<section><div class="container" style="max-width:900px"><div class="${n.logo?'news-logo':''}"><img src="${U+n.img}" alt="" style="width:100%;margin-bottom:34px"></div><p style="font-size:18px">${n.x}</p>
+<div style="margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><a class="btn outline" href="#/news">← All News</a>${NEWS[+i+1]?`<a class="btn" href="#/news/${+i+1}">Next: ${NEWS[+i+1].t.slice(0,32)}… ${arr}</a>`:''}</div></div></section>`};
+P.events=()=>`
+${banner(U+'2026/06/Alegria_-Cntent-image-1.jpeg','Events','Launches, open houses and exhibitions','inner-banner small')}
+<section><div class="container">
+<div class="faq-tabs" style="justify-content:flex-start;margin-top:0"><button class="btn dark">Upcoming Events</button><button class="btn outline">Past Events</button></div>
+<div class="ev-list">${EVENTS.map((e,i)=>`<div class="ev"><div class="im"><img loading="lazy" src="${U+e.img}" alt=""><span class="badge">${e.status}</span></div><div class="tx"><span class="when">${e.when}</span><h3>${e.t}</h3><p class="where">${e.where}</p><p>${e.x}</p><button class="btn" onclick="rsvp(${i})">RSVP ${arr}</button></div></div>`).join('')}</div>
+</div></section>
+<div class="modal" id="rsvp" onclick="if(event.target===this)this.classList.remove('open')"><div class="box"><button class="x" onclick="document.getElementById('rsvp').classList.remove('open')">✕</button><h2 id="rsvpT">RSVP</h2><p>Reserve your place and we will share the date and details with you.</p>
+<form class="form" style="grid-template-columns:1fr 1fr;margin-top:20px" onsubmit="event.preventDefault();${thx('Your registration has been received. We will send you the event details.')}"><input class="full" placeholder="Enter Your Full Name*" required><input type="email" placeholder="Email*" required><input placeholder="Enter your Mobile Number*" required><input placeholder="City*" required><input type="number" min="1" placeholder="Number of People*" required><label class="full note"><input type="checkbox" style="width:auto"> I agree to receive event updates</label><div class="full"><button class="btn">Submit ${arr}</button></div></form></div></div>`;
+function rsvp(i){document.getElementById('rsvpT').textContent='RSVP – '+EVENTS[i].t;document.getElementById('rsvp').classList.add('open')}
+
+/* ===== Contact sub-pages ===== */
+P['join-us']=()=>`
+${banner(U+'2026/08/CAREER-Hero-image.jpg','Join Us','Build the future of integrated communities with RAFAL','inner-banner small')}
+<section><div class="container">
+<div class="join-grid">
+<div class="jc"><span class="tag">Careers</span><h2>Join Our Team</h2><p>Explore opportunities across development, sales, marketing, finance, project management and property operations. If you are looking to build a career with one of Saudi Arabia’s leading real estate developers, we would like to hear from you.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#/career-opening">Open Positions ${arr}</a><button class="btn outline" onclick="joinForm('career')">Apply Online</button></div></div>
+<div class="jc"><span class="tag">Partnerships</span><h2>Become a Partner</h2><p>Connect with our partnership team to explore investment and development opportunities with RAFAL. We partner with funds, land owners and institutional investors, typically through an SPV structure with an agreed equity split.</p><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" onclick="joinForm('partner')">Register as Partner ${arr}</button></div></div>
+</div>
+<div id="joinForm"></div>
+</div></section>`;
+function joinForm(k){const box=document.getElementById('joinForm');
+ box.innerHTML=k==='career'?`<div class="reg fade" style="padding:50px;margin-top:40px"><h2 class="center">Apply Online</h2><form class="form" onsubmit="event.preventDefault();${thx('Your application has been received. Our HR team will be in touch.')}"><input placeholder="Full Name*" required><input type="email" placeholder="Email*" required><input placeholder="Mobile Number*" required><select><option>Area of Interest</option><option>Development</option><option>Sales</option><option>Marketing</option><option>Finance</option><option>Project Management</option><option>Property Operations</option><option>Internship</option></select><div class="full"><p class="note" style="margin-bottom:6px">Upload your CV*</p><input type="file" required></div><textarea class="full" placeholder="Tell us about yourself"></textarea><div class="full"><button class="btn">Submit Application ${arr}</button></div></form></div>`
+ :`<div class="reg fade" style="padding:50px;margin-top:40px"><h2 class="center">Register as Partner</h2><form class="form" onsubmit="event.preventDefault();${thx('Thank you for your interest. Our partnership team will contact you.')}"><input placeholder="Company Name*" required><input placeholder="Contact Person*" required><input type="email" placeholder="Email*" required><input placeholder="Mobile Number*" required><select class="full"><option>Partnership Type</option><option>Investment / Fund</option><option>Land Owner</option><option>Development Partner</option><option>Supplier / Service Provider</option></select><textarea class="full" placeholder="Tell us about the opportunity"></textarea><div class="full"><button class="btn">Submit ${arr}</button></div></form></div>`;
+ box.scrollIntoView({behavior:'smooth',block:'start'})}
+P['general-inquiry']=()=>`
+${banner(U+'2026/08/Supporting-Our-Communities.jpg','General Inquiry','We are here to help','inner-banner small')}
+<section><div class="container two" style="align-items:start">
+<div><h2>How Can We Help?</h2><p>Whether you are looking to buy, rent, invest or partner with RAFAL, send us your question and the right team will get back to you.</p>
+<div class="info" style="margin-top:30px"><div class="row"><div><h3>Call Center</h3><p>+966 9200 10 313<br>From outside KSA: +966 920010313</p></div></div><div class="row"><div><h3>Email</h3><p>info@rafal.com.sa</p></div></div><div class="row"><div><h3>Head Office</h3><p>Ascott Rafal Hotel, Olaya Main Street, Riyadh</p></div></div></div></div>
+<div class="reg" style="padding:40px"><form class="form" style="margin:0" onsubmit="event.preventDefault();${thx('Your inquiry has been received. We will get back to you shortly.')}">
+<select class="full" required><option value="">Inquiry Type*</option><option>Sales &amp; Availability</option><option>Leasing</option><option>RAFAL Care / Maintenance</option><option>Investment &amp; Partnerships</option><option>Media</option><option>Other</option></select>
+<input placeholder="First Name*" required><input placeholder="Last Name*" required><input placeholder="Mobile Number*" required><input type="email" placeholder="Email*" required>
+<select class="full"><option>Related Project (optional)</option>${C.map(c=>`<option>${c.name}</option>`).join('')}</select>
+<textarea class="full" placeholder="Your Message*" required></textarea><div class="full"><button class="btn">Send Inquiry ${arr}</button></div><p class="note full">By submitting this form, you agree to our Privacy Policy and Terms & Conditions.</p></form></div>
+</div></section>`;
+
+P.notfound=()=>`<section class="center"><div class="container"><h2>Page not found</h2><a class="btn" href="#/">Back Home</a></div></section>`;
+
+
+/* ================= MOTION ================= */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let rvIO=null;
+function decorate(root){root=root||document.getElementById('app');if(RM)return;
+  // Ken Burns hero backgrounds
+  root.querySelectorAll('.hero').forEach(h=>{if(h.querySelector('.kb,video'))return;const bg=h.style.backgroundImage;if(!bg)return;const k=document.createElement('div');k.className='kb';k.style.backgroundImage=bg;h.prepend(k);h.style.backgroundImage='none'});
+  const add=(sel,cls,stagger)=>root.querySelectorAll(sel).forEach((el,i)=>{if(el.classList.contains('rv')||el.closest('.hero'))return;el.classList.add('rv');if(cls)el.classList.add(cls);if(stagger){const sibs=[...el.parentNode.children];el.style.setProperty('--d',(Math.min(sibs.indexOf(el),8)*stagger)+'s')}});
+  add('section h2:not(.num)');
+  add('section .container > p, .about-intro p, .why .intro, .ov p, .units p, .loc p, .inspire .box p, .msg p, .msg .who, .legal p, .legal li, .comm-cta, .faq-tabs');
+  add('.ncard, .ev, .jc, .news-feat, .card, .pcard, .dev-card, .share .c, .awards .c, .vm .c, .icards li, .hl .c, .people .c, .hours .c, .am li, .stats li, .facts li, .faq details, .sm li',null,.08);
+  add('.why-list li',null,.12);
+  add('.tl .tx','rv-l');add('.msg > img, .two > img','rv-z');
+  add('.units .plan, .loc iframe, .ct-grid > div, .info .row',null,.1);
+  add('.band',null,.12);
+  root.querySelectorAll('.tl img, .two > img').forEach(im=>{const w=im.parentNode;if(!w.classList.contains('img-rv')&&!im.closest('.img-rv')){}});
+  if(!rvIO)rvIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rvIO.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  root.querySelectorAll('.rv:not(.in)').forEach(el=>rvIO.observe(el));
+}
+// header shrink, progress bar, subtle parallax
+(()=>{const hd=document.querySelector('header'),pr=document.getElementById('prog');let tick=false;
+  const upd=()=>{tick=false;const y=scrollY,h=document.documentElement.scrollHeight-innerHeight;hd.classList.toggle('scrolled',y>40);pr.style.transform=`scaleX(${h>0?y/h:0})`;
+    if(RM)return;document.querySelectorAll('.inspire,.single-img').forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const p=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.backgroundPosition=`center ${50+p*18}%`});
+    const kb=document.querySelector('#app .hero video, #app .hero .kb');if(kb&&y<innerHeight){kb.style.translate=`0 ${y*.3}px`;const hin=document.querySelector('#app .hero .in');if(hin){hin.style.translate=`0 ${y*.15}px`;hin.style.opacity=Math.max(0,1-y/(innerHeight*.7))}}};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});addEventListener('resize',upd);upd()})();
+
+/* ================= SEARCH ================= */
+const PAGES=[['about-rafal','Home – About Rafal','welcome vision communities development verticals build to sell rent suit hive'],['overview','Who We Are – Overview','milestone transactions vision mission core values shareholders awards muhaidib lafana tawazon'],['our-leadership','Our Leadership','chairman ceo message board of directors management'],['our-journey','Our Journey','founding story timeline history 2007 divestiture citic hive tokenized'],['communities','All Communities','projects properties apartments villas offices hotel'],['contact','Contact Us','address phone email location working hours head quarter sales office map'],['rafal-care','Rafal Care','maintenance support service request vendor registration'],['career','Careers','jobs life at rafal values academy work'],['career-opening','Open Positions','jobs internship vacancies'],['faqs','FAQs','frequently asked questions'],['news','Our News','media announcements press milestones'],['events','Events','launch open house exhibition rsvp'],['join-us','Join Us','careers jobs partner partnership invest'],['general-inquiry','General Inquiry','question contact enquiry message'],['privacy-policy','Privacy Policy','data cookies rights'],['terms-and-conditions','Terms & Conditions','terms of use legal'],['sitemap','Site Map','all pages']];
+function buildIndex(){const ix=[];
+  C.forEach(c=>ix.push({g:'Communities',t:c.name,d:c.type+' · '+c.status,x:[c.name,c.type,c.status,c.overview,c.loc,c.am.join(' ')].join(' '),go:'communities/'+c.slug,img:c.thumb}));
+  PAGES.forEach(p=>ix.push({g:'Pages',t:p[1],d:p[2].split(' ').slice(0,6).join(', '),x:p[1]+' '+p[2],go:p[0]}));
+  Object.entries(FAQS).forEach(([cat,l])=>l.forEach(q=>ix.push({g:'Questions',t:q[0],d:q[1],x:q[0]+' '+q[1],go:'faqs'})));
+  C.forEach(c=>c.faqs.forEach(q=>ix.push({g:'Questions',t:c.name+': '+q[0],d:q[1],x:c.name+' '+q[0]+' '+q[1],go:'communities/'+c.slug})));
+  NEWS.forEach((n,i)=>ix.push({g:'News',t:n.t,d:n.x,x:n.t+' '+n.x+' '+n.tag,go:'news/'+i}));
+  JOURNEY.forEach(j=>ix.push({g:'Our Journey',t:j[0]+' – '+j[1],d:j[2],x:j.join(' '),go:'our-journey'}));
+  return ix}
+let SIX=null,sSel=0,sHits=[];
+const esc=t=>t.replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const hi=(t,q)=>{t=esc(t.replace(/<[^>]+>/g,''));if(!q)return t;q.split(/\s+/).filter(Boolean).forEach(w=>{t=t.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>')});return t};
+function doSearch(q){const box=document.getElementById('sRes');q=q.trim();if(!SIX)SIX=buildIndex();
+  if(q.length<2){box.classList.remove('has');box.innerHTML='';sHits=[];return}
+  const ws=q.toLowerCase().split(/\s+/);
+  sHits=SIX.map(it=>{const x=it.x.toLowerCase(),t=it.t.toLowerCase();let sc=0;for(const w of ws){if(!x.includes(w))return null;sc+=t.includes(w)?(t.startsWith(w)?6:4):1}if(it.g==='Communities')sc+=2;return[sc,it]}).filter(Boolean).sort((a,b)=>b[0]-a[0]).slice(0,10).map(a=>a[1]);
+  sSel=0;
+  if(!sHits.length){box.innerHTML=`<div class="in"><div class="s-empty">No results for “${esc(q)}”.</div></div>`;box.classList.add('has');return}
+  let g='',html='<div class="in">';sHits.forEach((it,i)=>{if(it.g!==g){g=it.g;html+=`<h5>${g}</h5>`}
+    const im=it.img?`<img src="${(window.IMGMAP&&IMGMAP[it.img])||it.img}" alt="">`:'';
+    html+=`<div class="s-item ${i===0?'sel':''}" data-i="${i}" style="animation-delay:${i*.035}s">${im}<div><b>${hi(it.t,q)}</b><small>${hi(it.d.slice(0,140),q)}</small></div></div>`});
+  box.innerHTML=html+'</div>';box.classList.add('has');
+  box.querySelectorAll('.s-item').forEach(el=>el.addEventListener('click',()=>pick(+el.dataset.i)))}
+function pick(i){const it=sHits[i];if(!it)return;closeSearch();go(it.go)}
+function openSearch(){const hd=document.querySelector('header');hd.classList.add('searching');setTimeout(()=>document.getElementById('sInput').focus(),250)}
+function closeSearch(){const hd=document.querySelector('header'),inp=document.getElementById('sInput');hd.classList.remove('searching');inp.value='';doSearch('');inp.blur()}
+document.getElementById('sOpen').addEventListener('click',e=>{e.stopPropagation();openSearch()});
+document.getElementById('sClose').addEventListener('click',e=>{e.stopPropagation();closeSearch()});
+document.getElementById('sInput').addEventListener('input',e=>doSearch(e.target.value));
+document.getElementById('sInput').addEventListener('keydown',e=>{const items=[...document.querySelectorAll('.s-item')];
+  if(e.key==='Escape')closeSearch();
+  else if(e.key==='Enter'){e.preventDefault();pick(sSel)}
+  else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(!items.length)return;sSel=(sSel+(e.key==='ArrowDown'?1:-1)+items.length)%items.length;items.forEach((x,i)=>x.classList.toggle('sel',i===sSel));items[sSel].scrollIntoView({block:'nearest'})}});
+document.addEventListener('click',e=>{const hd=document.querySelector('header');if(hd.classList.contains('searching')&&!hd.contains(e.target))closeSearch()});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&document.activeElement.tagName!=='TEXTAREA'){e.preventDefault();openSearch()}});
+
+/* ================= ROUTER ================= */
+const HOME_ALIAS={'':'about-rafal','about-rafal':'about-rafal','about':'overview','overview':'overview','our-leadership':'our-leadership','our-journey':'our-journey'};
+let CUR=null,VIDEO_BLOB=null;
+function animateNum(el){if(el.dataset.done)return;el.dataset.done=1;const t=el.dataset.count,m=t.match(/[\d,.]+/);if(!m){el.textContent=t;return}
+  const raw=m[0],target=parseFloat(raw.replace(/,/g,'')),dec=(raw.split('.')[1]||'').length,comma=raw.includes(','),pre=t.slice(0,m.index),suf=t.slice(m.index+raw.length);
+  const dur=1800,st=performance.now();
+  const fmt=v=>{let x=v.toFixed(dec);if(comma)x=Number(x).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return pre+x+suf};
+  const step=n=>{const p=Math.min(1,(n-st)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(target*e);if(p<1)requestAnimationFrame(step);else el.textContent=t};requestAnimationFrame(step)}
+function initCounters(){const els=document.querySelectorAll('[data-count]:not([data-done])');if(!els.length)return;
+  if(!('IntersectionObserver' in window)){els.forEach(animateNum);return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){animateNum(e.target);io.unobserve(e.target)}}),{threshold:.4});els.forEach(el=>io.observe(el))}
+function startVideo(){const v=document.querySelector('#app video');if(!v)return;
+  v.muted=true;v.defaultMuted=true;v.playsInline=true;v.loop=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');
+  try{if(VIDEO_SRC.startsWith('data:')){if(!VIDEO_BLOB){const b64=VIDEO_SRC.split(',')[1],bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);VIDEO_BLOB=URL.createObjectURL(new Blob([u],{type:'video/mp4'}))}v.src=VIDEO_BLOB}else if(!v.getAttribute('src'))v.src=VIDEO_SRC}catch(e){}
+  const tryPlay=()=>{const p=v.play();if(p&&p.catch)p.catch(()=>{})};
+  v.addEventListener('canplay',tryPlay,{once:true});v.load();tryPlay();
+  ['click','touchstart','scroll','keydown'].forEach(ev=>document.addEventListener(ev,tryPlay,{once:true,passive:true}));
+}
+function curPath(){try{return (location.hash.replace(/^#\/?/,'')||'').replace(/\/$/,'')}catch(e){return ''}}
+function go(path){CUR=path;try{history.replaceState(null,'','#/'+path)}catch(e){}render(path)}
+function render(p){
+  const h=(typeof p==='string')?p:(CUR!==null?CUR:curPath());
+  if(h==='register-interest')return;
+  const [a,b,c3]=h.split('/');
+  jShown=4;
+  const tab=HOME_ALIAS[a||''];
+  if(tab&&document.getElementById('tabc')){
+    document.getElementById('tabc').outerHTML=`<div id="tabc" class="fade">${T[tab]()}</div>`;
+    document.querySelectorAll('#tabbar a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#/'+tab));
+    typeof fixImgs==='function'&&fixImgs();initCounters();decorate(document.getElementById('tabc'));
+    const bar=document.getElementById('tabbar');window.scrollTo({top:a?bar.offsetTop-76:0,behavior:'smooth'});
+  } else {
+    let html;
+    if(tab)html=P.home(tab);else if(a==='news'&&b!==undefined&&b!=='')html=P.newsItem(b);else if(a==='communities'&&(b==='under-sale'||b==='for-rent'))html=P.communities(b,c3);else if(a==='communities'&&b)html=P.community(b);else html=(P[a]||P.notfound)();
+    document.getElementById('app').innerHTML=`<div class="fade">${html}</div>`;
+    window.scrollTo(0,(tab&&tab!=='about-rafal')?document.getElementById('tabbar').offsetTop-76:0);
+    typeof fixImgs==='function'&&fixImgs();
+    startVideo();decorate();initCounters();
+  }
+  document.querySelectorAll('.nav a.m').forEach(l=>l.classList.toggle('active',l.dataset.r===a||(l.dataset.r==='media'&&['news','events'].includes(a))||(l.dataset.r==='contact'&&['join-us','general-inquiry'].includes(a))||(l.dataset.r==='overview'&&['overview','our-leadership','our-journey','about','about-rafal'].includes(a))));
+}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#/"],a[href="#"]');if(!a)return;e.preventDefault();const h=a.getAttribute('href');if(h==='#')return;document.querySelector('.mob-menu')?.classList.remove('open');go(h.replace(/^#\/?/,'').replace(/\/$/,''))},true);
+(()=>{const f=document.getElementById('fab');let t;
+  const open=()=>{clearTimeout(t);f.classList.add('open')},close=()=>{t=setTimeout(()=>f.classList.remove('open'),250)};
+  if(matchMedia('(hover:hover)').matches){f.addEventListener('mouseenter',open);f.addEventListener('mouseleave',close)}
+  f.querySelector('.fab-btn').addEventListener('click',e=>{e.stopPropagation();f.classList.toggle('open')});
+  f.querySelectorAll('.fab-items a').forEach(a=>a.addEventListener('click',()=>f.classList.remove('open')));
+  document.addEventListener('click',e=>{if(!f.contains(e.target))f.classList.remove('open')});})();
+(()=>{const sub=document.querySelector('.dd-sub');if(sub){sub.addEventListener('mouseenter',()=>{const r=sub.getBoundingClientRect();sub.classList.toggle('flip',r.right+240>innerWidth)});
+  if(!matchMedia('(hover:hover)').matches)sub.querySelector('.has-sub').addEventListener('click',e=>{if(!sub.classList.contains('open')){e.preventDefault();e.stopImmediatePropagation();const r=sub.getBoundingClientRect();sub.classList.toggle('flip',r.right+240>innerWidth);sub.classList.add('open')}},true)}})();
+document.querySelectorAll('.dd').forEach(d=>{
+  d.addEventListener('mouseleave',()=>{d.classList.remove('open');d.querySelector('.dd-sub')?.classList.remove('open')});
+  d.querySelectorAll('.dd-menu a').forEach(a=>a.addEventListener('click',()=>{d.classList.remove('open');d.classList.add('closing');setTimeout(()=>d.classList.remove('closing'),400)}));
+  if(!matchMedia('(hover:hover)').matches)d.querySelector('a.m').addEventListener('click',e=>{if(!d.classList.contains('open')){e.preventDefault();e.stopImmediatePropagation();document.querySelectorAll('.dd.open').forEach(o=>o.classList.remove('open'));d.classList.add('open')}},true);});
+window.addEventListener('hashchange',()=>{const p=curPath();if(p!==CUR&&p!=='register-interest'){CUR=p;render(p)}});render();
+function slide(d){const s=document.getElementById('slider');s.scrollBy({left:d*s.clientWidth/3,behavior:'smooth'})}
+function faqTab(btn,k){btn.parentNode.querySelectorAll('button').forEach(b=>{b.classList.remove('dark');b.classList.add('outline')});btn.classList.add('dark');btn.classList.remove('outline');document.getElementById('faqbox').innerHTML=faqHtml(FAQS[k])}
+function locTab(btn,q){btn.parentNode.querySelectorAll('button').forEach(b=>{b.className='btn outline'});btn.className='btn dark';document.getElementById('ctmap').src='https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=14&output=embed'}
+</script>
+</body>
+</html>
