@@ -179,7 +179,7 @@ footer a:hover{color:var(--gold)}
 .people .c img{background:var(--cream);aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%}
 .people h3{margin-top:14px;font-size:18px}
 .people p{font-size:14px}
-.people.mg{display:flex;flex-wrap:wrap;justify-content:center}
+.people.mg{display:flex;flex-wrap:wrap;justify-content:flex-start}
 .people.mg .c{width:calc((100% - 72px)/4)}
 .people.mg .c img{aspect-ratio:15/16}
 .people .c .bio{font-size:13px;color:var(--grey);margin-top:8px;line-height:1.6}
@@ -795,11 +795,11 @@ const BOARD=[['Sulaiman Al Muhaidib','Chairman','2026/08/Sulaiman-Al-Muhaidib-1.
 const MGMT=[
 ['Elias Abou Samra','CEO – Rafal','assets/img/mgmt-elias-abousamra-ceo-rafal.webp','Seasoned real estate executive with 18 years in the Saudi market, leading RAFAL’s post-COVID transformation with 16x AUM growth and sustained ROE above 15%, and contributing to key national transactions and Vision 2030 initiatives.'],
 ['Abdullah Almazrou','GM Operations','assets/img/mgmt-abdullah-almazrou-ceo-tilal-alkhuzam-top.webp','Executive leader with 30+ years in the Saudi market, driving real estate development, strategy execution, and transformation across sectors, and currently leading Tilal Khuzam’s platform growth under RAFAL in alignment with Vision 2030.'],
-['Taiseer Al Hewiti','Head of Property Management','assets/img/mgmt-taiseer-al-hewiti-acting-head-of-propert.webp','Operations & Property Management expert with 10+ years of expertise in real estate, enhancing governance and efficiency as Head of Property Management while optimizing structures for data-driven decisions.'],
+['Umair Jamal','Head of Finance','assets/img/mgmt-whatsapp-image-2026-10-06-at-4.54.53-pm.webp','A seasoned financial leader with over two decades of experience. His blend of technical rigor, market insight, and collaborative leadership has positioned him as a trusted advisor in the region’s evolving financial and real estate landscape.'],
 ['Mohammed Ansari','Head of The Real Estate Development','assets/img/mgmt-mohammed-ansari-head-of-the-real-estate-.webp','Senior investment leader with over 20 years of experience in real estate development and project finance, driving RAFAL’s strategic expansion into high-value opportunities.'],
 ['Mohammed AlAnsari','Head of Commercial Director','assets/img/mgmt-mohammed-alansari-head-of-commercial.webp','Commercial executive with 10+ years of experience driving growth, transformation, and business performance across multiple industries through strategy, sales, marketing, partnerships, and digital transformation.'],
 ['Haider Khlifat','Head of PMO','assets/img/mgmt-haider-khlifat-head-of-pmo.webp','Project management expert with over 20 years of experience, leading RAFAL’s PMO for strong governance and efficient execution aligned with strategic objectives.'],
-['Umair Jamal','Head of Finance','assets/img/mgmt-whatsapp-image-2026-10-06-at-4.54.53-pm.webp','A seasoned financial leader with over two decades of experience. His blend of technical rigor, market insight, and collaborative leadership has positioned him as a trusted advisor in the region’s evolving financial and real estate landscape.']];
+['Taiseer Al Hewiti','Head of Property Management','assets/img/mgmt-taiseer-al-hewiti-acting-head-of-propert.webp','Operations & Property Management expert with 10+ years of expertise in real estate, enhancing governance and efficiency as Head of Property Management while optimizing structures for data-driven decisions.']];
 const mcard=p=>`<div class="c"><img loading="lazy" src="${p[2].startsWith('assets/')?p[2]:U+p[2]}" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p>${p[3]?`<p class="bio">${p[3]}</p>`:''}</div>`;
 const mgmt=l=>`<div class="people mg">${l.map(mcard).join('')}</div>`;
 const people=l=>`<div class="people">${l.map(p=>`<div class="c"><img loading="lazy" src="${U+p[2]}" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div>`;
