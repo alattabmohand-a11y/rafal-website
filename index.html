@@ -282,7 +282,8 @@ footer a:hover{color:var(--gold)}
 .band.b .btn{background:var(--brown)}
 .pl{position:relative;height:970px;max-height:100vh;min-height:640px;background:#3a3a3a;overflow:hidden;padding:0}
 .pl-map{position:absolute;inset:0;z-index:0;background:#3a3a3a}
-.pl-tint{position:absolute;inset:0;background:rgba(20,20,20,.58);z-index:401;pointer-events:none}
+.pl .leaflet-tile-pane{filter:grayscale(1) brightness(.62) contrast(.9)}
+.pl .leaflet-tile-pane:after{content:"";position:absolute;inset:-5000px;background:rgba(20,20,20,.35);pointer-events:none}
 .pl .leaflet-marker-pane{z-index:620}.pl .leaflet-overlay-pane{z-index:610}
 .pl-ui{position:absolute;inset:0;z-index:700;pointer-events:none;max-width:var(--max);margin:0 auto;padding:0 20px}
 .pl-text{position:absolute;top:110px;left:20px;max-width:650px;pointer-events:auto}
@@ -298,7 +299,7 @@ footer a:hover{color:var(--gold)}
 .pl-zoom button:hover{background:rgba(255,255,255,.12)}
 .pl-pm{background:none;border:0}
 .pl-proj{width:96px;height:96px;border-radius:50%;border:2px solid #C09C4F;background:rgba(192,156,79,.2);box-shadow:0 0 18px rgba(192,156,79,.45);display:flex;align-items:center;justify-content:center}
-.pl-proj img{width:72px;height:auto}
+.pl .pl-proj img{width:72px!important;height:auto!important;position:static}
 .pl-proj i{width:16px;height:16px;border-radius:50%;background:#C09C4F}
 .pl-pt{background:none;border:0;cursor:pointer}
 .pl-pt span{display:block;width:42px;height:42px;border-radius:50%;border:2px solid #fff;position:relative}
@@ -886,7 +887,7 @@ let PLM=null,PLL=null,PLD=null;
 function plLoad(cb){if(window.L)return cb();if(!document.getElementById('lfcss')){const l=document.createElement('link');l.id='lfcss';l.rel='stylesheet';l.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(l)}const sc=document.createElement('script');sc.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';sc.onload=cb;document.head.appendChild(sc)}
 function initPMap(){const el=document.getElementById('plmap');if(!el)return;const d=PLMAPS[el.dataset.slug];if(!d)return;PLD=d;plLoad(()=>{if(PLM){PLM.remove();PLM=null}
  PLM=L.map(el,{zoomControl:false,scrollWheelZoom:false,attributionControl:true}).setView([d.lat,d.lng],d.z);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',{subdomains:'abcd',maxZoom:19,attribution:'&copy; OpenStreetMap &copy; CARTO'}).addTo(PLM);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(PLM);
  const pm=L.divIcon({className:'pl-pm',html:`<div class="pl-proj">${d.logo?`<img src="${d.logo}" alt="">`:'<i></i>'}</div>`,iconSize:[96,96],iconAnchor:[48,48]});
  L.marker([d.lat,d.lng],{icon:pm,zIndexOffset:1000,interactive:false}).addTo(PLM);
  PLL=L.layerGroup().addTo(PLM);plCat(0)})}
@@ -907,7 +908,7 @@ ${banner(c.hero,c.name,'','inner-banner p-hero',``)}
 <div class="wrap"><div class="plan"><div class="tabs">${c.unit.floors.map((f,i)=>`<button class="${i?'':'on'}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${f}</button>`).join('')}</div><img src="${U+c.unit.img}" alt="Floor plan"></div>
 <div><h3>${c.unit.t}</h3><p>${c.unit.d}</p><a class="btn" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Register Your Interest ${arr}</a></div></div></div></section>
 <div class="bands"><div class="band a" style="grid-column:1/-1"><h2>Contact Your Sales Consultant</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tel:+966920010313">Contact Now ${arr}</a>${c.visit?`<a class="btn outline" style="border-color:#fff;color:#fff" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Book Appointment to Visit</a>`:''}</div></div></div>
-<section class="pl" id="prime-locations"><div class="pl-map" id="plmap" data-slug="${slug}"></div><div class="pl-tint"></div><div class="pl-ui"><div class="pl-text"><h2>Prime Locations</h2><p>${(PLMAPS[slug]&&PLMAPS[slug].desc)||c.loc}</p></div><div class="pl-tabs" role="tablist" aria-label="Location categories">${((PLMAPS[slug]||{}).cats||[]).map((k,i)=>`<button type="button" role="tab" aria-label="${k.l}" title="${k.l}" class="${i?'':'on'}" onclick="plCat(${i},this)"><img src="${k.i}" alt=""></button>`).join('')}</div><div class="pl-zoom"><button type="button" aria-label="Zoom in" onclick="PLM&&PLM.zoomIn()">+</button><button type="button" aria-label="Zoom out" onclick="PLM&&PLM.zoomOut()">−</button></div></div></section>
+<section class="pl" id="prime-locations"><div class="pl-map" id="plmap" data-slug="${slug}"></div><div class="pl-ui"><div class="pl-text"><h2>Prime Locations</h2><p>${(PLMAPS[slug]&&PLMAPS[slug].desc)||c.loc}</p></div><div class="pl-tabs" role="tablist" aria-label="Location categories">${((PLMAPS[slug]||{}).cats||[]).map((k,i)=>`<button type="button" role="tab" aria-label="${k.l}" title="${k.l}" class="${i?'':'on'}" onclick="plCat(${i},this)"><img src="${k.i}" alt=""></button>`).join('')}</div><div class="pl-zoom"><button type="button" aria-label="Zoom in" onclick="PLM&&PLM.zoomIn()">+</button><button type="button" aria-label="Zoom out" onclick="PLM&&PLM.zoomOut()">−</button></div></div></section>
 ${c.inspBg?`<section class="inspire" style="background-image:url('${c.inspBg}')"><div class="container"><div class="box"><h2>Communities That Inspire</h2>${c.insp?`<p>${c.insp}</p>`:''}</div></div></section>`:''}
 ${c.faqs.length?`<section><div class="container"><h2 class="center">FAQs</h2>${faqHtml(c.faqs)}</div></section>`:''}
 ${regForm()}
