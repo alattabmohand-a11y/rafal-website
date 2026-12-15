@@ -172,12 +172,13 @@ footer a:hover{color:var(--gold)}
 .awards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
 .awards .c{background:var(--cream);padding:34px;border-top:3px solid var(--gold)}
 .awards.feat{grid-template-columns:repeat(3,1fr)}
-.awards.feat{margin-top:70px}
-.awards .c.lg{position:relative;display:flex;align-items:center;min-height:330px;padding:34px 140px 34px 34px;overflow:visible}
+.awards.feat{margin-top:60px}
+.awards .c.lg{position:relative;display:flex;align-items:center;min-height:200px;padding:28px 112px 28px 30px;overflow:visible}
 .awards .c.lg .tx{flex:1}
-.awards .c.lg h3{font-size:22px;line-height:1.35;margin:0}
-.awards .c.lg.nologo{padding-right:38px}
-.awards .c.lg .logo{position:absolute;top:-25px;right:28px;width:78px;height:auto}
+.awards .c.lg h3{font-size:20px;line-height:1.35;margin:0}
+.awards .c.lg .logo{position:absolute;top:-22px;right:26px;width:56px;height:auto}
+.awards .c.lg.em{padding-right:150px}
+.awards .c.lg.em .logo{top:50%;right:24px;width:112px;transform:translateY(-50%)}
 .awards.feat+.awards{margin-top:24px}
 @media(max-width:900px){.awards.feat{grid-template-columns:1fr}}
 .awards h3{font-size:19px;margin-bottom:12px}
@@ -847,7 +848,7 @@ T.overview=()=>`
 <div class="awards feat">
 <div class="c lg"><div class="tx"><h3>Landscape Architecture Award – Tilal Khuzam</h3></div><img class="logo" src="assets/img/award-sapa-landscape-architecture.webp" alt="Saudi Arabia Property Awards 2026–2027 – Landscape Architecture"></div>
 <div class="c lg"><div class="tx"><h3>Architecture Multiple Residence Award – Tilal Khuzam</h3></div><img class="logo" src="assets/img/award-sapa-architecture-multiple-residence.webp" alt="Saudi Arabia Property Awards 2026–2027 – Architecture Multiple Residence"></div>
-<div class="c lg nologo"><div class="tx"><h3>Winner of The Best Real-Estate Developer in KSA by Euromoney in the Middle East</h3></div></div>
+<div class="c lg em"><div class="tx"><h3>Winner of The Best Real-Estate Developer in KSA by Euromoney in the Middle East</h3></div><img class="logo" src="assets/img/award-euromoney-2012.svg" alt="Euromoney 2012"></div>
 </div>
 </div></section>`;
 
