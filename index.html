@@ -158,10 +158,10 @@ footer a:hover{color:var(--gold)}
 /* About cards */
 .vm{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:50px}
 .vm .c{position:relative;display:flex;align-items:center;background:var(--brown);padding:50px 60px;min-height:420px;overflow:hidden}
-.vm .in{position:relative;z-index:1;max-width:380px}
+.vm .vin{position:relative;z-index:1;max-width:380px}
 .vm h3{font-size:40px;line-height:1.1;color:#fff;margin:0 0 30px;font-weight:400}
-.vm .in p{font-size:18px;line-height:1.5;color:#fff;margin:0 0 15px}
-.vm .in p span{color:var(--gold)}
+.vm .vin p{font-size:18px;line-height:1.5;color:#fff;margin:0 0 15px}
+.vm .vin p span{color:var(--gold)}
 .vm .ic{position:absolute;top:0;bottom:0;right:0;width:300px;z-index:0;transform:translate(-30px,60px);pointer-events:none}
 .vm .ic img{width:100%;height:auto;object-fit:contain}
 @media(max-width:1100px){.vm .c{padding:40px}.vm .ic{width:220px;opacity:.7}}
@@ -780,7 +780,7 @@ T['about-rafal']=()=>`
 
 T.overview=()=>`
 <section class="why"><div class="container"><h2>Milestone Transactions</h2><p class="intro">${WHY}</p>${statList(true)}
-<div class="vm"><div class="c"><div class="in"><h3>Vision &amp; Mission</h3><p><span>Vision</span> Leading the future of integrated communities in Saudi Arabia.</p><p><span>Mission</span> Creating iconic developments that enrich lives and create lasting value.</p></div><div class="ic" aria-hidden="true"><img src="assets/img/vision1.webp" alt=""></div></div><div class="c"><div class="in"><h3>Core Values</h3><p><span>Innovation</span> Embracing new concepts to create future-forward communities.</p><p><span>Excellence</span> Setting the highest standards in development and real estate services.</p><p><span>Customer-Centricity</span> Placing residents and stakeholders at the heart of what we do.</p></div><div class="ic" aria-hidden="true"><img src="assets/img/vision2.webp" alt=""></div></div></div></div></section>
+<div class="vm"><div class="c"><div class="vin"><h3>Vision &amp; Mission</h3><p><span>Vision</span> Leading the future of integrated communities in Saudi Arabia.</p><p><span>Mission</span> Creating iconic developments that enrich lives and create lasting value.</p></div><div class="ic" aria-hidden="true"><img src="assets/img/vision1.webp" alt=""></div></div><div class="c"><div class="vin"><h3>Core Values</h3><p><span>Innovation</span> Embracing new concepts to create future-forward communities.</p><p><span>Excellence</span> Setting the highest standards in development and real estate services.</p><p><span>Customer-Centricity</span> Placing residents and stakeholders at the heart of what we do.</p></div><div class="ic" aria-hidden="true"><img src="assets/img/vision2.webp" alt=""></div></div></div></div></section>
 <section style="background:var(--cream2)"><div class="container"><h2>Shareholders</h2><p style="max-width:800px">RAFAL is backed by leading business groups in the Kingdom. Our shareholders bring decades of industry experience, financial strength and strategic reach that underpin every community we develop.</p>
 <div class="share">
 <div class="c" style="background:#fff"><img src="${U}2026/08/Al-Muhaidib-1.png" alt=""><h3>Al Muhaidib Group</h3><p>For nearly 80 years, Al Muhaidib Group has been recognized as one of the largest and most diversified family business groups in Saudi Arabia, with interests spanning retail, building materials, food, finance and real estate.</p></div>
