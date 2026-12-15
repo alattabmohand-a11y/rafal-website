@@ -179,21 +179,10 @@ footer a:hover{color:var(--gold)}
 .people .c img{background:var(--cream);aspect-ratio:3/4;object-fit:cover;object-position:top;width:100%}
 .people h3{margin-top:14px;font-size:18px}
 .people p{font-size:14px}
-.mgmt{margin-top:48px}
-.mrow{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
-.mrow.top{grid-template-columns:repeat(2,minmax(0,520px));justify-content:center;gap:48px;margin-bottom:56px}
-.mc .ph{background:linear-gradient(180deg,#D8C49A 0%,#EFE6D2 55%,#fff 100%);aspect-ratio:1/1;overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
-.mc .ph img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
-.mc:hover .ph img{transform:scale(1.04)}
-.mc .tx{text-align:center;padding-top:16px}
-.mc h3{font-family:var(--head);font-style:italic;color:var(--gold);font-size:21px;margin:0 0 2px}
-.mc .ro{font-size:14px;color:var(--brown);margin-bottom:12px}
-.mc p{font-size:14px;line-height:1.6;color:var(--grey);text-align:left}
-.mc.top{display:grid;grid-template-columns:200px 1fr;gap:22px;align-items:start}
-.mc.top .tx{padding-top:0;text-align:left}
-@media(max-width:1100px){.mrow{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:900px){.mrow.top{grid-template-columns:1fr}.mrow{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.mrow{grid-template-columns:1fr}.mc.top{grid-template-columns:1fr}.mc.top .tx{text-align:center}}
+.people.mtop{grid-template-columns:repeat(2,calc((100% - 72px)/4));justify-content:center}
+.people.mbot{grid-template-columns:repeat(5,1fr)}
+.people .c .bio{font-size:13px;color:var(--grey);margin-top:8px;line-height:1.6}
+@media(max-width:900px){.people.mtop{grid-template-columns:1fr 1fr}.people.mbot{grid-template-columns:1fr 1fr}}
 @media(max-width:900px){.msg,.msg.rev{grid-template-columns:1fr}.msg.rev img{order:0}.people{grid-template-columns:1fr 1fr}}
 
 /* Journey */
@@ -810,8 +799,8 @@ const MGMT=[
 ['Mohammed AlAnsari','Head of Commercial Director','assets/img/mohammed-alansari-head-of-commercial.webp','Commercial executive with 10+ years of experience driving growth, transformation, and business performance across multiple industries through strategy, sales, marketing, partnerships, and digital transformation.'],
 ['Haider Khlifat','Head of PMO','2026/08/Haider-khlifat-Head-of-PMO.png','Project management expert with over 20 years of experience, leading RAFAL’s PMO for strong governance and efficient execution aligned with strategic objectives.'],
 ['Umair Jamal','Head of Finance','2026/10/WhatsApp-Image-2026-10-06-at-4.54.53-PM.png','A seasoned financial leader with over two decades of experience. His blend of technical rigor, market insight, and collaborative leadership has positioned him as a trusted advisor in the region’s evolving financial and real estate landscape.']];
-const mcard=(p,top)=>`<div class="mc${top?' top':''}"><div class="ph"><img loading="lazy" src="${p[2].startsWith('assets/')?p[2]:U+p[2]}" alt="${p[0]}"></div><div class="tx"><h3>${p[0]}</h3><div class="ro">${p[1]}</div><p>${p[3]}</p></div></div>`;
-const mgmt=l=>`<div class="mgmt"><div class="mrow top">${l.slice(0,2).map(p=>mcard(p,1)).join('')}</div><div class="mrow">${l.slice(2).map(p=>mcard(p)).join('')}</div></div>`;
+const mcard=p=>`<div class="c"><img loading="lazy" src="${p[2].startsWith('assets/')?p[2]:U+p[2]}" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p>${p[3]?`<p class="bio">${p[3]}</p>`:''}</div>`;
+const mgmt=l=>`<div class="people mtop">${l.slice(0,2).map(mcard).join('')}</div><div class="people mbot">${l.slice(2).map(mcard).join('')}</div>`;
 const people=l=>`<div class="people">${l.map(p=>`<div class="c"><img loading="lazy" src="${U+p[2]}" alt="${p[0]}"><h3>${p[0]}</h3><p>${p[1]}</p></div>`).join('')}</div>`;
 T['our-leadership']=()=>`
 <section><div class="container">
