@@ -244,14 +244,30 @@ footer a:hover{color:var(--gold)}
 .stats li:last-child{border:0}
 .stats b{display:block;font-family:var(--head);font-weight:500;color:var(--brown);font-size:19px;margin-bottom:6px;line-height:1.35}
 .stats span{font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:.8px}
-.hl{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px}
-.hl .c img{aspect-ratio:1;object-fit:cover;width:100%;background:var(--cream)}
-.hl h3{margin:16px 0 8px;font-size:20px}
-.hl p{font-size:15px}
-.am{background:var(--cream)}
-.am ul{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:34px;list-style:none}
-.am li{background:#fff;padding:18px 20px;display:flex;gap:12px;align-items:center;color:var(--brown)}
-.am li:before{content:"";width:8px;height:8px;background:var(--gold);transform:rotate(45deg);flex:none}
+.khs{background:linear-gradient(#F8F7F5 0,#F8F7F5 calc(100% - 140px),#fff calc(100% - 140px))}
+.kh-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:50px}
+.kh-nav{display:flex;gap:20px;flex:none;margin-bottom:10px}
+.kh-nav button{background:none;border:0;width:30px;height:50px;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+.kh-nav button:disabled{opacity:.3;cursor:default}
+.kh-nav img{width:24px;height:49px}
+.kh-track{display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc((100vw - 100%)/-2);padding-right:40px}
+.kh-track::-webkit-scrollbar{display:none}
+.kh{flex:0 0 calc((100% - 45px)/3.5);min-height:320px;background:var(--brown);padding:30px;display:flex;flex-direction:column;justify-content:space-between;scroll-snap-align:start;transition:transform .4s,box-shadow .4s}
+.kh:hover{transform:translateY(-5px);box-shadow:0 18px 36px rgba(66,41,29,.18)}
+.kh h3{color:#F9F6F2;font-size:28px;font-weight:400;line-height:1.15;margin:0 0 20px}
+.kh p{color:#fff;font-size:16px;line-height:1.45;margin:0}
+.kh-ic{min-height:80px;display:flex;align-items:flex-end}
+.kh-ic img{width:48px;height:48px;object-fit:contain}
+@media(max-width:1100px){.kh{flex-basis:calc((100% - 15px)/2.2)}}
+@media(max-width:700px){.kh{flex-basis:85%}.kh-head{flex-direction:column;align-items:flex-start}}
+.am{background:#fff;padding-bottom:0}
+.am-head{margin-bottom:0}
+.amg{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:60px 40px;background:#FAF9F7;padding:70px max(20px,calc((100vw - var(--max))/2 + 20px));margin:50px calc((100vw - 100%)/-2) 0}
+.amg li{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.amg .ai{width:80px;height:80px;display:flex;align-items:center;justify-content:center}
+.amg .ai img{width:80px;height:80px;object-fit:contain}
+.amg p{font-size:20px;line-height:1.35;color:var(--brown);margin:0}
+@media(max-width:900px){.amg{grid-template-columns:repeat(2,1fr);gap:40px 24px}.amg p{font-size:17px}.amg .ai,.amg .ai img{width:60px;height:60px}}
 .units .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;align-items:center;margin-top:30px}
 .units .plan{background:var(--cream2);border:1px solid var(--line);padding:24px}
 .tabs{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
@@ -490,9 +506,6 @@ h2.rv.in:after{width:54px}
 .dev-card{overflow:hidden}.dev-card img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}.dev-card:hover img{transform:scale(1.06)}
 .people .c img{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .6s;filter:grayscale(.35)}
 .people .c{overflow:hidden}.people .c:hover img{transform:scale(1.04);filter:none}
-.hl .c img{transition:transform .9s}.hl .c{overflow:hidden}.hl .c:hover img{transform:scale(1.05)}
-.am li{transition:transform .35s,box-shadow .35s,background .35s}.am li:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(66,41,29,.08)}
-.am li:before{transition:transform .5s}.am li:hover:before{transform:rotate(225deg)}
 .why-list li{transition:padding .4s,background .4s}.why-list li:hover{padding-left:18px;background:linear-gradient(90deg,var(--cream),transparent)}
 .submenu a{position:relative;transition:color .3s}
 .submenu a:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .45s cubic-bezier(.65,0,.35,1)}
@@ -527,7 +540,7 @@ h2.rv.in:after{width:54px}
         <div class="dd-menu">
           <a href="#/communities/under-sale"><span><b>Available Projects</b><small>Homes available to buy</small></span></a>
           <div class="dd-sub">
-            <a href="#/communities/for-rent" class="has-sub"><span><b>Rent Projects</b><small>Residences &amp; offices to lease</small></span><i class="chev"></i></a>
+            <a href="#/communities/for-rent" class="has-sub"><span><b>Rental</b><small>Residences &amp; offices to lease</small></span><i class="chev"></i></a>
             <div class="dd-fly">
               <a href="#/communities/for-rent/commercial"><b>Commercial</b><em>1</em></a>
               <a href="#/communities/for-rent/residential"><b>Residential</b><em>1</em></a>
@@ -841,17 +854,20 @@ ${deal==='for-rent'?`<div class="cat-chips"><div class="container"><a class="${!
 <section class="list-filter" style="background:#fff;padding-top:26px"><div class="container"><button class="btn dark">Show Map</button>${filterSelects(FILTERS.slice(1))}<button class="btn">Find Your Property</button></div></section>
 <section style="padding-top:30px"><div class="container"><div class="grid3">${list.map(pCard).join('')}</div></div></section>`};
 
+function khGo(b,d){const t=b.closest('.container').querySelector('.kh-track');const c=t.querySelector('.kh');t.scrollBy({left:d*(c.offsetWidth+15),behavior:'smooth'})}
+function khNav(t){const n=t.closest('.container').querySelectorAll('.kh-nav button');n[0].disabled=t.scrollLeft<5;n[1].disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-5}
+const AMI={"Clubhouse & Community lounge": "assets/img/am/clubhouse-community-lounge-1.webp", "Swimming Pool & Fitness Center": "assets/img/am/swimming-pool-fitness-center-2.webp", "Central Park & Jogging Tracks": "assets/img/am/central-park-jogging-tracks-1.webp", "Children Play Areas & Kindergarten": "assets/img/am/children-play-areas-kindergarten-1.webp", "Multipurpose Courts": "assets/img/am/multipurpose-courts-1.webp", "Social Centers": "assets/img/am/social-centers.webp", "Retail Shops": "assets/img/am/retail-shops.webp", "Gym": "assets/img/am/gym.webp", "Water Features": "assets/img/am/water-features.webp", "Library": "assets/img/am/library.webp", "Shared Majlis": "assets/img/am/shared-majlis.webp", "Business Park": "assets/img/am/business-park.webp", "Café": "assets/img/am/cafe.webp", "Women’s Center": "assets/img/am/womens-center.webp", "Sports Club": "assets/img/am/sports-club.webp", "Mini-Market": "assets/img/am/mini-market.webp", "Shared Workspaces": "assets/img/am/shared-workspaces.webp", "Green Spaces": "assets/img/am/green-spaces.webp", "Recreational Areas": "assets/img/am/recreational-areas.webp", "Public Spaces": "assets/img/am/public-spaces.webp", "Community Center": "assets/img/am/community-center.webp", "Landscaped Green Areas": "assets/img/am/water-features.webp", "Gated Security": "assets/img/am/gated-security.webp", "Ascott Hotel Services": "assets/img/am/ascott-hotel-services.webp", "Private Reception": "assets/img/am/private-reception.webp", "Elegant Resident Lounge": "assets/img/am/elegant-resident-lounge.webp", "Integrated Building Systems": "assets/img/am/integrated-building-systems.webp", "Playgrounds": "assets/img/am/elegant-resident-lounge-2.webp", "Retail Area": "assets/img/am/retail-area.webp", "Landscaped Green Spaces": "assets/img/am/landscaped-green-spaces.webp", "24/7 Security Systems": "assets/img/am/24x3a7-security-systems.webp", "Public Facilities": "assets/img/am/public-facilities.webp", "Home Cinema": "assets/img/am/home-cinema.webp", "Swimming Pool": "assets/img/am/swimming-pool.webp", "Playground": "assets/img/am/playground.webp", "Courtyards": "assets/img/am/courtyards.webp", "Multi-Function Facilities": "assets/img/am/multi-function-facilities.webp", "24/7 Security": "assets/img/am/24x3a7-security-1.webp", "Landscaped Areas": "assets/img/am/landscaped-areas.webp", "Burj Rafal Hotel JW Marriott": "assets/img/am/ame01.svg", "Resense Spa": "assets/img/am/ame01.svg", "Residential Lobby & Concierge": "assets/img/am/ame01.svg", "Landscaped Courtyards": "assets/img/am/landscaped-courtyards-png.webp", "Meeting Rooms": "assets/img/am/meeting-rooms.webp", "Private Parking": "assets/img/am/private-parking.webp", "Secure Access": "assets/img/am/secure-access.webp", "Swimming Pool (selected villas)": "assets/img/am/swimming-pool-selected-villas.webp", "1,200m Walkway": "assets/img/am/1200m-walkway.webp", "Landscaped Gardens": "assets/img/am/landscaped-gardens.webp", "Fitted Protection Systems": "assets/img/am/fitted-protection-systems.webp", "Fire & Smoke Alarms": "assets/img/am/fire-smoke-alarms.webp", "Gas Leak Alarms": "assets/img/am/gas-leak-alarms.webp", "Double-Glazed Windows": "assets/img/am/double-glazed-windows.webp", "Landline & Internet Connection": "assets/img/am/landline-internet-connection.webp", "Fitted Receiver & Dish": "assets/img/am/fitted-receiver-dish.webp"};
 P.community=(slug)=>{const c=bySlug[slug];if(!c)return P.notfound();return `
 <div class="side-cta"><a class="sc-reg" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView({behavior:'smooth'})"><span>Register Your Interest</span></a>${c.brochure?`<a class="sc-dl" target="_blank" rel="noopener" href="${c.brochure}" title="Download Brochure" aria-label="Download Brochure"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M10 3h4v8h4l-6 6-6-6h4z"/><rect x="4" y="19" width="16" height="2.4"/></svg></a>`:''}</div>
 ${banner(c.hero,c.name,'','inner-banner p-hero',``)}
 <section><div class="container"><div class="ov"><img class="lg" src="${c.logo}" alt=""><div><h2>Project Overview</h2><p>${c.overview}</p></div></div>
 <ul class="stats">${c.stats.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul></div></section>
-<section style="padding-top:20px"><div class="container"><h2>Key Highlights</h2><p style="max-width:800px">${c.hlIntro}</p><div class="hl">${c.hl.map(h=>`<div class="c"><img loading="lazy" src="${U+h[2]}" alt=""><h3>${h[0]}</h3><p>${h[1]}</p></div>`).join('')}</div></div></section>
-<section class="am"><div class="container"><h2>Amenities &amp; Lifestyle</h2><p style="max-width:800px">${c.amIntro}</p><ul>${c.am.map(a=>`<li>${a}</li>`).join('')}</ul></div></section>
+<section class="khs"><div class="container"><div class="kh-head"><div><h2>Key Highlights</h2><p style="max-width:720px">${c.hlIntro}</p></div><div class="kh-nav"><button type="button" aria-label="Previous highlight" onclick="khGo(this,-1)"><img src="assets/img/am/high-prev.svg" alt=""></button><button type="button" aria-label="Next highlight" onclick="khGo(this,1)"><img src="assets/img/am/high-next.svg" alt=""></button></div></div><div class="kh-track" onscroll="khNav(this)">${c.hl.map(h=>`<article class="kh"><div><h3>${h[0]}</h3><p>${h[1]}</p></div><div class="kh-ic"><img loading="lazy" src="${U+h[2]}" alt=""></div></article>`).join('')}</div></div></section>
+<section class="am"><div class="container am-head"><h2>Amenities &amp; Lifestyle</h2><p style="max-width:800px">${c.amIntro}</p><ul class="amg">${c.am.map(a=>`<li><span class="ai"><img loading="lazy" src="${AMI[a]||'assets/img/am/ame01.svg'}" alt=""></span><p>${a}</p></li>`).join('')}</ul></div></section>
 <section class="units"><div class="container"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px"><h2 style="margin:0">Type of Units</h2><button class="btn outline">View Units Availability</button></div>
 <div class="wrap"><div class="plan"><div class="tabs">${c.unit.floors.map((f,i)=>`<button class="${i?'':'on'}" onclick="this.parentNode.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on')">${f}</button>`).join('')}</div><img src="${U+c.unit.img}" alt="Floor plan"></div>
 <div><h3>${c.unit.t}</h3><p>${c.unit.d}</p><a class="btn" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Register Your Interest ${arr}</a></div></div></div></section>
-<div class="bands">${c.brochure?`<div class="band a"><h2>Download the Brochure</h2><a class="btn" target="_blank" href="${c.brochure}">Download Now ${arr}</a></div>`:''}<div class="band ${c.brochure?'b':'a'}" ${c.brochure?'':'style="grid-column:1/-1"'}><h2>Contact Your Sales Consultant</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tel:+966920010313">Contact Now ${arr}</a>${c.visit?`<a class="btn outline" style="border-color:#fff;color:#fff" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Book Appointment to Visit</a>`:''}</div></div></div>
+<div class="bands"><div class="band a" style="grid-column:1/-1"><h2>Contact Your Sales Consultant</h2><div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tel:+966920010313">Contact Now ${arr}</a>${c.visit?`<a class="btn outline" style="border-color:#fff;color:#fff" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView()">Book Appointment to Visit</a>`:''}</div></div></div>
 <section class="loc"><div class="container wrap"><div><h2>Prime Locations</h2><p>${c.loc}</p></div><iframe loading="lazy" src="https://maps.google.com/maps?q=${encodeURIComponent(c.map)}&z=13&output=embed"></iframe></div></section>
 ${c.inspBg?`<section class="inspire" style="background-image:url('${c.inspBg}')"><div class="container"><div class="box"><h2>Communities That Inspire</h2>${c.insp?`<p>${c.insp}</p>`:''}</div></div></section>`:''}
 ${c.faqs.length?`<section><div class="container"><h2 class="center">FAQs</h2>${faqHtml(c.faqs)}</div></section>`:''}
