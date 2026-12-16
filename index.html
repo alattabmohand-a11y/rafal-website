@@ -691,7 +691,7 @@ html[dir=rtl] .side-cta{right:auto;left:0;border-radius:0 12px 12px 0}
 .u-dl svg{width:20px;height:20px}
 .u-plan{position:relative;display:flex;align-items:center;justify-content:center;height:500px;cursor:zoom-in;isolation:isolate}
 .u-plan:before{content:'';position:absolute;inset:-30px -40px;z-index:-1;background:url(assets/img/unit-texture.webp) center/contain no-repeat;opacity:.95}
-.u-plan img{max-width:92%;max-height:440px;object-fit:contain;mix-blend-mode:multiply;filter:drop-shadow(0 10px 18px rgba(60,40,25,.12));transition:transform .5s}
+.u-plan img{max-width:92%;max-height:440px;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(60,40,25,.12));transition:transform .5s}
 .u-plan:hover img{transform:scale(1.02)}
 .u-info{min-height:546px;display:flex;flex-direction:column;padding-top:46px}
 .u-info h3{font-size:34px;line-height:1.15;margin:0 0 14px;color:var(--brown)}
@@ -1108,7 +1108,7 @@ let sz=null;if(t.s){const p=t.s.split(': ');sz=[p[0],p.slice(1).join(': ')]}
 const dl=`<a class="u-dl" href="${f[1]}" download title="Download floor plan" aria-label="Download floor plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>`;
 return `${cats.length>1?`<div class="u-cats">${b(cats,ci,0,x=>x[0])}</div>`:''}<div class="u-types">${b(ts,ti,1,x=>x.t)}</div>
 <div class="u-stage"><div class="u-left"><div class="u-fl">${dl}${t.fl.length>1?b(t.fl,fi,2,x=>x[0]):`<span class="u-fl-lab">Floor Plan</span>`}</div>
-<a class="u-plan" href="${f[1]}" target="_blank" rel="noopener"><img src="${f[1]}" alt="${t.t} floor plan"></a></div>
+<a class="u-plan" href="${f[1]}" target="_blank" rel="noopener"><img src="${f[1]}?v=2" alt="${t.t} floor plan"></a></div>
 <div class="u-info"><h3>${t.t}</h3>${t.d?`<p class="u-desc">${t.d}</p>`:''}<div class="u-spec">${rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('')}${sz?`<div class="hl"><span>${sz[0]}</span><b>${sz[1]}</b></div>`:''}</div>
 <a class="btn dark u-reg" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView({behavior:'smooth'})">Register Your Interest ${arr}</a></div></div>`}
 function uSel(el,lvl,i){const box=el.closest('.u-box'),st=JSON.parse(box.dataset.st);st[lvl]=i;for(let k=lvl+1;k<3;k++)st[k]=0;box.dataset.st=JSON.stringify(st);box.innerHTML=uHTML(box.dataset.slug,st);}
