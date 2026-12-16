@@ -227,7 +227,7 @@ footer a:hover{color:var(--gold)}
 .jx-art .b{animation:jxB .75s cubic-bezier(.2,.7,.2,1) both}
 .jx-art .f{animation:jxF .85s .14s cubic-bezier(.2,.7,.2,1) both}
 .jx-art .f.solo{animation-delay:.05s}
-.jx-art .lay.out{animation:jxO .4s ease both}
+.jx-art .lay.out{animation:jxO .28s ease both}
 @keyframes jxB{from{opacity:0;transform:translate(-34px,15px)}to{opacity:1;transform:none}}
 @keyframes jxF{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 @keyframes jxO{to{opacity:0;transform:translate(26px,-11px)}}
@@ -938,7 +938,7 @@ const JXL=[['full'],['back','front'],['full'],['back','front'],['back','front'],
 let JXI=-1;
 function jxImgs(i){return JXL[i].map(k=>`assets/img/journey/${String(i+1).padStart(2,'0')}-${k}.webp`)}
 function jxLayout(i){const ys=[...document.querySelectorAll('#jxYears .jx-y')];if(!ys.length)return;const mob=matchMedia('(max-width:900px)').matches;
- ys.forEach((y,k)=>{const d=Math.abs(k-i);const sz=mob?(d===0?34:18):Math.max(15,18+46*Math.exp(-(d*d)/1.6));y.style.fontSize=sz+'px';y.style.opacity=d===0?1:Math.max(.28,.85-d*.14);y.classList.toggle('on',d===0)});
+ ys.forEach((y,k)=>{const d=Math.abs(k-i);const sz=mob?(d===0?34:18):Math.max(15,18+46*Math.exp(-(d*d)/1.6));y.style.fontSize=sz+'px';y.style.opacity=d===0?1:Math.max(.42,.9-d*.12);y.classList.toggle('on',d===0)});
  if(mob){const a=ys[i];a&&a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});return}
  let top=0;ys.forEach((y,k)=>{const d=Math.abs(k-i);const sz=Math.max(15,18+46*Math.exp(-(d*d)/1.6));const h=sz*1.05+10;if(k<i)top+=h;if(k===i)top+=h/2});
  const p=document.getElementById('jxPtr');if(p)p.style.top=(top+10)+'px'}
