@@ -1129,7 +1129,7 @@ const UNITS={"tilal-khuzam":[["Apartments",[{"t":"Apartment – 1 Bedroom","d":"
 function uHTML(slug,st){const cats=UNITS[slug];if(!cats)return'';st=st||[0,0,0];const [ci,ti,fi]=st,ts=cats[ci][1],t=ts[ti],f=t.fl[fi];
 const b=(arr,cur,lvl,lab)=>arr.map((x,i)=>`<button type="button" class="${i==cur?'on':''}" onclick="uSel(this,${lvl},${i})">${lab(x)}</button>`).join('');
 const FL=['Ground Floor','First Floor','Second Floor','Roof'];const isFl=t.fl.every(x=>!x[0]||FL.includes(x[0]));
-const rows=[];const kind=t.t.split(' – ')[0];rows.push(['Unit Type',kind]);
+const rows=[];const kind=t.t.split(/\s+[–—-]\s+/)[0];rows.push(['Unit Type',kind]);
 const bm=t.t.match(/(\d+)\s+Bedroom/);if(bm)rows.push(['Bedrooms',bm[1]]);
 if(isFl)rows.push(['Floors',String(t.fl.filter(x=>x[0]&&x[0]!=='Roof').length||1)]);
 let sz=null;if(t.s){const p=t.s.split(': ');sz=[p[0],p.slice(1).join(': ')]}
