@@ -211,6 +211,41 @@ footer a:hover{color:var(--gold)}
 /* Journey */
 .timeline{margin-top:50px;position:relative}
 .timeline:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
+.jx{display:grid;grid-template-columns:190px 150px minmax(320px,430px) 1fr;align-items:start;gap:0;margin-top:60px;min-height:600px}
+.jx-years{grid-column:1/3;position:relative;display:flex;flex-direction:column;align-items:flex-start;padding-top:10px;outline:none}
+.jx-y{background:none;border:0;padding:5px 0;font-family:var(--head);color:#77776f;line-height:1.05;cursor:pointer;transition:font-size .35s cubic-bezier(.2,.7,.2,1),opacity .35s;text-align:left;width:190px;font-weight:500}
+.jx-y.on{color:#6c6c64}
+.jx-y:focus-visible{outline:1px dashed var(--gold);outline-offset:3px}
+.jx-ptr{position:absolute;left:200px;width:140px;height:20px;margin-top:0;transform:translateY(-50%);display:flex;align-items:center;gap:8px;transition:top .35s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.jx-ptr .d{width:15px;height:15px;background:var(--gold);transform:rotate(45deg);flex:none}
+.jx-ptr .ln{flex:1;border-top:2px dashed var(--brown);opacity:.85}
+.jx-ptr .dot{width:9px;height:9px;border-radius:50%;background:var(--brown);flex:none}
+.jx-stage{grid-column:3;position:relative}
+.jx-art{position:relative;aspect-ratio:863/1100;width:100%}
+.jx-art .lay{position:absolute;inset:0}
+.jx-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.jx-art .b{animation:jxB .75s cubic-bezier(.2,.7,.2,1) both}
+.jx-art .f{animation:jxF .85s .14s cubic-bezier(.2,.7,.2,1) both}
+.jx-art .f.solo{animation-delay:.05s}
+.jx-art .lay.out{animation:jxO .4s ease both}
+@keyframes jxB{from{opacity:0;transform:translate(-34px,15px)}to{opacity:1;transform:none}}
+@keyframes jxF{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes jxO{to{opacity:0;transform:translate(26px,-11px)}}
+.jx-chev{position:absolute;left:-8%;right:-8%;width:116%;bottom:9%;z-index:0;fill:none;stroke:var(--gold);stroke-width:2;opacity:.16}
+.jx-chev path{stroke-dasharray:420;stroke-dashoffset:0}
+.jx-stage.anim .jx-chev path{animation:jxC 1s cubic-bezier(.2,.7,.2,1) both}
+.jx-stage.anim .jx-chev path:nth-child(2){animation-delay:.06s}.jx-stage.anim .jx-chev path:nth-child(3){animation-delay:.12s}.jx-stage.anim .jx-chev path:nth-child(4){animation-delay:.18s}
+@keyframes jxC{from{stroke-dashoffset:420}to{stroke-dashoffset:0}}
+.jx-art{z-index:1}
+.jx-name{font-size:52px;color:#77776f;margin:6px 0 0;font-weight:500;line-height:1.1}
+.jx-desc{grid-column:4;align-self:end;margin:0 0 120px 34px;font-size:18px;line-height:1.55;color:#77776f;max-width:340px}
+.jx-name.in,.jx-desc.in{animation:jxT .6s .2s cubic-bezier(.2,.7,.2,1) both}
+@keyframes jxT{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:1100px){.jx{grid-template-columns:150px 100px minmax(280px,1fr) 1fr}.jx-y{width:150px}.jx-ptr{left:150px;width:95px}.jx-name{font-size:40px}}
+@media(max-width:900px){.jx{display:block;min-height:0}.jx-years{flex-direction:row;overflow-x:auto;gap:18px;align-items:center;padding:6px 4px 14px;scrollbar-width:none}.jx-years::-webkit-scrollbar{display:none}.jx-y{width:auto;flex:none}.jx-ptr{display:none}.jx-stage{max-width:460px;margin:10px auto 0}.jx-desc{margin:16px 0 0;max-width:none}.jx-name{font-size:34px}}
+html[dir=rtl] .jx-y{text-align:right}
+html[dir=rtl] .jx-ptr{left:auto;right:200px;flex-direction:row-reverse}
+html[dir=rtl] .jx-desc{margin:0 34px 120px 0}
 .tl{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-bottom:60px;position:relative;align-items:center}
 .tl:after{content:"";position:absolute;left:calc(50% - 7px);top:50%;width:14px;height:14px;border-radius:50%;background:var(--gold)}
 .tl .yr{font-family:var(--head);font-size:56px;color:var(--gold);line-height:1}
@@ -894,9 +929,32 @@ const JOURNEY=[['2007','Establishment of RAFAL','Establishment of Rafal Real Est
 let jShown=4;
 T['our-journey']=()=>`
 <section><div class="container"><div class="about-intro"><div class="grid"><h2>Founding Story</h2><p>Founded in 2007, RAFAL is an integrated real estate developer with a mandate to introduce innovative products to the Saudi market. From the completion of Blncyah in 2009 to landmark mixed-use towers such as Burj Rafal and Rafal Residence, RAFAL has shaped Riyadh’s skyline while enhancing the lifestyle of more than 6,500 families. Over the years the company has successfully divested major assets — including Marvela, Burj Rafal and Sky Gardens — to leading REITs, and launched HIVE, the first co-living brand in the Kingdom. Today, through a joint venture with CITIC Group, the Tilal Khuzam community with the National Housing Company, and Saudi Arabia’s first tokenized real estate transaction, RAFAL continues to redefine integrated living. Aligned with Vision 2030, RAFAL is positioned as a strategic partner in national development, with a pipeline that extends to landmark communities delivering through 2030.</p></div></div>
-<div class="timeline" id="tl">${tlHtml()}</div>
-<div class="center" id="lm">${jShown<JOURNEY.length?`<button class="btn" onclick="jShown+=2;document.getElementById('tl').innerHTML=tlHtml();fixImgs();decorate(document.getElementById('tl'));if(jShown>=JOURNEY.length)this.remove()">Load More</button>`:''}</div>
+<div class="jx" id="jx"><div class="jx-years" id="jxYears">${JOURNEY.map((j,i)=>`<button type="button" class="jx-y" data-i="${i}" onmouseenter="jxGo(${i})" onfocus="jxGo(${i})" onclick="jxGo(${i})">${j[0]}</button>`).join('')}<div class="jx-ptr" id="jxPtr"><i class="d"></i><span class="ln"></span><i class="dot"></i></div></div>
+<div class="jx-stage"><svg class="jx-chev" viewBox="0 0 400 220" aria-hidden="true"><path d="M20 60 L200 140 L380 60"/><path d="M60 95 L200 157 L340 95"/><path d="M100 130 L200 174 L300 130"/><path d="M140 165 L200 191 L260 165"/></svg><div class="jx-art" id="jxArt"></div><h3 class="jx-name" id="jxName"></h3></div>
+<div class="jx-desc" id="jxDesc"></div></div>
 </div></section>`;
+
+const JXL=[['full'],['back','front'],['full'],['back','front'],['back','front'],['back','front'],['back','front'],['back','front'],['back','front'],['back','front'],['full'],['back','front'],['back','front'],['full'],['back','front'],['back','front'],['full']];
+let JXI=-1;
+function jxImgs(i){return JXL[i].map(k=>`assets/img/journey/${String(i+1).padStart(2,'0')}-${k}.webp`)}
+function jxLayout(i){const ys=[...document.querySelectorAll('#jxYears .jx-y')];if(!ys.length)return;const mob=matchMedia('(max-width:900px)').matches;
+ ys.forEach((y,k)=>{const d=Math.abs(k-i);const sz=mob?(d===0?34:18):Math.max(15,18+46*Math.exp(-(d*d)/1.6));y.style.fontSize=sz+'px';y.style.opacity=d===0?1:Math.max(.28,.85-d*.14);y.classList.toggle('on',d===0)});
+ if(mob){const a=ys[i];a&&a.parentNode.scrollTo({left:a.offsetLeft-a.parentNode.clientWidth/2+a.offsetWidth/2,behavior:'smooth'});return}
+ let top=0;ys.forEach((y,k)=>{const d=Math.abs(k-i);const sz=Math.max(15,18+46*Math.exp(-(d*d)/1.6));const h=sz*1.05+10;if(k<i)top+=h;if(k===i)top+=h/2});
+ const p=document.getElementById('jxPtr');if(p)p.style.top=(top+10)+'px'}
+function jxGo(i){if(i===JXI)return;JXI=i;const j=JOURNEY[i];jxLayout(i);
+ const art=document.getElementById('jxArt');if(!art)return;
+ art.querySelectorAll('.lay').forEach(o=>{o.classList.add('out');setTimeout(()=>o.remove(),420)});
+ const g=document.createElement('div');g.className='lay';const im=jxImgs(i);
+ g.innerHTML=im.length>1?`<img class="b" src="${im[0]}" alt=""><img class="f" src="${im[1]}" alt="${j[1]}">`:`<img class="f solo" src="${im[0]}" alt="${j[1]}">`;art.appendChild(g);
+ const st=document.querySelector('.jx-stage');st.classList.remove('anim');void st.offsetWidth;st.classList.add('anim');
+ const n=document.getElementById('jxName'),d=document.getElementById('jxDesc');
+ [n,d].forEach(e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in')});
+ n.textContent=j[1];d.textContent=j[2]}
+function jxInit(){if(!document.getElementById('jx'))return;JXI=-1;jxGo(0);
+ JOURNEY.forEach((_,i)=>jxImgs(i).forEach(u=>{const x=new Image();x.src=u}));
+ const yl=document.getElementById('jxYears');yl.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const k=Math.min(JOURNEY.length-1,JXI+1);jxGo(k);yl.children[k].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const k=Math.max(0,JXI-1);jxGo(k);yl.children[k].focus()}}}
+addEventListener('resize',()=>{if(JXI>=0)jxLayout(JXI)});
 function tlHtml(){return JOURNEY.slice(0,jShown).map(j=>`<div class="tl fade ${j[4]?'logo':''}"><div class="tx"><div class="yr">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></div><img loading="lazy" src="${U+j[3]}" alt="${j[0]}"></div>`).join('')}
 
 P.communities=(deal='all',cat=null)=>{const D=DEALS[deal]||DEALS.all;let list=D.slugs?D.slugs.map(x=>bySlug[x]):C;
@@ -1187,7 +1245,7 @@ function render(p){
   if(tab&&document.getElementById('tabc')){
     document.getElementById('tabc').outerHTML=`<div id="tabc" class="fade">${T[tab]()}</div>`;
     document.querySelectorAll('#tabbar a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#/'+tab));
-    typeof fixImgs==='function'&&fixImgs();initCounters();decorate(document.getElementById('tabc'));
+    typeof fixImgs==='function'&&fixImgs();initCounters();decorate(document.getElementById('tabc'));typeof jxInit==='function'&&jxInit();
     const bar=document.getElementById('tabbar');window.scrollTo({top:a?bar.offsetTop-76:0,behavior:'smooth'});
   } else {
     let html;
@@ -1195,7 +1253,7 @@ function render(p){
     document.getElementById('app').innerHTML=`<div class="fade">${html}</div>`;
     window.scrollTo(0,(tab&&tab!=='about-rafal')?document.getElementById('tabbar').offsetTop-76:0);
     typeof fixImgs==='function'&&fixImgs();
-    startVideo();decorate();initCounters();typeof initPMap==='function'&&initPMap();
+    startVideo();decorate();initCounters();typeof initPMap==='function'&&initPMap();typeof jxInit==='function'&&jxInit();
   }
   document.querySelectorAll('.nav a.m').forEach(l=>l.classList.toggle('active',l.dataset.r===a||(l.dataset.r==='media'&&['news','events'].includes(a))||(l.dataset.r==='contact'&&['join-us','general-inquiry'].includes(a))||(l.dataset.r==='overview'&&['overview','our-leadership','our-journey','about','about-rafal'].includes(a))));
 }
