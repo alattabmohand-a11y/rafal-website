@@ -216,14 +216,14 @@ html[dir=rtl] .vm .vin p{padding:18px 64px 18px 0}
 .people.mg .c img{aspect-ratio:15/16}
 .people .c .bio{font-size:13px;color:var(--grey);margin-top:8px;line-height:1.6}
 @media(max-width:900px){.people.mg .c{width:calc((100% - 24px)/2)}}
-.side-cta{position:fixed;right:0;top:38%;z-index:60;display:flex;flex-direction:column;gap:8px}
-.side-cta a{display:flex;align-items:center;justify-content:center;background:var(--gold);color:#fff;width:60px;transition:background .3s}
-.side-cta a:hover{background:var(--brown)}
-.side-cta .sc-reg{height:226px}
-.side-cta .sc-reg span{writing-mode:vertical-rl;font-family:var(--head);font-size:17px;letter-spacing:.2px;white-space:nowrap}
-.side-cta .sc-dl{height:auto;padding:16px 0;flex-direction:column;gap:10px}
-.side-cta .sc-dl span{writing-mode:vertical-rl;font-family:var(--head);font-size:16px;letter-spacing:.2px;white-space:nowrap}
-@media(max-width:700px){.side-cta a{width:44px}.side-cta .sc-reg{height:180px}.side-cta .sc-reg span{font-size:14px}.side-cta .sc-dl{height:auto;padding:12px 0;gap:8px}.side-cta .sc-dl span{font-size:13px}.side-cta .sc-dl svg{width:20px;height:20px}}
+
+
+
+
+
+
+
+
 @media(max-width:900px){.msg,.msg.rev{grid-template-columns:1fr}.msg.rev img{order:0}.people{grid-template-columns:1fr 1fr}}
 
 /* Journey */
@@ -642,7 +642,6 @@ html[dir=rtl] .vm .ic{right:auto;left:32px}
 html[dir=rtl] .pl-text{left:auto;right:20px}
 html[dir=rtl] .pl-tabs{right:auto;left:20px}
 html[dir=rtl] .pl-zoom{right:auto;left:20px}
-html[dir=rtl] .side-cta{right:auto;left:0}
 @media(max-width:900px){.about-intro .grid{grid-template-columns:1fr;gap:18px}.submenu ul{justify-content:flex-start;gap:28px;overflow-x:auto;white-space:nowrap;padding:16px 20px;scrollbar-width:none}.submenu ul::-webkit-scrollbar{display:none}.submenu li{flex:none}}
 @media(max-width:700px){.fab{right:18px;bottom:18px;width:56px;height:56px}.fab-btn .g{grid-template-columns:repeat(2,19px);grid-template-rows:repeat(2,19px)}.fab-btn .g svg{width:17px;height:17px}.fab-items{bottom:66px}}
 .hd-left{display:flex;align-items:center}
@@ -666,6 +665,15 @@ html[dir=rtl] .hist-nav svg{transform:scaleX(-1)}
 html[dir=rtl] .card .bd>.lg{margin:0}
 .card .bd>.link-more{justify-self:start}
 .pcard .ty{white-space:normal;overflow:visible}
+.side-cta{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;border-radius:12px 0 0 12px;overflow:hidden;box-shadow:0 12px 32px rgba(40,24,16,.22)}
+.side-cta a{display:flex;flex-direction:column;align-items:center;gap:12px;width:54px;padding:18px 0;background:var(--brown);color:#fff;transition:background .3s}
+.side-cta a+a{border-top:1px solid rgba(255,255,255,.14)}
+.side-cta a svg{width:22px;height:22px;color:var(--gold);flex:none;transition:color .3s}
+.side-cta a span{writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--body);font-size:13px;letter-spacing:.6px;white-space:nowrap;opacity:.95}
+.side-cta a:hover{background:var(--gold)}
+.side-cta a:hover svg{color:#fff}
+html[dir=rtl] .side-cta{right:auto;left:0;border-radius:0 12px 12px 0}
+@media(max-width:700px){.side-cta a{width:42px;padding:12px 0;gap:8px}.side-cta a svg{width:18px;height:18px}.side-cta a span{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -956,7 +964,7 @@ T.overview=()=>`
 <div class="c" style="background:#fff"><img src="${U}2026/08/LAFANA-1.png" alt=""><h3>LAFANA Holding</h3><p>One of the leading investment companies in the region, managing a diversified portfolio across real estate, industry and financial services.</p></div>
 <div class="c" style="background:#fff"><img src="${U}2026/08/Tawazon-1.png" alt=""><h3>Tawazon Investment Company L.L.C</h3><p>One of the leading investment companies in the region, managing a diversified portfolio of strategic assets and long-term investments.</p></div>
 </div></div></section>
-<div class="side-cta"><a class="sc-reg" href="#/contact"><span>Get In Touch With Us</span></a><a class="sc-dl" target="_blank" rel="noopener" href="https://rafalco-my.sharepoint.com/:b:/r/personal/sultan_abdulmajeed_rafal_com_sa/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fsultan%5Fabdulmajeed%5Frafal%5Fcom%5Fsa%2FDocuments%2FRafal%20New%20Profile%20v3%2Epdf&amp;parent=%2Fpersonal%2Fsultan%5Fabdulmajeed%5Frafal%5Fcom%5Fsa%2FDocuments&amp;share=cQrvG5BNPoNtTofx8Fkyu%2Du9EgUDdNbzWazKvnMV7Y7oVRA95A" title="Download Corporate Profile" aria-label="Download Corporate Profile"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M10 3h4v8h4l-6 6-6-6h4z"/><rect x="4" y="19" width="16" height="2.4"/></svg><span>Profile</span></a></div>
+<div class="side-cta"><a class="sc-reg" href="#/contact" title="Get In Touch With Us"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg><span>Get In Touch</span></a><a class="sc-dl" target="_blank" rel="noopener" href="https://rafalco-my.sharepoint.com/:b:/r/personal/sultan_abdulmajeed_rafal_com_sa/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Fsultan%5Fabdulmajeed%5Frafal%5Fcom%5Fsa%2FDocuments%2FRafal%20New%20Profile%20v3%2Epdf&amp;parent=%2Fpersonal%2Fsultan%5Fabdulmajeed%5Frafal%5Fcom%5Fsa%2FDocuments&amp;share=cQrvG5BNPoNtTofx8Fkyu%2Du9EgUDdNbzWazKvnMV7Y7oVRA95A" title="Download Corporate Profile" aria-label="Download Corporate Profile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Profile</span></a></div>
 <section><div class="container"><h2>Awards</h2><p style="max-width:800px">Recognition from regional and international bodies reflects our commitment to quality, sustainability and excellence across every community we deliver.</p>
 <div class="awards feat">
 <div class="c lg"><div class="tx"><h3>Landscape Architecture Award – Tilal Khuzam</h3></div><img class="logo" src="assets/img/award-sapa-landscape-architecture.webp" alt="Saudi Arabia Property Awards 2026–2027 – Landscape Architecture"></div>
@@ -1053,7 +1061,7 @@ return `${cats.length>1?`<div class="u-cats">${b(cats,ci,0,x=>x[0])}</div>`:''}<
 function uSel(el,lvl,i){const box=el.closest('.u-box'),st=JSON.parse(box.dataset.st);st[lvl]=i;for(let k=lvl+1;k<3;k++)st[k]=0;box.dataset.st=JSON.stringify(st);box.innerHTML=uHTML(box.dataset.slug,st);}
 const AMI={"Clubhouse & Community lounge": "assets/img/am/clubhouse-community-lounge-1.webp", "Swimming Pool & Fitness Center": "assets/img/am/swimming-pool-fitness-center-2.webp", "Central Park & Jogging Tracks": "assets/img/am/central-park-jogging-tracks-1.webp", "Children Play Areas & Kindergarten": "assets/img/am/children-play-areas-kindergarten-1.webp", "Multipurpose Courts": "assets/img/am/multipurpose-courts-1.webp", "Social Centers": "assets/img/am/social-centers.webp", "Retail Shops": "assets/img/am/retail-shops.webp", "Gym": "assets/img/am/gym.webp", "Water Features": "assets/img/am/water-features.webp", "Library": "assets/img/am/library.webp", "Shared Majlis": "assets/img/am/shared-majlis.webp", "Business Park": "assets/img/am/business-park.webp", "Café": "assets/img/am/cafe.webp", "Women’s Center": "assets/img/am/womens-center.webp", "Sports Club": "assets/img/am/sports-club.webp", "Mini-Market": "assets/img/am/mini-market.webp", "Shared Workspaces": "assets/img/am/shared-workspaces.webp", "Green Spaces": "assets/img/am/green-spaces.webp", "Recreational Areas": "assets/img/am/recreational-areas.webp", "Public Spaces": "assets/img/am/public-spaces.webp", "Community Center": "assets/img/am/community-center.webp", "Landscaped Green Areas": "assets/img/am/water-features.webp", "Gated Security": "assets/img/am/gated-security.webp", "Ascott Hotel Services": "assets/img/am/ascott-hotel-services.webp", "Private Reception": "assets/img/am/private-reception.webp", "Elegant Resident Lounge": "assets/img/am/elegant-resident-lounge.webp", "Integrated Building Systems": "assets/img/am/integrated-building-systems.webp", "Playgrounds": "assets/img/am/elegant-resident-lounge-2.webp", "Retail Area": "assets/img/am/retail-area.webp", "Landscaped Green Spaces": "assets/img/am/landscaped-green-spaces.webp", "24/7 Security Systems": "assets/img/am/24x3a7-security-systems.webp", "Public Facilities": "assets/img/am/public-facilities.webp", "Home Cinema": "assets/img/am/home-cinema.webp", "Swimming Pool": "assets/img/am/swimming-pool.webp", "Playground": "assets/img/am/playground.webp", "Courtyards": "assets/img/am/courtyards.webp", "Multi-Function Facilities": "assets/img/am/multi-function-facilities.webp", "24/7 Security": "assets/img/am/24x3a7-security-1.webp", "Landscaped Areas": "assets/img/am/landscaped-areas.webp", "Burj Rafal Hotel JW Marriott": "assets/img/am/ame01.svg", "Resense Spa": "assets/img/am/ame01.svg", "Residential Lobby & Concierge": "assets/img/am/ame01.svg", "Landscaped Courtyards": "assets/img/am/landscaped-courtyards-png.webp", "Meeting Rooms": "assets/img/am/meeting-rooms.webp", "Private Parking": "assets/img/am/private-parking.webp", "Secure Access": "assets/img/am/secure-access.webp", "Swimming Pool (selected villas)": "assets/img/am/swimming-pool-selected-villas.webp", "1,200m Walkway": "assets/img/am/1200m-walkway.webp", "Landscaped Gardens": "assets/img/am/landscaped-gardens.webp", "Fitted Protection Systems": "assets/img/am/fitted-protection-systems.webp", "Fire & Smoke Alarms": "assets/img/am/fire-smoke-alarms.webp", "Gas Leak Alarms": "assets/img/am/gas-leak-alarms.webp", "Double-Glazed Windows": "assets/img/am/double-glazed-windows.webp", "Landline & Internet Connection": "assets/img/am/landline-internet-connection.webp", "Fitted Receiver & Dish": "assets/img/am/fitted-receiver-dish.webp"};
 P.community=(slug)=>{const c=bySlug[slug];if(!c)return P.notfound();return `
-<div class="side-cta"><a class="sc-reg" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView({behavior:'smooth'})"><span>Register Your Interest</span></a>${c.brochure?`<a class="sc-dl" target="_blank" rel="noopener" href="${c.brochure}" title="Download Brochure" aria-label="Download Brochure"><svg viewBox="0 0 24 24" width="26" height="26" fill="#fff"><path d="M10 3h4v8h4l-6 6-6-6h4z"/><rect x="4" y="19" width="16" height="2.4"/></svg><span>Brochure</span></a>`:''}</div>
+<div class="side-cta"><a class="sc-reg" href="#register-interest" onclick="event.preventDefault();document.getElementById('register-interest').scrollIntoView({behavior:'smooth'})" title="Register Your Interest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><span>Register Your Interest</span></a>${c.brochure?`<a class="sc-dl" target="_blank" rel="noopener" href="${c.brochure}" title="Download Brochure" aria-label="Download Brochure"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg><span>Brochure</span></a>`:''}</div>
 ${banner(c.hero,c.name,'','inner-banner p-hero',``)}
 <section><div class="container"><div class="ov"><img class="lg" src="${c.logo}" alt=""><div><h2>Project Overview</h2><p>${c.overview}</p></div></div>
 <ul class="stats">${c.stats.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul></div></section>
