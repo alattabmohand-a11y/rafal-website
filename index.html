@@ -723,13 +723,13 @@ html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 
 /* amenities marquee */
 .amq-band{background:#FAF9F7;margin:50px calc((100vw - 100%)/-2) 0;padding:56px 0}
-.amq{max-width:760px;margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;direction:ltr;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.amq{margin:0 auto;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;direction:ltr;-webkit-user-select:none;user-select:none;touch-action:pan-y}
 .amq::-webkit-scrollbar{display:none}
 .amq.drag{cursor:grabbing}
 .amq .amg{display:flex!important;flex-wrap:nowrap;gap:0!important;margin:0!important;padding:0!important;background:none!important;width:max-content}
-.amq .amg li{flex:none;width:190px;align-items:center!important;text-align:center;gap:14px!important;padding:0 14px}
+.amq .amg li{flex:none;width:var(--slot,190px);align-items:center!important;text-align:center;gap:14px!important;padding:0 14px}
 .amq .amg .ai,.amq .amg .ai img{width:54px!important;height:54px!important}
-.amq .amg p{font-size:14.5px!important;line-height:1.4;max-width:160px}
+.amq .amg p{font-size:14.5px!important;line-height:1.4;max-width:180px}
 .amq .amg li.rv,.amq .amg li{opacity:1!important;transform:none!important}
 @media(max-width:700px){.amq-band{padding:40px 0}.amq .amg li{width:150px}.amq .amg .ai,.amq .amg .ai img{width:44px!important;height:44px!important}.amq .amg p{font-size:13px!important}}
 </style>
@@ -1080,8 +1080,11 @@ function jxGo(i){if(i===JXI)return;JXI=i;const j=JOURNEY[i];jxLayout(i);
 
 function amqInit(){const q=document.getElementById('amq');if(!q||q.__on)return;q.__on=1;
  let paused=0,resumeT,down=false,sx=0,sl=0,moved=0,last=performance.now();const sp=0.03;
- const fit=()=>{const it=q.querySelector('li');if(!it)return;const w=it.getBoundingClientRect().width,avail=q.parentElement.clientWidth;q.style.maxWidth=(Math.max(1,Math.min(4,Math.floor(avail/w)))*w)+'px'};fit();addEventListener('resize',fit);
- const ul=q.querySelector('.amg'),n=ul.children.length/2,W1=ul.scrollWidth/2;let g=0;while(ul.scrollWidth<q.clientWidth+2*W1&&g++<20){for(let i=0;i<n;i++){const c=ul.children[i].cloneNode(true);c.setAttribute('aria-hidden','true');ul.appendChild(c)}}
+ const ul=q.querySelector('.amg'),n=ul.children.length/2;let W1=0;
+ const fit=()=>{const ct=q.closest('.container');const cs=getComputedStyle(ct);const cw=ct.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  const k=Math.max(1,Math.min(4,Math.floor(cw/150)));const slot=cw/k;q.style.maxWidth=cw+'px';ul.style.setProperty('--slot',slot+'px');W1=n*slot;
+  let g=0;while(ul.scrollWidth<cw+2*W1&&g++<30){for(let i=0;i<n;i++){const c=ul.children[i].cloneNode(true);c.setAttribute('aria-hidden','true');ul.appendChild(c)}}};
+ fit();addEventListener('resize',fit);
  const half=()=>W1;
  const loop=t=>{if(!document.body.contains(q))return;const dt=Math.min(64,t-last);last=t;
   if(!paused&&!down){q.scrollLeft+=sp*dt;}
