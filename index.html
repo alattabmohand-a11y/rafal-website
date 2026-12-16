@@ -1079,7 +1079,7 @@ function jxGo(i){if(i===JXI)return;JXI=i;const j=JOURNEY[i];jxLayout(i);
  n.textContent=j[1];d.textContent=j[2]}
 
 function amqInit(){const q=document.getElementById('amq');if(!q||q.__on)return;q.__on=1;
- let paused=0,resumeT,down=false,sx=0,sl=0,moved=0,last=performance.now();const sp=0.03;
+ let paused=0,resumeT,down=false,sx=0,sl=0,moved=0,last=performance.now();const sp=0.05;
  const ul=q.querySelector('.amg'),n=ul.children.length/2;let W1=0;
  const fit=()=>{const ct=q.closest('.container');const cs=getComputedStyle(ct);const cw=ct.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
   const k=Math.max(1,Math.min(4,Math.floor(cw/150)));const slot=cw/k;q.style.maxWidth=cw+'px';ul.style.setProperty('--slot',slot+'px');W1=n*slot;
