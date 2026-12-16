@@ -720,6 +720,17 @@ html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 .comm-cta{margin-top:34px}
 @media(max-width:1380px){.sl-prev{left:-24px}.sl-next{right:-24px}}
 @media(max-width:700px){.sl-btn{width:38px;height:38px}.sl-prev{left:-6px}.sl-next{right:-6px}}
+
+/* amenities marquee */
+.amq{background:#FAF9F7;margin:50px calc((100vw - 100%)/-2) 0;padding:56px 0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;direction:ltr;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.amq::-webkit-scrollbar{display:none}
+.amq.drag{cursor:grabbing}
+.amq .amg{display:flex!important;flex-wrap:nowrap;gap:0!important;margin:0!important;padding:0!important;background:none!important;width:max-content}
+.amq .amg li{flex:none;width:190px;align-items:center!important;text-align:center;gap:14px!important;padding:0 14px}
+.amq .amg .ai,.amq .amg .ai img{width:54px!important;height:54px!important}
+.amq .amg p{font-size:14.5px!important;line-height:1.4;max-width:160px}
+.amq .amg li.rv,.amq .amg li{opacity:1!important;transform:none!important}
+@media(max-width:700px){.amq{padding:40px 0}.amq .amg li{width:150px}.amq .amg .ai,.amq .amg .ai img{width:44px!important;height:44px!important}.amq .amg p{font-size:13px!important}}
 </style>
 </head>
 <body>
@@ -1065,6 +1076,23 @@ function jxGo(i){if(i===JXI)return;JXI=i;const j=JOURNEY[i];jxLayout(i);
  const n=document.getElementById('jxName'),d=document.getElementById('jxDesc');
  [n,d].forEach(e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in')});
  n.textContent=j[1];d.textContent=j[2]}
+
+function amqInit(){const q=document.getElementById('amq');if(!q||q.__on)return;q.__on=1;
+ let paused=0,resumeT,down=false,sx=0,sl=0,moved=0,last=performance.now();const sp=0.045;
+ const ul=q.querySelector('.amg'),n=ul.children.length/2,W1=ul.scrollWidth/2;let g=0;while(ul.scrollWidth<q.clientWidth+2*W1&&g++<20){for(let i=0;i<n;i++){const c=ul.children[i].cloneNode(true);c.setAttribute('aria-hidden','true');ul.appendChild(c)}}
+ const half=()=>W1;
+ const loop=t=>{if(!document.body.contains(q))return;const dt=Math.min(64,t-last);last=t;
+  if(!paused&&!down){q.scrollLeft+=sp*dt;}
+  const h=half();if(h>0){if(q.scrollLeft>=h)q.scrollLeft-=h;else if(q.scrollLeft<=0&&(down||paused))q.scrollLeft+=h;}
+  requestAnimationFrame(loop)};
+ const pause=()=>{paused=1;clearTimeout(resumeT)};const resume=()=>{clearTimeout(resumeT);resumeT=setTimeout(()=>paused=0,1800)};
+ q.addEventListener('pointerdown',e=>{down=true;moved=0;sx=e.clientX;sl=q.scrollLeft;pause();q.classList.add('drag');q.setPointerCapture&&q.setPointerCapture(e.pointerId)});
+ q.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));q.scrollLeft=sl-dx});
+ const up=()=>{if(!down)return;down=false;q.classList.remove('drag');resume()};
+ q.addEventListener('pointerup',up);q.addEventListener('pointercancel',up);q.addEventListener('pointerleave',up);
+ q.addEventListener('wheel',()=>{pause();resume()},{passive:true});
+ q.addEventListener('touchstart',()=>{pause()},{passive:true});q.addEventListener('touchend',resume,{passive:true});
+ q.scrollLeft=1;requestAnimationFrame(t=>{last=t;loop(t)})}
 function jxInit(){if(!document.getElementById('jx'))return;JXI=-1;jxGo(0);
  JOURNEY.forEach((_,i)=>jxImgs(i).forEach(u=>{const x=new Image();x.src=u}));
  const yl=document.getElementById('jxYears');yl.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const k=Math.min(JOURNEY.length-1,JXI+1);jxGo(k);yl.children[k].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const k=Math.max(0,JXI-1);jxGo(k);yl.children[k].focus()}}}
@@ -1120,7 +1148,7 @@ ${banner(c.hero,c.name,'','inner-banner p-hero',``)}
 <section><div class="container"><div class="ov"><img class="lg" src="${c.logo}" alt=""><div><h2>Project Overview</h2><p>${c.overview}</p></div></div>
 <ul class="stats">${c.stats.map(s=>`<li><b>${s[0]}</b><span>${s[1]}</span></li>`).join('')}</ul></div></section>
 <section class="khs"><div class="container"><div class="kh-head"><div><h2>Key Highlights</h2><p style="max-width:720px">${c.hlIntro}</p></div><div class="kh-nav"><button type="button" aria-label="Previous highlight" disabled onclick="khGo(this,-1)"><img src="assets/img/am/high-prev.svg" alt=""></button><button type="button" aria-label="Next highlight" onclick="khGo(this,1)"><img src="assets/img/am/high-next.svg" alt=""></button></div></div><div class="kh-track" onscroll="khNav(this)">${c.hl.map((h,hi)=>`<article class="kh"><span class="kh-bg" aria-hidden="true" style="background-image:url(assets/img/hl/${slug}-${hi+1}.webp?v=5)"></span><div><h3>${h[0]}</h3><p>${h[1]}</p></div><div class="kh-ic"><img loading="lazy" src="${U+h[2]}" alt=""></div></article>`).join('')}</div></div></section>
-<section class="am"><div class="container am-head"><h2>Amenities &amp; Lifestyle</h2><p style="max-width:800px">${c.amIntro}</p><ul class="amg">${c.am.map(a=>`<li><span class="ai"><img loading="lazy" src="${(AM2[slug]&&AM2[slug][a])||AMI[a]||'assets/img/am/ame01.svg'}" alt=""></span><p>${a}</p></li>`).join('')}</ul></div></section>
+<section class="am"><div class="container am-head"><h2>Amenities &amp; Lifestyle</h2><p style="max-width:800px">${c.amIntro}</p><div class="amq" id="amq"><ul class="amg">${[0,1].map(k=>c.am.map(a=>`<li${k?' aria-hidden="true"':''}><span class="ai"><img loading="lazy" src="${(AM2[slug]&&AM2[slug][a])||AMI[a]||'assets/img/am/ame01.svg'}" alt="" draggable="false"></span><p>${a}</p></li>`).join('')).join('')}</ul></div></div></section>
 <section class="units"><div class="container"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px"><h2 style="margin:0">Type of Units</h2><button class="btn outline">View Units Availability</button></div>
 <div class="u-box" data-slug="${slug}" data-st="[0,0,0]">${UNITS[slug]?uHTML(slug):''}</div></div></section>
 <section class="pl" id="prime-locations"><div class="pl-map" id="plmap" data-slug="${slug}"></div><div class="pl-ui"><div class="pl-text"><h2>Prime Locations</h2><p>${(PLMAPS[slug]&&PLMAPS[slug].desc)||c.loc}</p></div><div class="pl-tabs" role="tablist" aria-label="Location categories">${((PLMAPS[slug]||{}).cats||[]).map((k,i)=>`<button type="button" role="tab" aria-label="${k.l}" title="${k.l}" class="${i?'':'on'}" onclick="plCat(${i},this)"><img src="${k.i}" alt=""></button>`).join('')}</div><div class="pl-zoom"><button type="button" aria-label="Zoom in" onclick="PLM&&PLM.zoomIn()">+</button><button type="button" aria-label="Zoom out" onclick="PLM&&PLM.zoomOut()">−</button></div></div></section>
@@ -1385,7 +1413,7 @@ function render(p){
     document.getElementById('app').innerHTML=`<div class="fade">${html}</div>`;
     window.scrollTo(0,(tab&&tab!=='about-rafal')?document.getElementById('tabbar').offsetTop-76:0);
     typeof fixImgs==='function'&&fixImgs();
-    startVideo();decorate();initCounters();typeof initPMap==='function'&&initPMap();typeof jxInit==='function'&&jxInit();
+    startVideo();decorate();initCounters();typeof initPMap==='function'&&initPMap();typeof jxInit==='function'&&jxInit();typeof amqInit==='function'&&amqInit();
   }
   document.querySelectorAll('.nav a.m').forEach(l=>l.classList.toggle('active',l.dataset.r===a||(l.dataset.r==='media'&&['news','events'].includes(a))||(l.dataset.r==='contact'&&['join-us','general-inquiry'].includes(a))||(l.dataset.r==='overview'&&['overview','our-leadership','our-journey','about','about-rafal'].includes(a))));
 }
