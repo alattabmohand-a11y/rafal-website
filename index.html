@@ -514,6 +514,7 @@ header.scrolled .dd{height:64px}
 .deal-tabs a.on{color:var(--brown)}.deal-tabs a.on:after,.deal-tabs a:hover:after{transform:scaleX(1)}
 .pcard .badge{position:absolute;top:14px;left:14px;background:var(--gold);color:#fff;font-size:11px;letter-spacing:1px;text-transform:uppercase;padding:5px 10px;z-index:1}
 .pcard .badge.rent{background:var(--brown)}
+.badge.sold{background:#8a7e76}
 
 
 .why-list.row{display:grid;grid-template-columns:repeat(4,1fr);border-top:0;margin-top:50px;border-bottom:1px solid var(--line)}
@@ -881,7 +882,7 @@ const C=[
 const bySlug=Object.fromEntries(C.map(c=>[c.slug,c]));
 /* Which projects appear under each Communities menu option — edit these lists */
 const DEALS={
-  'under-sale':{title:'Available Projects',sub:'Homes currently available to buy',slugs:['tilal-khuzam','alegria','al-rabia','marvela','blncyah']},
+  'under-sale':{title:'Available Projects',sub:'Homes currently available to buy',slugs:['tilal-khuzam','alegria']},
   'for-rent':{title:'Rent Projects',sub:'Residences and offices available to lease',slugs:['rafal-residence','burj-rafal','al-nayfah','pavilions']},
   'all':{title:'All Projects',sub:'The complete RAFAL portfolio',slugs:null}
 };
