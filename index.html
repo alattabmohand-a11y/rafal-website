@@ -640,20 +640,20 @@ html[dir=rtl] .pl-zoom{right:auto;left:20px}
 html[dir=rtl] .side-cta{right:auto;left:0}
 @media(max-width:900px){.about-intro .grid{grid-template-columns:1fr;gap:18px}.submenu ul{justify-content:flex-start;gap:28px;overflow-x:auto;white-space:nowrap;padding:16px 20px;scrollbar-width:none}.submenu ul::-webkit-scrollbar{display:none}.submenu li{flex:none}}
 @media(max-width:700px){.fab{right:18px;bottom:18px;width:56px;height:56px}.fab-btn .g{grid-template-columns:repeat(2,19px);grid-template-rows:repeat(2,19px)}.fab-btn .g svg{width:17px;height:17px}.fab-items{bottom:66px}}
-.hist-nav{position:fixed;top:90px;left:18px;z-index:55;display:flex;gap:8px}
-.hist-nav button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(66,41,29,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,opacity .25s,transform .25s;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.hist-nav button:hover{background:var(--gold);transform:translateY(-1px)}
-.hist-nav button:disabled{opacity:.35;cursor:default;background:rgba(66,41,29,.5);transform:none}
-.hist-nav svg{width:18px;height:18px}
+.hd-left{display:flex;align-items:center;gap:22px}
+.hist-nav{display:flex;gap:6px}
+.hist-nav button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,border-color .25s,opacity .25s}
+.hist-nav button:hover{background:var(--gold);border-color:var(--gold)}
+.hist-nav button:disabled{opacity:.3;cursor:default;background:transparent;border-color:rgba(255,255,255,.35)}
+.hist-nav svg{width:16px;height:16px}
 html[dir=rtl] .hist-nav svg{transform:scaleX(-1)}
-@media(max-width:700px){.hist-nav{top:76px;left:10px;gap:6px}.hist-nav button{width:34px;height:34px}.hist-nav svg{width:15px;height:15px}}
+@media(max-width:700px){.hd-left{gap:12px}.hist-nav{gap:4px}.hist-nav button{width:28px;height:28px}.hist-nav svg{width:14px;height:14px}}
 </style>
 </head>
 <body>
-<div class="hist-nav" aria-label="Page navigation"><button type="button" id="hBack" onclick="history.back()" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="hFwd" onclick="history.forward()" aria-label="Forward" title="Forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div>
 <header>
   <div class="container">
-    <a href="#/" class="logo"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/07/logo.svg" alt="Rafal"></a>
+    <div class="hd-left"><div class="hist-nav" aria-label="Page navigation"><button type="button" id="hBack" onclick="history.back()" aria-label="Back" title="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" id="hFwd" onclick="history.forward()" aria-label="Forward" title="Forward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button></div><a href="#/" class="logo"><img src="https://api.rafal.com.sa/wp-content/uploads/2026/07/logo.svg" alt="Rafal"></a></div>
     <nav class="nav">
       <div class="dd">
         <a class="m" data-r="overview" href="#/about-rafal">Who We Are <i class="car"></i></a>
