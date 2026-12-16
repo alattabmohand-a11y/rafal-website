@@ -990,7 +990,7 @@ const title=cat?RENT_CATS[cat].title+' Rent Projects':D.title;
 return `<section class="deal-head"><div class="container"><h1>${title}</h1><p>${D.sub}</p>
 <div class="deal-tabs">${[['under-sale','Available Projects'],['for-rent','Rent Projects'],['all','All Projects']].map(t=>`<a class="${t[0]===deal?'on':''}" href="#/communities${t[0]==='all'?'':'/'+t[0]}">${t[1]}<span>${cnt(t[0])}</span></a>`).join('')}</div></div></section>
 ${deal==='for-rent'?`<div class="cat-chips"><div class="container"><a class="${!cat?'on':''}" href="#/communities/for-rent">All Rent</a>${Object.entries(RENT_CATS).map(([k,v])=>`<a class="${k===cat?'on':''}" href="#/communities/for-rent/${k}">${v.title}<span>${v.slugs.length}</span></a>`).join('')}</div></div>`:''}
-<section class="list-filter" style="background:#fff;padding-top:26px"><div class="container"><button class="btn dark">Show Map</button>${filterSelects(FILTERS.slice(1))}<button class="btn">Find Your Property</button></div></section>
+
 <section style="padding-top:30px"><div class="container"><div class="grid3">${list.map(pCard).join('')}</div></div></section>`};
 
 function khGo(b,d){const t=b.closest('.container').querySelector('.kh-track');const c=t.querySelector('.kh');t.scrollBy({left:d*(c.offsetWidth+15),behavior:'smooth'})}
