@@ -72,14 +72,18 @@ main{padding-top:76px}
 .filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .filters .ft{background:var(--brown);color:#fff;padding:11px 18px;font-size:14px;display:flex;gap:8px;align-items:center}
 .list-filter select,.filters select{appearance:none;background:#fff;border:1px solid var(--grey);color:var(--grey);padding:10px 34px 10px 14px;font-family:var(--body);font-size:15px;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--grey) 50%),linear-gradient(135deg,var(--grey) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
-.slider{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-width:thin}
+.slider{display:flex;gap:24px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:8px 0 14px;scrollbar-width:none;-ms-overflow-style:none}
+.slider::-webkit-scrollbar{display:none}
 .slider .card{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start}
 .card{background:#fff;transition:.3s}
 .card:hover{box-shadow:0 10px 30px rgba(66,41,29,.1)}
 .card .im{aspect-ratio:4/3;overflow:hidden}
 .card .im img{width:100%;height:100%;object-fit:cover;transition:.6s}
 .card:hover .im img{transform:scale(1.05)}
-.card .bd{padding:22px 24px}
+.card .bd{padding:22px 24px;position:relative}
+.card .lg{float:right;margin:-62px 0 6px 12px;width:96px;height:64px;background:#fff;box-shadow:0 8px 22px rgba(66,41,29,.14);display:flex;align-items:center;justify-content:center;padding:8px;position:relative;z-index:1}
+html[dir=rtl] .card .lg{float:left;margin:-62px 12px 6px 0}
+.card .lg img{max-width:100%;max-height:100%;object-fit:contain}
 .card h3{margin-bottom:10px}
 .slider-nav{display:flex;gap:10px;justify-content:center;margin:24px 0}
 .slider-nav button{width:44px;height:44px;border-radius:50%;background:var(--gold);border:0;color:#fff;font-size:18px;cursor:pointer}
@@ -788,6 +792,30 @@ const C=[
  insp:'Alegria brings together cultural heritage and natural scenery in one integrated community, where villas and apartments share green spaces, recreational areas and lifestyle amenities.',inspBg:U+'2026/06/Alegria_-Cntent-image-1.jpeg',
  faqs:[['Where is Alegria located?','In the Al Narjis district, North Riyadh.'],['What homes does it offer?','225 units total: 114 villas and 111 apartments.'],['How large is the development?','A 76,000 m² integrated masterplan.'],['What amenities are available?','Café, women’s center, sports club, mini-market, shared workspaces, and green and recreational spaces.'],['Is it available now?','Yes — register your interest or call 920010313.']],
  rel:['rafal-residence','marvela','al-rabia']},
+{slug:'burj-rafal',name:'Burj Rafal',type:'Hotel',status:'Delivered',
+ hero:U+'2026/09/Burj-Rafal_-Hero-image-scaled.jpeg',logo:U+'2026/09/Burj-Rafal_logo-1.png',card:U+'2026/09/Burj-Rafal_-Hero-image-scaled.jpeg',thumb:U+'2026/09/Burj-Rafal_-Hero-image-1024x563.jpeg',
+ overview:'The most prominent and prestigious tower in Riyadh, close to the King Abdullah Financial District. Opened in January 2014, this unique and glorious vertical residential and self-sustained community is a landmark of 70 floors constructed on an exclusive 20,000 sqm plot. It is the nearest luxurious vertical property to King Khalid International Airport and has the advantage of alternate accessibility. The community is equipped with state-of-the-art facilities and fully integrated systems aligned with JW Marriott Hotel Riyadh.',
+ stats:[['20,000 m² | 70 floors','Land Area'],['440','Residential Units'],['Delivered - opened January 2014','Status'],['Mixed-Use (Residential, Hospitality, Retail)','Residential/Commercial']],
+ hlIntro:'A 70-floor landmark tower combining luxury residences with JW Marriott hotel operations, spa and retail.',
+ hl:[['70 Floors on 20,000 m²','A vertical, self-sustained landmark community opened in January 2014.','2026/09/4.5-Million-sqm-6.png'],['Burj Rafal Hotel JW Marriott','The tower includes JW Marriott Hotel Riyadh.','2026/09/Premium-Finishes-5.png'],['Resense Spa & Retail Area','On-site wellness and retail serving residents and hotel guests.','2026/09/In-Building-Amenities-6.png'],['Airport Proximity','The nearest luxurious vertical property to King Khalid International Airport, with alternate accessibility.','2026/09/Shared-Community-Amenities-6.png']],
+ amIntro:'The community is equipped with state-of-the-art facilities and fully integrated systems aligned with JW Marriott Hotel.',
+ am:['Burj Rafal Hotel JW Marriott','Resense Spa','Retail Area','Gym','Residential Lobby & Concierge'],
+ unit:{t:'Apartment',img:'2026/09/Burj-RAFAL_1-BEDROOM-APARTMENT_Type-1.png',floors:['Ground Floor'],d:'One-bedroom tower apartment with open living, fitted kitchen and city views, served by JW Marriott hotel amenities, concierge and spa access.'},
+ loc:'Located on King Fahd Road, Al Sahafah District, Riyadh 11564, a very prominent and prestigious area close to the King Abdullah Financial District.',map:'JW Marriott Hotel Riyadh',
+ insp:'',inspBg:U+'2026/09/Burj-Rafal_-Content-iamge-scaled.jpeg',
+ faqs:[['Where is it located?','King Fahd Road, Al Sahafah district, Riyadh.'],['What homes does it offer?','440 residential apartments within a mixed-use tower.'],['What\'s special about the tower?','70 floors on a 20,000 m² plot, with the JW Marriott hotel, spa and retail.'],['What\'s the status?','Delivered — opened January 2014.'],['Unit sizes?','1-bed from 76 m² up to 4-bed apartments to 481 m².'],['Can I schedule a visit?','Yes — call 920010313.']],
+ rel:['rafal-residence','marvela','pavilions']},
+{slug:'rafal-residence',name:'Rafal Residence',type:'Residential & Hospitality (Mixed-Use)',status:'Available',
+ hero:U+'2026/09/Rafal-Residence_-Hero-image.jpeg',logo:U+'2026/09/Rafal-Residence_-Logo-6.png',card:U+'2026/09/Rafal-Residence.jpg',thumb:U+'2026/09/Rafal-Residence-1024x580.jpg',
+ overview:'Rafal Residence is where your dreams and wishes come true. Here you will feel as if you are in a new world of luxury, elegance and beauty. Our attention to detail enriches your options within a fully integrated residential complex, reflecting a luxury lifestyle and an unforgettable global experience. The community is composed of 27 storeys, 10 of which are occupied by the Ascott Hotel. The remaining 17 floors are home to 172 residential apartments and boast a private reception and elegant lounge, all benefiting from abundant natural light.',
+ stats:[['27 storeys (10 Ascott Hotel + 17 residential)','Building'],['172','Residential Units'],['Delivered','Status'],['Residential & Hospitality (Mixed-Use)','Residential/Commercial']],
+ hlIntro:'A fully integrated vertical residential complex combining serviced apartments with international hotel operations.',
+ hl:[['27 Storeys','10 floors operated by the Ascott Hotel and 17 residential floors.','2026/09/4.5-Million-sqm-5.png'],['172 Residential Apartments','From 2 bedroom apartments to 4 bedroom penthouses.','2026/09/Premium-Finishes-5.png'],['Private Reception & Lounge','An elegant, dedicated arrival experience for residents.','2026/09/In-Building-Amenities-5.png'],['Abundant Natural Light','Every apartment is designed to maximise daylight and city views.','2026/09/Shared-Community-Amenities-5.png']],
+ amIntro:'A fully integrated residential complex reflecting a luxury lifestyle and an unforgettable global experience.',
+ am:['Ascott Hotel Services','Private Reception','Elegant Resident Lounge','Integrated Building Systems'],
+ unit:{t:'Apartment',img:'2026/09/Rafal-Residence_2-BEDROOM-APARTMENTS_Type-2.png',floors:['Ground Floor'],d:'Two-bedroom serviced apartment with master suite, open living, and access to Ascott hotel services, private reception and elegant lounge, with abundant natural light.'},
+ loc:'Located on King Fahd Road in the Al Sahafah District, Riyadh 11564, close to the King Abdullah Financial District and the city’s main business corridors.',map:'Ascott Rafal Olaya, Riyadh',
+ faqs:[],rel:['alegria','marvela','al-rabia']},
 {slug:'al-nayfah',name:'Al Nayfah',type:'Residential',status:'Phase 1 delivered | Phase 2 coming soon',
  hero:U+'2026/06/Nayfah_-Hero-image.jpeg',logo:U+'2026/06/Nayfah_-Logo.png',card:U+'2026/06/Al-Nayfah.jpeg',thumb:U+'2026/06/Al-Nayfah-1024x851.jpeg',
  overview:'No place more inclusive, no place more exclusive. Al Nayfah encompasses modernity, comfort and excellence. Phase 1 is a fully gated community of 204 residential units across 4 types of duplexes, spread over 119,324 sqm. Its contemporary design seeks to provide the best environment for families, with water features and lush landscapes. Phase 2, the Courtyard House, is a group of 52 connected villas designed by Saudi architect Bandar Al-Mansour, embodying the concept of modern residential villas with natural views and illumination through the gradation of spaces at different levels.',
@@ -802,30 +830,6 @@ const C=[
  insp:'Stylish, spacious and modern, these residential units provide a home for the discerning client, in a contemporary environment designed around families.',inspBg:U+'2026/06/Nayfah_-Content-image.jpeg',
  faqs:[['Where is it located?','Al Munsiyah, Al Thumamah Road, Riyadh.'],['What homes does it offer?','Phase 1: 204 duplexes. Phase 2: 52 courtyard villas.'],['How large is it?','119,324 m² (Phase 1).'],['What\'s the status?','Phase 1 delivered; Phase 2 coming soon.'],['Who designed Phase 2?','Saudi architect Bandar Al-Mansour.'],['Can I schedule a visit?','Yes — call 920010313.']],
  rel:['rafal-residence','alegria','marvela']},
-{slug:'rafal-residence',name:'Rafal Residence',type:'Residential & Hospitality (Mixed-Use)',status:'Available',
- hero:U+'2026/09/Rafal-Residence_-Hero-image.jpeg',logo:U+'2026/09/Rafal-Residence_-Logo-6.png',card:U+'2026/09/Rafal-Residence.jpg',thumb:U+'2026/09/Rafal-Residence-1024x580.jpg',
- overview:'Rafal Residence is where your dreams and wishes come true. Here you will feel as if you are in a new world of luxury, elegance and beauty. Our attention to detail enriches your options within a fully integrated residential complex, reflecting a luxury lifestyle and an unforgettable global experience. The community is composed of 27 storeys, 10 of which are occupied by the Ascott Hotel. The remaining 17 floors are home to 172 residential apartments and boast a private reception and elegant lounge, all benefiting from abundant natural light.',
- stats:[['27 storeys (10 Ascott Hotel + 17 residential)','Building'],['172','Residential Units'],['Delivered','Status'],['Residential & Hospitality (Mixed-Use)','Residential/Commercial']],
- hlIntro:'A fully integrated vertical residential complex combining serviced apartments with international hotel operations.',
- hl:[['27 Storeys','10 floors operated by the Ascott Hotel and 17 residential floors.','2026/09/4.5-Million-sqm-5.png'],['172 Residential Apartments','From 2 bedroom apartments to 4 bedroom penthouses.','2026/09/Premium-Finishes-5.png'],['Private Reception & Lounge','An elegant, dedicated arrival experience for residents.','2026/09/In-Building-Amenities-5.png'],['Abundant Natural Light','Every apartment is designed to maximise daylight and city views.','2026/09/Shared-Community-Amenities-5.png']],
- amIntro:'A fully integrated residential complex reflecting a luxury lifestyle and an unforgettable global experience.',
- am:['Ascott Hotel Services','Private Reception','Elegant Resident Lounge','Integrated Building Systems'],
- unit:{t:'Apartment',img:'2026/09/Rafal-Residence_2-BEDROOM-APARTMENTS_Type-2.png',floors:['Ground Floor'],d:'Two-bedroom serviced apartment with master suite, open living, and access to Ascott hotel services, private reception and elegant lounge, with abundant natural light.'},
- loc:'Located on King Fahd Road in the Al Sahafah District, Riyadh 11564, close to the King Abdullah Financial District and the city’s main business corridors.',map:'Ascott Rafal Olaya, Riyadh',
- faqs:[],rel:['alegria','marvela','al-rabia']},
-{slug:'burj-rafal',name:'Burj Rafal',type:'Hotel',status:'Delivered',
- hero:U+'2026/09/Burj-Rafal_-Hero-image-scaled.jpeg',logo:U+'2026/09/Burj-Rafal_logo-1.png',card:U+'2026/09/Burj-Rafal_-Hero-image-scaled.jpeg',thumb:U+'2026/09/Burj-Rafal_-Hero-image-1024x563.jpeg',
- overview:'The most prominent and prestigious tower in Riyadh, close to the King Abdullah Financial District. Opened in January 2014, this unique and glorious vertical residential and self-sustained community is a landmark of 70 floors constructed on an exclusive 20,000 sqm plot. It is the nearest luxurious vertical property to King Khalid International Airport and has the advantage of alternate accessibility. The community is equipped with state-of-the-art facilities and fully integrated systems aligned with JW Marriott Hotel Riyadh.',
- stats:[['20,000 m² | 70 floors','Land Area'],['440','Residential Units'],['Delivered - opened January 2014','Status'],['Mixed-Use (Residential, Hospitality, Retail)','Residential/Commercial']],
- hlIntro:'A 70-floor landmark tower combining luxury residences with JW Marriott hotel operations, spa and retail.',
- hl:[['70 Floors on 20,000 m²','A vertical, self-sustained landmark community opened in January 2014.','2026/09/4.5-Million-sqm-6.png'],['Burj Rafal Hotel JW Marriott','The tower includes JW Marriott Hotel Riyadh.','2026/09/Premium-Finishes-5.png'],['Resense Spa & Retail Area','On-site wellness and retail serving residents and hotel guests.','2026/09/In-Building-Amenities-6.png'],['Airport Proximity','The nearest luxurious vertical property to King Khalid International Airport, with alternate accessibility.','2026/09/Shared-Community-Amenities-6.png']],
- amIntro:'The community is equipped with state-of-the-art facilities and fully integrated systems aligned with JW Marriott Hotel.',
- am:['Burj Rafal Hotel JW Marriott','Resense Spa','Retail Area','Gym','Residential Lobby & Concierge'],
- unit:{t:'Apartment',img:'2026/09/Burj-RAFAL_1-BEDROOM-APARTMENT_Type-1.png',floors:['Ground Floor'],d:'One-bedroom tower apartment with open living, fitted kitchen and city views, served by JW Marriott hotel amenities, concierge and spa access.'},
- loc:'Located on King Fahd Road, Al Sahafah District, Riyadh 11564, a very prominent and prestigious area close to the King Abdullah Financial District.',map:'JW Marriott Hotel Riyadh',
- insp:'',inspBg:U+'2026/09/Burj-Rafal_-Content-iamge-scaled.jpeg',
- faqs:[['Where is it located?','King Fahd Road, Al Sahafah district, Riyadh.'],['What homes does it offer?','440 residential apartments within a mixed-use tower.'],['What\'s special about the tower?','70 floors on a 20,000 m² plot, with the JW Marriott hotel, spa and retail.'],['What\'s the status?','Delivered — opened January 2014.'],['Unit sizes?','1-bed from 76 m² up to 4-bed apartments to 481 m².'],['Can I schedule a visit?','Yes — call 920010313.']],
- rel:['rafal-residence','marvela','pavilions']},
 {slug:'pavilions',name:'Pavilions',type:'Villa-Offices (Commercial)',status:'Delivered',
  hero:U+'2026/09/Pavilions_-Hero-image.jpeg',logo:U+'2026/09/Pavilions_-logo.png',card:U+'2026/09/Pavilions_-Hero-image.jpeg',thumb:U+'2026/09/Pavilions_-Hero-image-1024x510.jpeg',
  overview:'Pavilions is an aspired and quiet location in the new Addereyah district, north west of Riyadh city, near Hanifa Valley, representing the prospering growth of Riyadh. It offers a convenient link to any destination throughout the city as it lies between the North Ring Road and the new King Salman Ring Road, placing the community minutes away from vital areas. It forms a serene lifestyle away from the city’s clamor and congestion, taking you to an environment worth working in.',
@@ -883,7 +887,7 @@ const bySlug=Object.fromEntries(C.map(c=>[c.slug,c]));
 /* Which projects appear under each Communities menu option — edit these lists */
 const DEALS={
   'under-sale':{title:'Available Projects',sub:'Homes currently available to buy',slugs:['tilal-khuzam','alegria']},
-  'for-rent':{title:'Rent Projects',sub:'Residences and offices available to lease',slugs:['rafal-residence','burj-rafal','al-nayfah','pavilions']},
+  'for-rent':{title:'Rent Projects',sub:'Residences and offices available to lease',slugs:['burj-rafal','rafal-residence','al-nayfah','pavilions']},
   'all':{title:'All Projects',sub:'The complete RAFAL portfolio',slugs:null}
 };
 const STATS=[['17+','Total Number of Developments'],['4,500+','Total Number of Units'],['2030','Aligned with Saudi Vision 2030'],['5.7+','Billion SAR<br>Value of Current Projects']];
@@ -892,7 +896,7 @@ const WHY='Over the last 20 years, Rafal has completed exits from key projects i
 /* ================= HELPERS ================= */
 const banner=(img,title,sub='',cls='inner-banner',extra='')=>`<section class="hero ${cls}" style="background-image:url('${img}')"><div class="in"><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}${extra}</div></section>`;
 const statusCls=s=>s;
-const homeCard=c=>`<div class="card"><a href="#/communities/${c.slug}"><div class="im"><img loading="lazy" src="${c.thumb}" alt="${c.name}"></div></a><div class="bd"><h3>${c.name}</h3><a class="link-more" href="#/communities/${c.slug}">Discover More ${arr}</a></div></div>`;
+const homeCard=c=>`<div class="card"><a href="#/communities/${c.slug}"><div class="im"><img loading="lazy" src="${c.thumb}" alt="${c.name}"></div></a><div class="bd">${c.logo?`<span class="lg"><img src="${c.logo}" alt=""></span>`:''}<h3>${c.name}</h3><a class="link-more" href="#/communities/${c.slug}">Discover More ${arr}</a></div></div>`;
 /* Rent sub-categories — edit these lists */
 const RENT_CATS={commercial:{title:'Commercial',slugs:['pavilions']},residential:{title:'Residential',slugs:['al-nayfah']},'mixed-use':{title:'Mixed Use',slugs:['rafal-residence','burj-rafal']}};
 const SOLD=['al-rabia','marvela','blncyah'];
