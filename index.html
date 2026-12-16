@@ -1286,7 +1286,7 @@ function startVideo(){const v=document.querySelector('#app video');if(!v)return;
   ['click','touchstart','scroll','keydown'].forEach(ev=>document.addEventListener(ev,tryPlay,{once:true,passive:true}));
 }
 function curPath(){try{return (location.hash.replace(/^#\/?/,'')||'').replace(/\/$/,'')}catch(e){return ''}}
-function go(path){CUR=path;try{history.replaceState(null,'','#/'+path)}catch(e){}render(path)}
+function go(path){CUR=path;try{history.replaceState(history.state,'','#/'+path)}catch(e){}render(path)}
 function render(p){
   const h=(typeof p==='string')?p:(CUR!==null?CUR:curPath());
   if(h==='register-interest')return;
