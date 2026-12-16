@@ -655,6 +655,16 @@ html[dir=rtl] .hist-nav{left:auto;right:14px}
 .hist-nav svg{width:28px;height:28px}
 html[dir=rtl] .hist-nav svg{transform:scaleX(-1)}
 @media(max-width:700px){.hist-nav{left:10px;gap:4px}html[dir=rtl] .hist-nav{right:10px}header .container{padding-left:92px}html[dir=rtl] header .container{padding-left:16px;padding-right:92px}.hist-nav button{width:36px;height:36px}.hist-nav svg{width:22px;height:22px}}
+
+/* logos opposite the text block */
+.pcard .bd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;row-gap:6px;padding:20px 22px 18px;align-content:start}
+.pcard .bd>*{grid-column:1}
+.pcard .bd>.lg{grid-column:2;grid-row:1/span 3;align-self:center;margin:0;width:104px;height:72px;box-shadow:none;border:1px solid #eee6d6}
+.card .bd{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;align-items:center}
+.card .bd>*{grid-column:1}
+.card .bd>.lg{grid-column:2;grid-row:1/span 2;float:none;margin:0;width:104px;height:72px;box-shadow:none;border:1px solid #eee6d6}
+html[dir=rtl] .card .bd>.lg{margin:0}
+.card .bd>.link-more{justify-self:start}
 </style>
 </head>
 <body>
