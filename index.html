@@ -707,6 +707,10 @@ html[dir=rtl] .side-cta{right:auto;left:0;border-radius:0 12px 12px 0}
 html[dir=rtl] .u-fl>*+*:before{left:auto;right:0}
 html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 @media(max-width:900px){.units .u-stage{grid-template-columns:1fr;gap:20px;padding:20px 16px}.u-plan{height:340px}.u-plan img{max-height:300px}.u-info{min-height:0;padding-top:0}.u-info h3{font-size:26px}.u-reg{margin-top:22px}.u-fl{height:auto}}
+
+/* paired buttons share one colour */
+.btn.dark:has(+ .btn:not(.outline)),.btn:not(.outline)+.btn.dark{background:var(--gold)}
+.btn.dark:has(+ .btn:not(.outline)):hover,.btn:not(.outline)+.btn.dark:hover{background:var(--brown)}
 </style>
 </head>
 <body>
