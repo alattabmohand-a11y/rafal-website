@@ -644,10 +644,10 @@ html[dir=rtl] .side-cta{right:auto;left:0}
 .hist-nav{position:absolute;top:50%;left:20px;transform:translateY(-50%);display:flex;gap:6px;z-index:2}
 html[dir=rtl] .hist-nav{left:auto;right:20px}
 @media(max-width:1560px){header .container{padding-left:104px}html[dir=rtl] header .container{padding-left:32px;padding-right:104px}}
-.hist-nav button{width:32px;height:32px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,border-color .25s,opacity .25s}
-.hist-nav button:hover{background:var(--gold);border-color:var(--gold)}
-.hist-nav button:disabled{opacity:.3;cursor:default;background:transparent;border-color:rgba(255,255,255,.35)}
-.hist-nav svg{width:16px;height:16px}
+.hist-nav button{width:32px;height:32px;border-radius:0;border:0;background:transparent;padding:0;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .25s,border-color .25s,opacity .25s}
+.hist-nav button:hover{background:var(--gold)}
+.hist-nav button:disabled{opacity:.3;cursor:default;background:transparent}
+.hist-nav svg{width:20px;height:20px}
 html[dir=rtl] .hist-nav svg{transform:scaleX(-1)}
 @media(max-width:700px){.hist-nav{left:10px;gap:4px}html[dir=rtl] .hist-nav{right:10px}header .container{padding-left:84px}html[dir=rtl] header .container{padding-left:16px;padding-right:84px}.hist-nav button{width:28px;height:28px}.hist-nav svg{width:14px;height:14px}}
 </style>
