@@ -982,7 +982,7 @@ const homeCard=c=>`<div class="card"><a href="#/communities/${c.slug}"><div clas
 /* Rent sub-categories — edit these lists */
 const RENT_CATS={commercial:{title:'Commercial',slugs:['pavilions']},residential:{title:'Residential',slugs:['al-nayfah']},'mixed-use':{title:'Mixed Use',slugs:['rafal-residence','burj-rafal']}};
 const SOLD=['al-rabia','marvela','blncyah'];
-const dealOf=sl=>SOLD.includes(sl)?'sold':DEALS['under-sale'].slugs.includes(sl)?'sale':DEALS['for-rent'].slugs.includes(sl)?'rent':'';
+const dealOf=sl=>SOLD.includes(sl)?'sold':DEALS['for-rent'].slugs.includes(sl)?'rent':DEALS['under-sale'].slugs.includes(sl)?'sale':'';
 const pCard=c=>{const d=dealOf(c.slug);return `<a class="pcard" href="#/communities/${c.slug}"><div class="im">${d?`<span class="badge ${d}">${d==='rent'?'For Rent':d==='sold'?'Sold Out':'For Sale'}</span>`:''}<img loading="lazy" src="${c.card}" alt="${c.name}"></div><div class="bd"><span class="lg"><img src="${c.logo}" alt=""></span><h3>${c.name}</h3><div class="ty" title="${c.type}">${c.type}</div><div class="meta"><span class="st">${c.status}</span><span class="city">Riyadh</span></div></div><div class="price"><b class="reg-go" role="link" tabindex="0" onclick="event.preventDefault();event.stopPropagation();goReg('${c.slug}')">Register Interest ${arr}</b></div></a>`};
 const filterSelects=(list)=>list.map(f=>`<select><option>${f[0]}</option>${f[1].map(o=>`<option>${o}</option>`).join('')}</select>`).join('');
 const FILTERS=[['Amenities',['Swimming Pool','Gym','Parks','Retail']],['City',['Riyadh']],['Price Range',['2M+']],['Property Type',['Apartments','Villas','Duplexes','Offices','Hotel']],['Status',['Off-Plan','Available','Delivered']]];
