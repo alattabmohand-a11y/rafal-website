@@ -1095,7 +1095,7 @@ function jxGo(i){if(i===JXI)return;JXI=i;const j=JOURNEY[i];jxLayout(i);
  const st=document.querySelector('.jx-stage');st.classList.remove('anim');void st.offsetWidth;st.classList.add('anim');
  const n=document.getElementById('jxName'),d=document.getElementById('jxDesc');
  [n,d].forEach(e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in')});
- n.textContent=j[1];d.textContent=j[2];const lg=document.getElementById('jxLogo');if(lg){const sl=jxSlug(j[1]),c=sl&&bySlug[sl];lg.innerHTML=c&&c.logo?`<img src="${U+c.logo}" alt="${c.name}">`:'';lg.classList.toggle('on',!!(c&&c.logo));lg.classList.remove('in');void lg.offsetWidth;lg.classList.add('in')}}
+ n.textContent=j[1];d.textContent=j[2];const lg=document.getElementById('jxLogo');if(lg){const sl=jxSlug(j[1]),c=sl&&bySlug[sl];lg.innerHTML=c&&c.logo?`<img src="${c.logo}" alt="${c.name}">`:'';lg.classList.toggle('on',!!(c&&c.logo));lg.classList.remove('in');void lg.offsetWidth;lg.classList.add('in')}}
 function jxSlug(t){t=t.toLowerCase();const M=[['tilal','tilal-khuzam'],['alegria','alegria'],['burj rafal','burj-rafal'],['rafal residence','rafal-residence'],['nayafah','al-nayfah'],['nayfah','al-nayfah'],['pavilion','pavilions'],['rabia','al-rabia'],['marvela','marvela'],['blncyah','blncyah']];const m=M.find(x=>t.includes(x[0]));return m?m[1]:null}
 
 
