@@ -734,6 +734,8 @@ html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 @media(max-width:700px){.amq-band{padding:40px 0}.amq .amg .ai,.amq .amg .ai img{width:44px!important;height:44px!important}.amq .amg p{font-size:13px!important}}
 .pcard .reg-go{cursor:pointer}
 .pcard .reg-go:hover{color:var(--gold)}
+.deal-head{padding-bottom:46px!important}
+.deal-head h1{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -1114,9 +1116,8 @@ P.communities=(deal='all',cat=null)=>{const D=DEALS[deal]||DEALS.all;let list=D.
 if(deal==='for-rent'&&RENT_CATS[cat])list=RENT_CATS[cat].slugs.map(x=>bySlug[x]);else cat=null;
 const cnt=k=>DEALS[k].slugs?DEALS[k].slugs.length:C.length;
 const title=cat?RENT_CATS[cat].title+' Rent Projects':D.title;
-return `<section class="deal-head"><div class="container"><h1>${title}</h1><p>${D.sub}</p>
-<div class="deal-tabs">${[['under-sale','Available'],['for-rent','Rent Projects'],['all','All Projects']].map(t=>`<a class="${t[0]===deal?'on':''}" href="#/communities${t[0]==='all'?'':'/'+t[0]}">${t[1]}<span>${cnt(t[0])}</span></a>`).join('')}</div></div></section>
-${deal==='for-rent'?`<div class="cat-chips"><div class="container"><a class="${!cat?'on':''}" href="#/communities/for-rent">All Rent</a>${Object.entries(RENT_CATS).map(([k,v])=>`<a class="${k===cat?'on':''}" href="#/communities/for-rent/${k}">${v.title}<span>${v.slugs.length}</span></a>`).join('')}</div></div>`:''}
+return `<section class="deal-head"><div class="container"><h1>${title}</h1></div></section>
+
 
 <section style="padding-top:30px"><div class="container"><div class="grid3">${list.map(pCard).join('')}</div></div></section>`};
 
