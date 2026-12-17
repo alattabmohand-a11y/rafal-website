@@ -737,6 +737,13 @@ html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 .deal-head{padding-bottom:46px!important}
 .deal-head h1{margin-bottom:0}
 .pcard .price{justify-content:flex-end}
+
+.jx-logo{height:70px;margin-bottom:18px;display:flex;align-items:center;opacity:0;transition:opacity .3s}
+.jx-logo.on{opacity:1}
+.jx-logo img{max-height:70px;max-width:170px;object-fit:contain}
+.jx-logo.in.on{animation:jxT .6s .15s cubic-bezier(.2,.7,.2,1) both}
+.jx-desc{margin-top:242px!important}
+@media(max-width:900px){.jx-desc{margin-top:16px!important}.jx-logo{height:56px;margin-bottom:12px}.jx-logo img{max-height:56px}}
 </style>
 </head>
 <body>
@@ -1069,7 +1076,7 @@ T['our-journey']=()=>`
 <section><div class="container"><div class="about-intro"><div class="grid"><h2>Founding Story</h2><p>Founded in 2007, RAFAL is an integrated real estate developer with a mandate to introduce innovative products to the Saudi market. From the completion of Blncyah in 2009 to landmark mixed-use towers such as Burj Rafal and Rafal Residence, RAFAL has shaped Riyadh’s skyline while enhancing the lifestyle of more than 6,500 families. Over the years the company has successfully divested major assets — including Marvela, Burj Rafal and Sky Gardens — to leading REITs, and launched HIVE, the first co-living brand in the Kingdom. Today, through a joint venture with CITIC Group, the Tilal Khuzam community with the National Housing Company, and Saudi Arabia’s first tokenized real estate transaction, RAFAL continues to redefine integrated living. Aligned with Vision 2030, RAFAL is positioned as a strategic partner in national development, with a pipeline that extends to landmark communities delivering through 2030.</p></div></div>
 <div class="jx" id="jx"><div class="jx-years" id="jxYears">${JOURNEY.map((j,i)=>`<button type="button" class="jx-y" data-i="${i}" onmouseenter="jxGo(${i})" onfocus="jxGo(${i})" onclick="jxGo(${i})">${j[0]}</button>`).join('')}<div class="jx-ptr" id="jxPtr"><i class="d"></i><span class="ln"></span><i class="dot"></i></div></div>
 <div class="jx-stage"><div class="jx-art" id="jxArt"></div><h3 class="jx-name" id="jxName"></h3></div>
-<div class="jx-desc" id="jxDesc"></div></div>
+<div class="jx-desc"><div class="jx-logo" id="jxLogo"></div><div id="jxDesc"></div></div></div>
 </div></section>`;
 
 const JXL=[['full'],['back','front'],['full'],['back','front'],['back','front'],['back','front'],['back','front'],['back','front'],['back','front'],['back','front'],['full'],['back','front'],['back','front'],['full'],['back','front'],['back','front'],['full']];
@@ -1088,7 +1095,8 @@ function jxGo(i){if(i===JXI)return;JXI=i;const j=JOURNEY[i];jxLayout(i);
  const st=document.querySelector('.jx-stage');st.classList.remove('anim');void st.offsetWidth;st.classList.add('anim');
  const n=document.getElementById('jxName'),d=document.getElementById('jxDesc');
  [n,d].forEach(e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in')});
- n.textContent=j[1];d.textContent=j[2]}
+ n.textContent=j[1];d.textContent=j[2];const lg=document.getElementById('jxLogo');if(lg){const sl=jxSlug(j[1]),c=sl&&bySlug[sl];lg.innerHTML=c&&c.logo?`<img src="${U+c.logo}" alt="${c.name}">`:'';lg.classList.toggle('on',!!(c&&c.logo));lg.classList.remove('in');void lg.offsetWidth;lg.classList.add('in')}}
+function jxSlug(t){t=t.toLowerCase();const M=[['tilal','tilal-khuzam'],['alegria','alegria'],['burj rafal','burj-rafal'],['rafal residence','rafal-residence'],['nayafah','al-nayfah'],['nayfah','al-nayfah'],['pavilion','pavilions'],['rabia','al-rabia'],['marvela','marvela'],['blncyah','blncyah']];const m=M.find(x=>t.includes(x[0]));return m?m[1]:null}
 
 
 function goReg(slug){try{sessionStorage.setItem('goReg','1')}catch(e){}const p='communities/'+slug;if(typeof curPath==='function'&&curPath()===p){regScroll()}else{location.hash='#/'+p}}
