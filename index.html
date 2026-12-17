@@ -736,6 +736,7 @@ html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 .pcard .reg-go:hover{color:var(--gold)}
 .deal-head{padding-bottom:46px!important}
 .deal-head h1{margin-bottom:0}
+.pcard .price{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -982,7 +983,7 @@ const homeCard=c=>`<div class="card"><a href="#/communities/${c.slug}"><div clas
 const RENT_CATS={commercial:{title:'Commercial',slugs:['pavilions']},residential:{title:'Residential',slugs:['al-nayfah']},'mixed-use':{title:'Mixed Use',slugs:['rafal-residence','burj-rafal']}};
 const SOLD=['al-rabia','marvela','blncyah'];
 const dealOf=sl=>SOLD.includes(sl)?'sold':DEALS['under-sale'].slugs.includes(sl)?'sale':DEALS['for-rent'].slugs.includes(sl)?'rent':'';
-const pCard=c=>{const d=dealOf(c.slug);return `<a class="pcard" href="#/communities/${c.slug}"><div class="im">${d?`<span class="badge ${d}">${d==='rent'?'For Rent':d==='sold'?'Sold Out':'For Sale'}</span>`:''}<img loading="lazy" src="${c.card}" alt="${c.name}"></div><div class="bd"><span class="lg"><img src="${c.logo}" alt=""></span><h3>${c.name}</h3><div class="ty" title="${c.type}">${c.type}</div><div class="meta"><span class="st">${c.status}</span><span class="city">Riyadh</span></div></div><div class="price"><span>Starting Price</span><b class="reg-go" role="link" tabindex="0" onclick="event.preventDefault();event.stopPropagation();goReg('${c.slug}')">Register Interest ${arr}</b></div></a>`};
+const pCard=c=>{const d=dealOf(c.slug);return `<a class="pcard" href="#/communities/${c.slug}"><div class="im">${d?`<span class="badge ${d}">${d==='rent'?'For Rent':d==='sold'?'Sold Out':'For Sale'}</span>`:''}<img loading="lazy" src="${c.card}" alt="${c.name}"></div><div class="bd"><span class="lg"><img src="${c.logo}" alt=""></span><h3>${c.name}</h3><div class="ty" title="${c.type}">${c.type}</div><div class="meta"><span class="st">${c.status}</span><span class="city">Riyadh</span></div></div><div class="price"><b class="reg-go" role="link" tabindex="0" onclick="event.preventDefault();event.stopPropagation();goReg('${c.slug}')">Register Interest ${arr}</b></div></a>`};
 const filterSelects=(list)=>list.map(f=>`<select><option>${f[0]}</option>${f[1].map(o=>`<option>${o}</option>`).join('')}</select>`).join('');
 const FILTERS=[['Amenities',['Swimming Pool','Gym','Parks','Retail']],['City',['Riyadh']],['Price Range',['2M+']],['Property Type',['Apartments','Villas','Duplexes','Offices','Hotel']],['Status',['Off-Plan','Available','Delivered']]];
 const faqHtml=f=>`<div class="faq">${f.map((q,i)=>`<details ${i===0?'open':''}><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</div>`;
