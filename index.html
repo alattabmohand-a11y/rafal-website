@@ -1165,8 +1165,8 @@ ${banner(c.hero,c.name,'','inner-banner p-hero',``)}
 <div class="u-box" data-slug="${slug}" data-st="[0,0,0]">${UNITS[slug]?uHTML(slug):''}</div></div></section>
 <section class="pl" id="prime-locations"><div class="pl-map" id="plmap" data-slug="${slug}"></div><div class="pl-ui"><div class="pl-text"><h2>Prime Locations</h2><p>${(PLMAPS[slug]&&PLMAPS[slug].desc)||c.loc}</p></div><div class="pl-tabs" role="tablist" aria-label="Location categories">${((PLMAPS[slug]||{}).cats||[]).map((k,i)=>`<button type="button" role="tab" aria-label="${k.l}" title="${k.l}" class="${i?'':'on'}" onclick="plCat(${i},this)"><img src="${k.i}" alt=""></button>`).join('')}</div><div class="pl-zoom"><button type="button" aria-label="Zoom in" onclick="PLM&&PLM.zoomIn()">+</button><button type="button" aria-label="Zoom out" onclick="PLM&&PLM.zoomOut()">−</button></div></div></section>
 ${c.inspBg?`<section class="inspire" style="background-image:url('${c.inspBg}')"><div class="container"><div class="box"><h2>Communities That Inspire</h2>${c.insp?`<p>${c.insp}</p>`:''}</div></div></section>`:''}
-${c.faqs.length?`<section><div class="container"><h2 class="center">FAQs</h2>${faqHtml(c.faqs)}</div></section>`:''}
 ${regForm()}
+${c.faqs.length?`<section><div class="container"><h2 class="center">FAQs</h2>${faqHtml(c.faqs)}</div></section>`:''}
 <section><div class="container"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:30px"><h2 style="margin:0">Related Projects</h2><a class="link-more" href="#/communities">View All ${arr}</a></div><div class="grid3">${c.rel.map(s=>pCard(bySlug[s])).join('')}</div></div></section>`};
 
 P.contact=()=>`
