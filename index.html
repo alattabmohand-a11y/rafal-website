@@ -1289,7 +1289,7 @@ ${banner(U+'2026/11/Burj-Rafal-03.jpg.jpeg',n.t,n.tag+' · '+n.d,'inner-banner s
 <section><div class="container" style="max-width:900px"><div class="${n.logo?'news-logo':''}"><img src="${NI(n.img)}" alt="" style="width:100%;margin-bottom:34px"></div><p style="font-size:18px">${n.x}</p>
 <div style="margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px"><a class="btn outline" href="#/news">← All News</a>${NEWS[+i+1]?`<a class="btn" href="#/news/${+i+1}">Next: ${NEWS[+i+1].t.slice(0,32)}… ${arr}</a>`:''}</div></div></section>`};
 P.events=()=>`
-${banner(U+'2026/06/Alegria_-Cntent-image-1.jpeg','Events','Launches, open houses and exhibitions','inner-banner small')}
+<section class="hero inner-banner small" style="background-image:url('assets/img/events-hero-poster.webp')"><video autoplay muted loop playsinline preload="auto" poster="assets/img/events-hero-poster.webp" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0"><source src="assets/video/events-hero.mp4" type="video/mp4"></video><div class="in"><h1>Events</h1><p>Launches, open houses and exhibitions</p></div></section>
 <section><div class="container">
 <div class="faq-tabs" style="justify-content:flex-start;margin-top:0"><button class="btn dark">Upcoming Events</button><button class="btn outline">Past Events</button></div>
 <div class="ev-list">${EVENTS.map((e,i)=>`<div class="ev"><div class="im"><img loading="lazy" src="${U+e.img}" alt=""><span class="badge">${e.status}</span></div><div class="tx"><span class="when">${e.when}</span><h3>${e.t}</h3><p class="where">${e.where}</p><p>${e.x}</p><button class="btn" onclick="rsvp(${i})">RSVP ${arr}</button></div></div>`).join('')}</div>
