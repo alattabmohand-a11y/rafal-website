@@ -748,6 +748,14 @@ html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 .ev{grid-template-columns:minmax(0,560px) 1fr;align-items:center}
 .ev .im{aspect-ratio:64/45;min-height:0;align-self:stretch}
 @media(max-width:900px){.ev{grid-template-columns:1fr}.ev .im{align-self:auto}}
+
+.side-cta{top:32%}
+.fab-items{bottom:66px;gap:8px;width:64px;margin-left:-32px}
+.fab-items a{width:64px;height:64px;gap:6px;border-radius:9px}
+.fab-items a svg{width:22px;height:22px}
+.fab-items a span{font-size:11px}
+.side-cta{transition:opacity .3s}
+@media(max-height:860px){body:has(.fab.open) .side-cta{opacity:0;pointer-events:none}}
 </style>
 </head>
 <body>
