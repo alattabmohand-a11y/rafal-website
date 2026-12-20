@@ -1137,13 +1137,13 @@ function amqInit(){const q=document.getElementById('amq');if(!q||q.__on)return;q
 function jxInit(){if(!document.getElementById('jx'))return;JXI=-1;jxGo(0);
  JOURNEY.forEach((_,i)=>jxImgs(i).forEach(u=>{const x=new Image();x.src=u}));
  const yl=document.getElementById('jxYears');
- let hovT=null,hovI=-1,lockUntil=0;
- yl.onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.jx-y');if(!b)return;const k=+b.dataset.i;
-  if(k===JXI){clearTimeout(hovT);hovI=-1;return}
-  if(k===hovI)return;hovI=k;clearTimeout(hovT);
-  const wait=Math.max(110,lockUntil-performance.now());
-  hovT=setTimeout(()=>{hovI=-1;const el=document.elementFromPoint(e.clientX,e.clientY);const bb=el&&el.closest&&el.closest('.jx-y');if(bb&&+bb.dataset.i===k){jxGo(k);lockUntil=performance.now()+380}},wait)};
- yl.onpointerleave=()=>{clearTimeout(hovT);hovI=-1};
+ let hovT=null,lastX=0,lastY=0,lastSw=0;
+ const pick=()=>{hovT=null;const el=document.elementFromPoint(lastX,lastY);const bb=el&&el.closest&&el.closest('.jx-y');if(!bb)return;const k=+bb.dataset.i;if(k===JXI)return;
+  const r=bb.getBoundingClientRect(),m=r.height*.18;if(lastY<r.top+m||lastY>r.bottom-m)return;
+  const gap=performance.now()-lastSw;if(gap<140){hovT=setTimeout(pick,140-gap);return}
+  lastSw=performance.now();jxGo(k)};
+ yl.onpointermove=e=>{if(e.pointerType!=='mouse')return;lastX=e.clientX;lastY=e.clientY;if(!hovT)hovT=requestAnimationFrame?setTimeout(pick,0):0};
+ yl.onpointerleave=()=>{clearTimeout(hovT);hovT=null};
  yl.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const k=Math.min(JOURNEY.length-1,JXI+1);jxGo(k);yl.children[k].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const k=Math.max(0,JXI-1);jxGo(k);yl.children[k].focus()}}}
 addEventListener('resize',()=>{if(JXI>=0)jxLayout(JXI)});
 function tlHtml(){return JOURNEY.slice(0,jShown).map(j=>`<div class="tl fade ${j[4]?'logo':''}"><div class="tx"><div class="yr">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></div><img loading="lazy" src="${U+j[3]}" alt="${j[0]}"></div>`).join('')}
