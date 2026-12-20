@@ -738,11 +738,12 @@ html[dir=rtl] .u-dl{margin-right:0;margin-left:4px}
 .deal-head h1{margin-bottom:0}
 .pcard .price{justify-content:flex-end}
 
-.jx-logo{height:70px;margin-bottom:18px;display:flex;align-items:center;opacity:0;transition:opacity .3s}
+.jx-logo{height:96px;margin-bottom:18px;display:flex;align-items:flex-end;opacity:0;transition:opacity .3s}
 .jx-logo.on{opacity:1}
 .jx-logo img{max-height:70px;max-width:170px;object-fit:contain}
 .jx-logo.in.on{animation:jxT .6s .15s cubic-bezier(.2,.7,.2,1) both}
-.jx-desc{margin-top:242px!important}
+.jx-desc{margin-top:216px!important}
+.jx-logo.burj img{max-height:96px;max-width:200px}
 @media(max-width:900px){.jx-desc{margin-top:16px!important}.jx-logo{height:56px;margin-bottom:12px}.jx-logo img{max-height:56px}}
 </style>
 </head>
@@ -1074,7 +1075,7 @@ const JOURNEY=[['2007','Establishment of RAFAL','Establishment of Rafal Real Est
 let jShown=4;
 T['our-journey']=()=>`
 <section><div class="container"><div class="about-intro"><div class="grid"><h2>Founding Story</h2><p>Founded in 2007, RAFAL is an integrated real estate developer with a mandate to introduce innovative products to the Saudi market. From the completion of Blncyah in 2009 to landmark mixed-use towers such as Burj Rafal and Rafal Residence, RAFAL has shaped Riyadh’s skyline while enhancing the lifestyle of more than 6,500 families. Over the years the company has successfully divested major assets — including Marvela, Burj Rafal and Sky Gardens — to leading REITs, and launched HIVE, the first co-living brand in the Kingdom. Today, through a joint venture with CITIC Group, the Tilal Khuzam community with the National Housing Company, and Saudi Arabia’s first tokenized real estate transaction, RAFAL continues to redefine integrated living. Aligned with Vision 2030, RAFAL is positioned as a strategic partner in national development, with a pipeline that extends to landmark communities delivering through 2030.</p></div></div>
-<div class="jx" id="jx"><div class="jx-years" id="jxYears">${JOURNEY.map((j,i)=>`<button type="button" class="jx-y" data-i="${i}" onmouseenter="jxGo(${i})" onfocus="jxGo(${i})" onclick="jxGo(${i})">${j[0]}</button>`).join('')}<div class="jx-ptr" id="jxPtr"><i class="d"></i><span class="ln"></span><i class="dot"></i></div></div>
+<div class="jx" id="jx"><div class="jx-years" id="jxYears">${JOURNEY.map((j,i)=>`<button type="button" class="jx-y" data-i="${i}" onfocus="jxGo(${i})" onclick="jxGo(${i})">${j[0]}</button>`).join('')}<div class="jx-ptr" id="jxPtr"><i class="d"></i><span class="ln"></span><i class="dot"></i></div></div>
 <div class="jx-stage"><div class="jx-art" id="jxArt"></div><h3 class="jx-name" id="jxName"></h3></div>
 <div class="jx-desc"><div class="jx-logo" id="jxLogo"></div><div id="jxDesc"></div></div></div>
 </div></section>`;
@@ -1095,7 +1096,7 @@ function jxGo(i){if(i===JXI)return;JXI=i;const j=JOURNEY[i];jxLayout(i);
  const st=document.querySelector('.jx-stage');st.classList.remove('anim');void st.offsetWidth;st.classList.add('anim');
  const n=document.getElementById('jxName'),d=document.getElementById('jxDesc');
  [n,d].forEach(e=>{e.classList.remove('in');void e.offsetWidth;e.classList.add('in')});
- n.textContent=j[1];d.textContent=j[2];const lg=document.getElementById('jxLogo');if(lg){const sl=jxSlug(j[1]),c=sl&&bySlug[sl];lg.innerHTML=c&&c.logo?`<img src="${c.logo}" alt="${c.name}">`:'';lg.classList.toggle('on',!!(c&&c.logo));lg.classList.remove('in');void lg.offsetWidth;lg.classList.add('in')}}
+ n.textContent=j[1];d.textContent=j[2];const lg=document.getElementById('jxLogo');if(lg){const sl=jxSlug(j[1]),c=sl&&bySlug[sl];lg.innerHTML=c&&c.logo?`<img src="${c.logo}" alt="${c.name}">`:'';lg.classList.toggle('on',!!(c&&c.logo));lg.classList.toggle('burj',sl==='burj-rafal');lg.classList.remove('in');void lg.offsetWidth;lg.classList.add('in')}}
 function jxSlug(t){t=t.toLowerCase();const M=[['tilal','tilal-khuzam'],['alegria','alegria'],['burj rafal','burj-rafal'],['rafal residence','rafal-residence'],['nayafah','al-nayfah'],['nayfah','al-nayfah'],['pavilion','pavilions'],['rabia','al-rabia'],['marvela','marvela'],['blncyah','blncyah']];const m=M.find(x=>t.includes(x[0]));return m?m[1]:null}
 
 
@@ -1124,7 +1125,15 @@ function amqInit(){const q=document.getElementById('amq');if(!q||q.__on)return;q
  q.scrollLeft=1;requestAnimationFrame(t=>{last=t;loop(t)})}
 function jxInit(){if(!document.getElementById('jx'))return;JXI=-1;jxGo(0);
  JOURNEY.forEach((_,i)=>jxImgs(i).forEach(u=>{const x=new Image();x.src=u}));
- const yl=document.getElementById('jxYears');yl.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const k=Math.min(JOURNEY.length-1,JXI+1);jxGo(k);yl.children[k].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const k=Math.max(0,JXI-1);jxGo(k);yl.children[k].focus()}}}
+ const yl=document.getElementById('jxYears');
+ let hovT=null,hovI=-1,lockUntil=0;
+ yl.onpointermove=e=>{if(e.pointerType!=='mouse')return;const b=e.target.closest('.jx-y');if(!b)return;const k=+b.dataset.i;
+  if(k===JXI){clearTimeout(hovT);hovI=-1;return}
+  if(k===hovI)return;hovI=k;clearTimeout(hovT);
+  const wait=Math.max(110,lockUntil-performance.now());
+  hovT=setTimeout(()=>{hovI=-1;const el=document.elementFromPoint(e.clientX,e.clientY);const bb=el&&el.closest&&el.closest('.jx-y');if(bb&&+bb.dataset.i===k){jxGo(k);lockUntil=performance.now()+380}},wait)};
+ yl.onpointerleave=()=>{clearTimeout(hovT);hovI=-1};
+ yl.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowRight'){e.preventDefault();const k=Math.min(JOURNEY.length-1,JXI+1);jxGo(k);yl.children[k].focus()}if(e.key==='ArrowUp'||e.key==='ArrowLeft'){e.preventDefault();const k=Math.max(0,JXI-1);jxGo(k);yl.children[k].focus()}}}
 addEventListener('resize',()=>{if(JXI>=0)jxLayout(JXI)});
 function tlHtml(){return JOURNEY.slice(0,jShown).map(j=>`<div class="tl fade ${j[4]?'logo':''}"><div class="tx"><div class="yr">${j[0]}</div><h3>${j[1]}</h3><p>${j[2]}</p></div><img loading="lazy" src="${U+j[3]}" alt="${j[0]}"></div>`).join('')}
 
