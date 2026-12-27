@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-time="day">
+<head>
+<meta charset="utf-8">
+<title>الغريا | Alegria</title>
+<meta name="description" content="مشروع الغريا في حي النرجس شمال الرياض: مجسم تفاعلي ثلاثي الأبعاد، فلل وشقق ودوبلكس، مخططات بالمساحات، والوحدات المتاحة.">
+<meta property="og:title" content="الغريا | Alegria">
+<meta property="og:description" content="مشروع الغريا في حي النرجس شمال الرياض: مجسم تفاعلي ثلاثي الأبعاد، فلل وشقق ودوبلكس، مخططات بالمساحات، والوحدات المتاحة.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/icon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="view" aria-label="مجسم ثلاثي الأبعاد لمشروع الغريا" tabindex="0"></canvas>
+<div id="load" role="status">
+  <img src="img/logo-dark.webp" alt="alegria" width="310" height="139">
+  <p>حياة راقية في قلب النرجس</p>
+  <div class="tri" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <small id="loadt">نجهّز المجسّم</small>
+</div>
+<header>
+  <a class="logo" href="#" data-a="home" aria-label="الغريا، الرئيسية"><img class="d" src="img/logo-dark.webp" alt="" width="310" height="139"><img class="n" src="img/logo-light.webp" alt="" width="310" height="139"></a>
+  <div class="tools">
+    <button id="inboxb" class="chip" data-a="inbox" hidden></button>
+    <button id="lang" class="chip" data-a="lang">EN</button>
+    <a id="call" class="round" href="tel:920010313"><svg viewBox="0 0 24 24"><path d="M6.6 3.5 9 3l1.8 4.3-2 1.6a12 12 0 0 0 6.3 6.3l1.6-2L21 15l-.5 2.4A3 3 0 0 1 17.6 20 14 14 0 0 1 4 6.4 3 3 0 0 1 6.6 3.5Z"/></svg></a>
+    <button id="time" class="round sun" data-a="time" aria-pressed="false"><svg viewBox="0 0 24 24" class="s"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.5v2.3M12 19.2v2.3M2.5 12h2.3M19.2 12h2.3M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg><svg viewBox="0 0 24 24" class="m"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg></button>
+  </div>
+</header>
+<section id="hero"><h1></h1><p></p></section>
+<div id="hint" role="note"></div>
+<nav id="dock"></nav>
+<aside id="panel" aria-live="polite" hidden></aside>
+<div id="modal" hidden></div>
+<script type="module" src="js/ui.js"></script>
+</body>
+</html>
